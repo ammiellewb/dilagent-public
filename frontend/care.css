@@ -1,0 +1,358 @@
+* {box-sizing:border-box}
+:root {font-family:"Segoe UI",Arial,sans-serif;color:#302e29;background:#faf7f1;font-synthesis:none}
+body {margin:0;--line:#d8d1c6;--muted:#635e55}
+button,input,textarea {font:inherit}
+button,summary,label:has(input) {cursor:pointer}
+button {min-height:42px;border:0;border-radius:7px;padding:8px 16px;background:#703b39;color:white;font-weight:600}
+button:disabled {cursor:default;background:#e4dfd5;color:#68635c}
+button:not(:disabled):hover {filter:brightness(1.13)}
+a {color:#73433e;text-underline-offset:3px}
+:focus-visible {outline:3px solid #ad592f;outline-offset:3px}
+.sr,.skip:not(:focus) {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+.skip:focus {position:absolute;top:0;left:0;z-index:3;background:white;padding:12px}
+.mast {display:flex;align-items:center;gap:18px;border-bottom:1px solid var(--line);padding:14px max(20px,calc((100vw - 1120px)/2));background:#fffcf7}
+.wordmark {display:inline-flex;gap:7px;align-items:center;font:bold 25px/1 Georgia,serif;letter-spacing:-1px}
+#roleName {border-left:1px solid var(--line);padding-left:16px;font-size:14px;font-weight:650}
+.setting {margin-left:auto;color:var(--muted);font-size:13px}
+main {max-width:1168px;margin:0 auto;padding:0 24px 42px}
+h1,h2,h3,p {margin:0}
+.eyebrow {font-size:11px;font-weight:700;letter-spacing:.11em;text-transform:uppercase}
+summary {padding:12px 2px;line-height:1.4}
+summary:hover {text-decoration:underline;text-underline-offset:3px}
+.patient h1,.patient h2,dialog h2 {font-family:Georgia,serif;font-weight:normal;letter-spacing:-.045em;line-height:1.12}
+.visit-head {padding:clamp(24px,4vw,48px) 0 24px}
+.visit-head .eyebrow {color:#885048}
+.visit-head h1 {font-size:clamp(39px,5vw,68px);margin:7px 0}
+.visit-head p {font-size:16px;color:var(--muted)}
+.patient-grid {display:grid;grid-template-columns:1.8fr 1fr;gap:18px}
+.result-letter,.bedside {padding:clamp(20px,3vw,36px);border-radius:16px}
+.result-letter {background:#f1e4d9}
+.result-letter h2 {font-size:clamp(29px,3vw,43px);max-width:23ch;color:#57342e}
+.result-letter>p,.bedside p,.guide p,.questions p,.numbers p {font-size:16px;line-height:1.55;max-width:60ch;margin-top:12px}
+.numbers {margin-top:12px;border-top:1px solid #d6bfb1}
+.numbers summary {font-weight:600;color:#643b32}
+.numbers ol {list-style:none;padding:0;margin:0}
+.numbers li {display:flex;align-items:baseline;justify-content:space-between;border-top:1px solid #dbc8bc;padding:8px 0;gap:12px}
+.numbers small,.numbers p {font-size:13px}
+.bedside {background:#fbf8f2;border:1px solid var(--line);align-self:stretch}
+.bedside .eyebrow {color:var(--muted)}
+.bedside h2 {font-size:30px;margin-top:12px}
+.patient-lower {display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,82px);padding:32px 0}
+.patient-lower h2 {font-size:29px}
+.guide details {border-bottom:1px solid var(--line)}
+.guide details:first-of-type {margin-top:10px}
+.guide p {margin:0 0 8px}
+.guide a {display:inline-block;margin-bottom:14px;font-size:14px}
+.questions p {margin:5px 0 9px;color:var(--muted)}
+.questions label {display:flex;align-items:flex-start;gap:10px;line-height:1.45;padding:8px 0}
+.questions input {width:19px;height:19px;flex:none;margin:2px 0 0;accent-color:#81473f}
+#showQuestions {margin-top:10px}
+#questionCount {color:var(--muted);margin-left:6px}
+dialog {max-width:min(440px,92vw);padding:25px;border-radius:16px;border:1px solid #b9aa98;color:#382e29;background:#fffaf3}
+dialog::backdrop {background:#2b2827a3}
+dialog ol {padding-left:24px;line-height:1.5}
+dialog li {margin:10px 0}
+body.nurse {background:#f5f5ef;color:#1d302d;min-height:100vh;--line:#cdd5cc;--muted:#53645e}
+.nurse .mast {background:#173f35;color:#fcfcf7;border:0}
+.nurse #roleName {border-color:#4d6b60}
+.nurse .setting {color:#c9dacd}
+.nurse-head {position:relative;padding:30px 0 22px}
+.nurse-head h1 {font-size:clamp(32px,4vw,51px);letter-spacing:-.055em;line-height:1.08;margin:7px 0}
+.nurse-head .eyebrow {color:#53645e}
+.nurse-head p {color:#53645e;font-size:15px}
+.chart-tag {display:inline-block;margin-top:12px;color:#284651;font-size:13px;border-left:3px solid #738e97;padding-left:8px}
+.vitals {display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border:1px solid var(--line);border-radius:9px}
+.vitals>div {padding:16px;min-width:0}
+.vitals>div+div {border-left:1px solid var(--line)}
+.vitals h3 {font-size:12px;color:var(--muted);letter-spacing:.035em}
+.vitals summary {font-size:clamp(17px,2vw,26px);font-weight:650;letter-spacing:-.035em;padding:5px 0;font-variant-numeric:tabular-nums}
+.vitals details p {font-size:13px;line-height:1.5;margin-top:5px}
+.empty-value {display:inline-block;padding-top:9px;color:var(--muted);font-size:14px}
+.nurse-tabs {display:flex;margin:22px 0 16px;border-bottom:1px solid var(--line);gap:20px}
+.nurse-tabs button {background:transparent;color:var(--muted);padding:10px 0;border-bottom:3px solid transparent;border-radius:0}
+.nurse-tabs button[aria-pressed=true] {color:#173f35;border-color:#275e50}
+.nurse-content {display:grid;grid-template-columns:1.3fr 1fr;gap:16px;align-items:start}
+.ledger {min-width:0;background:white;border:1px solid var(--line);border-radius:9px;padding:clamp(15px,2vw,26px)}
+.ledger h2 {font-size:22px;letter-spacing:-.035em}
+.ledger details {border-top:1px solid var(--line)}
+.ledger details:first-of-type {margin-top:12px}
+.ledger details p,.ledger>p {font-size:14px;line-height:1.5;margin:6px 0 12px}
+.ledger summary {text-transform:none;font-size:14px}
+.section-heading {display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.ledger small {color:var(--muted)}
+.ledger table {width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin:15px 0}
+th,td {text-align:left;border-bottom:1px solid var(--line);padding:10px 4px;font-size:14px}
+th {font-size:12px;color:var(--muted)}
+.handoff {grid-column:1/-1;max-width:820px;width:100%}
+.sbar-line {display:grid;grid-template-columns:115px 1fr;border-top:1px solid var(--line);gap:12px;padding:12px 0}
+.sbar-line:first-of-type {margin-top:10px}
+.sbar-line h3,.handoff label {font-size:14px;font-weight:700}
+.sbar-line p {line-height:1.48;font-size:15px}
+.handoff label {display:block;margin:10px 0 6px}
+.handoff textarea {resize:vertical;width:100%;border:1px solid #bbc9bd;border-radius:6px;padding:10px}
+.copy-row {display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:10px}
+.copy-row button:not(:disabled) {background:#275e50}
+.unavailable {margin:48px 0}
+.unavailable p {margin:12px 0}
+@media(min-width:800px){.chart-tag {position:absolute;right:0;top:42px}}
+@media(max-width:720px){
+  .mast {padding:12px 16px;gap:12px}main {padding:0 16px 25px}.setting {display:none}
+  .patient-grid,.patient-lower,.nurse-content {grid-template-columns:1fr}
+  .patient-grid {gap:12px}.patient-lower {padding:25px 0;gap:26px}
+  .visit-head {padding:24px 0 18px}.bedside {padding:17px 20px}.bedside h2 {font-size:24px;margin-top:4px}.bedside p {margin-top:7px}
+  .vitals {grid-template-columns:1fr 1fr}.vitals>div {padding:12px}.vitals>div:nth-child(3) {border-left:0}.vitals>div:nth-child(n+3) {border-top:1px solid var(--line)}
+  .sbar-line {grid-template-columns:1fr;gap:4px}.section-heading {flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:no-preference){button,summary {transition:background-color .15s,color .15s}}
+
+
+.personal-label {font-size:14px;font-weight:600}
+#personalQuestion {display:block;width:100%;resize:vertical;background:#fffdf9;color:inherit;line-height:1.45;border:1px solid #b9aea1;border-radius:7px;padding:10px}
+.vitals summary {list-style:none}
+.vitals summary::-webkit-details-marker,.ecg-record summary::-webkit-details-marker {display:none}
+.vitals summary strong {font-weight:650}
+.vitals summary small {display:block;color:var(--muted);font-size:12px;font-weight:500;letter-spacing:0;margin-top:2px}
+.ecg-record summary {display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-inline:0;list-style:none}
+.ecg-record summary b {font-weight:600;text-align:right;max-width:64%}
+.ledger .correction {border-left:3px solid #99613b;padding:6px 10px;background:#fbf3e9}
+@media(max-width:720px){.setting {display:block;font-size:11px}.mast {gap:9px}#roleName {padding-left:9px}}
+
+
+.ledger .sample-change {margin:14px 0 3px;padding:10px 12px;border-left:3px solid #42767b;background:#e7ede4;color:#30545c}
+.sample-change b {font-variant-numeric:tabular-nums}
+.handoff .section-heading {margin-bottom:12px}
+.handoff textarea {display:block}
+
+/* ---------------- Nursing workspace: list, red flags, due next, vitals with NEWS2, Dil draft ---------------- */
+.nurse {--red:#a33c32;--red-bg:#fcf0ed;--amber:#94621c;--amber-bg:#fcf5e6;--teal:#275e50;--brand:#275e50;--brand-dark:#173f35;font-family:Inter,'Segoe UI',sans-serif}
+.nurse button.ghost {background:transparent;color:#275e50;box-shadow:inset 0 0 0 1px #bbc9bd}
+.back {display:inline-block;margin-top:18px;font-size:14px;color:#275e50}
+.nurse-head .calls {color:var(--red)}
+/* patient list */
+.assign {margin:0 0 14px}
+.assign summary {font-size:14px;color:#275e50}
+.assign.chip summary {display:inline-flex;gap:6px;align-items:center;list-style:none;cursor:pointer;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:13px}
+.assign.chip summary::-webkit-details-marker {display:none}
+.assign.chip[open] summary {border-color:var(--teal)}
+.assign-list {display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:6px 18px;padding:4px 0 12px;font-size:14px}
+.pt-head,.pt-row {display:grid;grid-template-columns:minmax(190px,1.5fr) 130px 150px 150px minmax(200px,1.6fr);gap:16px;align-items:center}
+.pt-head {padding:0 18px 6px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.pt-list {display:grid;gap:8px}
+.pt-row {padding:14px 18px;background:#fff;border:1px solid var(--line);border-left:5px solid #cdd5cc;border-radius:9px;color:inherit;text-decoration:none}
+.pt-row:hover {border-color:#bbc9bd}
+.pt-row.call {border-left-color:var(--red)}.pt-row.urgent {border-left-color:var(--amber)}.pt-row.watch {border-left-color:#7f98a0}
+.pt-row span {display:flex;flex-direction:column;gap:2px;min-width:0}
+.pt-row b,.pt-row strong {font-variant-numeric:tabular-nums}
+.pt-row small {color:var(--muted);font-size:12.5px;line-height:1.35}
+.pt-who strong {font-size:17px}
+.win-bar {display:block!important;height:4px;border-radius:2px;background:#dde6e7;margin-top:5px;overflow:hidden}
+.win-bar i {display:block;height:100%;background:var(--teal)}
+.pt-news.medium b,.pt-news.low-medium b {color:var(--amber)}.pt-news.high b {color:var(--red)}
+.pt-trop.red b {color:var(--red)}.pt-trop.amber b {color:var(--amber)}.pt-trop.green b {color:#267254}
+.pt-news.partial b {color:#4a4740}
+.pt-flag {font-size:14px;line-height:1.35;display:block!important}
+.lvl {display:inline-block;font-style:normal;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border-radius:4px;padding:2px 6px;margin-right:7px;vertical-align:1px}
+.lvl.call {background:var(--red);color:#fff}.lvl.urgent {background:var(--amber-bg);color:var(--amber);box-shadow:inset 0 0 0 1px #e7c98f}.lvl.watch {background:#e8eff0;color:#53645e}
+.foot {margin-top:14px;font-size:13px;color:var(--muted)}
+/* red flags */
+.flags {display:grid;gap:8px;margin-bottom:14px}
+.flags.none p {font-size:14px;color:#267254;padding:10px 14px;background:#eaf4ee;border-radius:8px}
+.flag {display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:9px;background:#fff;border:1px solid var(--line)}
+.flag.call {background:var(--red-bg);border-color:#e3b4b0}
+.flag.urgent {background:var(--amber-bg);border-color:#ecd3a4}
+.flag b {display:block;font-size:15.5px}
+.flag small {display:block;margin-top:3px;font-size:13px;color:var(--muted);line-height:1.4}
+.flag.call b {color:var(--red)}
+/* due next */
+.due {display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.due h2 {font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.due ol {display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.due li {display:flex;gap:8px;align-items:baseline;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13.5px}
+.due li b {font-variant-numeric:tabular-nums}
+.due li.soon b {color:var(--amber)}.due li.over {border-color:#e3b4b0;background:var(--red-bg)}.due li.over b {color:var(--red)}
+/* vitals */
+.vitals-panel {margin-bottom:4px}
+.news2-now {margin-top:10px;font-size:14.5px}
+.news2-now b {font-size:17px;margin-right:4px}
+.news2-now.medium b,.news2-now.low-medium b {color:var(--amber)}.news2-now.high b {color:var(--red)}
+.table-scroll {overflow-x:auto}
+.vitals-table th[scope=row] {font-size:14px;font-weight:650;white-space:nowrap;color:inherit}
+.vitals-table th[scope=row] small {display:block;font-weight:500;font-size:12px;color:var(--muted)}
+.vitals-table td {white-space:nowrap}
+.vitals-table td.s1 {background:#fdf6e6}.vitals-table td.s2 {background:#fae6c4}.vitals-table td.s3 {background:#f6d3cf;color:var(--red);font-weight:650}
+.vitals-table td.missing {color:#bbc9bd}
+.vitals-table td.score.medium,.vitals-table td.score.low-medium {color:var(--amber)}.vitals-table td.score.high {color:var(--red)}
+.legend {font-size:12.5px;color:var(--muted);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.legend span {display:inline-block;min-width:20px;text-align:center;border-radius:3px;padding:0 4px}
+.legend .s1 {background:#fdf6e6}.legend .s2 {background:#fae6c4}.legend .s3 {background:#f6d3cf;color:var(--red)}.legend .missing {color:#bbc9bd}
+.vitals-form {display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px 14px;margin:14px 0 4px;padding:14px;background:#f8f8f3;border:1px solid var(--line);border-radius:8px}
+.vitals-form label {display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:650}
+.vitals-form label small {font-weight:400;color:var(--muted)}
+.vitals-form input,.vitals-form select {font:inherit;font-weight:400;border:1px solid #bbc9bd;border-radius:6px;padding:7px 8px;background:#fff;min-height:38px}
+.vitals-form .wide {grid-column:1/-1}
+.form-row {display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.form-row small {color:var(--red)}
+/* medicines, allergies, labs */
+.care-facts h3 {font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:16px 0 0}
+.care-facts summary {display:flex;justify-content:space-between;gap:12px;list-style:none}
+.care-facts summary::-webkit-details-marker {display:none}
+.care-facts summary b {font-weight:600;text-align:right}
+.row-missing {display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:12px 2px;font-size:14px}
+.row-missing b {font-weight:500;color:var(--muted)}
+.nurse-content>.care-facts {grid-column:1/-1}
+/* Dil draft */
+.ai-draft {margin:14px 0 6px;padding:14px 16px;border:1px solid #b8ccd0;border-radius:9px;background:#f1f4ee}
+.ai-draft h3 {font-size:15px}
+.ai-draft .sbar-line div p {line-height:1.5;font-size:15px;margin-bottom:6px}
+.ai-draft .hint {font-size:14px;color:var(--muted);margin-top:8px}.ai-draft .hint.err {color:var(--red)}
+.ai-draft #useRequest {margin-top:4px;min-height:34px;padding:4px 12px;font-size:13.5px}
+.cite {display:inline-block;min-width:17px;text-align:center;font-size:10.5px;line-height:15px;border-radius:8px;box-shadow:inset 0 0 0 1px #bbc9bd;color:#53645e;cursor:help;margin-left:1px}
+.dropped summary {font-size:13px;color:var(--muted)}
+.dropped p {font-size:13px;color:var(--muted)}
+.conf {display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;font-size:12.5px;color:var(--muted)}
+.conf>span {display:inline-flex;align-items:baseline;gap:5px;border-radius:999px;padding:3px 11px;background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+.conf b {font-size:16px;color:#1d302d;font-variant-numeric:tabular-nums}
+.conf .hi b {color:#267254}.conf .md b {color:var(--amber)}.conf .lo b {color:var(--red)}
+.conf .ca {cursor:help}
+@media(prefers-reduced-motion:no-preference){.conf .wait {animation:confpulse 1.2s ease-in-out infinite}}
+@keyframes confpulse {50% {opacity:.3}}
+@media(max-width:900px){
+  .pt-head {display:none}
+  .pt-row {grid-template-columns:1fr 1fr;gap:10px 16px}
+  .pt-who,.pt-flag {grid-column:1/-1}
+}
+.care-facts .meds ul {margin:0 0 12px;padding-left:18px;columns:2 260px;font-size:14px;line-height:1.7}
+.care-facts .meds[open] summary b {visibility:hidden}
+.nurse main button:not(.ghost):not([data-tab]):not(:disabled) {background:#173f35}
+
+/* ---- round 2: role switcher, escalation, ACVPU, voice, quiet rows, physician detail ---- */
+#roleSwitch {margin-left:auto}
+.mast .setting {margin-left:14px}
+.role-switch {display:inline-flex;gap:2px;padding:3px;border-radius:9px;background:#f0ece3;border:1px solid var(--line)}
+.role-switch .role {padding:5px 12px;border-radius:6px;font-size:13px;font-weight:600;color:#6b665c;text-decoration:none}
+.role-switch a.role:hover {background:#fff;color:#302e29}
+.role-switch .role.on {background:#fff;color:#302e29;box-shadow:0 1px 3px #0002}
+.role-switch .role.off {opacity:.45;cursor:not-allowed}
+.nurse .role-switch {background:#224a40;border-color:#31574b}
+.nurse .role-switch .role {color:#c6d7cf}
+.nurse .role-switch a.role:hover {background:#31574b;color:#fff}
+.nurse .role-switch .role.on {background:#fcfcf7;color:#173f35}
+
+.flag > div {flex:1;min-width:0}
+.flag .escalate {flex:none;align-self:center;background:var(--red);border-color:var(--red);color:#fff;font-size:13px;padding:7px 12px}
+.flag.urgent .escalate {background:#fff;color:var(--amber);border:1px solid #d9b679}
+.flag .sent {flex:none;align-self:center;font-size:13px;font-weight:650;color:#267254;background:#eaf4ee;border-radius:6px;padding:6px 10px}
+.escalate-form {margin-top:10px;display:grid;gap:6px}
+.escalate-form label {font-size:13px;font-weight:600}
+.escalate-form label small {font-weight:400;color:var(--muted)}
+.escalate-form textarea {width:100%;font:inherit;font-size:14px;padding:8px;border:1px solid var(--line);border-radius:7px;background:#fff}
+.escalate-form .form-row {display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.escalate-form .form-row small {margin:0}
+
+.news2-now.partial b {color:#4a4740}
+.acvpu-quick {display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0 4px;padding:9px 12px;border:1px dashed #d9b679;background:var(--amber-bg);border-radius:9px;font-size:14px}
+.acvpu-quick span {margin-right:6px}
+.acvpu-quick button {min-width:40px;padding:6px 0;font-weight:700;font-size:15px;background:#fff;color:#173f35;border:1px solid #bbc9bd}
+.acvpu-quick button:hover {border-color:var(--teal);background:#e7ede4}
+
+td.pain small {display:block;font-size:11px;color:var(--muted);font-weight:400}
+.cell-src summary {cursor:pointer;list-style:none;text-decoration:underline dotted;text-underline-offset:3px}
+.cell-src summary::-webkit-details-marker {display:none}
+.cell-src q {display:block;margin-top:4px;max-width:220px;white-space:normal;font-size:12px;color:#4a4740}
+
+.voice-entry {display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.voice-entry input {flex:1;min-width:220px;font:inherit;font-size:14px;padding:7px 10px;border:1px solid var(--line);border-radius:7px;background:#fff}
+.voice-entry small {flex-basis:100%;font-size:12px;color:var(--muted)}
+.voice-entry .err {color:var(--red)}
+.mic.on {background:var(--red);border-color:var(--red);color:#fff}
+.voice-card {border:1px solid #bbc9bd;background:#f1f4ee;border-radius:10px;padding:12px 14px;margin:6px 0 12px}
+.voice-card .heard {font-size:15px;margin:0 0 8px}
+.voice-card ul {list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.voice-card li q {display:block;margin-left:26px;font-size:12px;color:var(--muted)}
+.voice-card .form-row {display:flex;gap:10px;margin-top:10px}
+.nurse-obs ul {list-style:none;padding:0;margin:0;display:grid;gap:6px;font-size:14px}
+.nurse-obs b {text-transform:capitalize;margin-right:4px}
+.nurse-obs small {display:block;color:var(--muted);font-size:12px}
+
+.pt-quiet-list {margin-top:18px;border-top:1px solid var(--line);padding-top:10px}
+.pt-quiet-list h2 {font-size:13px;font-weight:600;color:var(--muted);margin:0 0 6px;text-transform:uppercase;letter-spacing:.06em}
+.pt-quiet {display:flex;gap:14px;align-items:center;padding:7px 4px;font-size:13.5px;color:#6b665c;border-bottom:1px solid #eee8dc}
+.pt-quiet > a:first-child {flex:1;color:inherit;text-decoration:none;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pt-quiet > a:first-child strong {color:#302e29;font-weight:600}
+.pt-quiet span {font-size:12.5px;white-space:nowrap}
+a.pull {flex:none;font-size:13px;font-weight:600;color:var(--teal);border:1px solid #bbc9bd;border-radius:6px;padding:4px 10px;text-decoration:none;background:#fff}
+a.pull:hover {background:#e7ede4}
+
+.trop-line {display:flex;gap:12px;align-items:baseline;padding:12px 16px;margin:0 0 14px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.trop-line span {font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.trop-line b {font-size:18px}
+.trop-line small {color:var(--muted)}
+.trop-line.amber b {color:var(--amber)}.trop-line.red b {color:var(--red)}.trop-line.green b {color:#267254}
+.phys-detail {margin-top:16px;border:1px solid var(--line);border-radius:10px;background:#fbf9f4}
+.phys-detail > summary {cursor:pointer;padding:12px 16px;font-weight:650;font-size:15px}
+.phys-detail > summary small {font-weight:400;color:var(--muted);margin-left:6px}
+.phys-detail[open] > summary {border-bottom:1px solid var(--line)}
+.phys-detail > section {margin:12px}
+@media (max-width:700px) {#roleSwitch {margin-left:0} .mast {flex-wrap:wrap} .pt-quiet span {display:none}}
+
+/* round 2 overrides: these buttons are not primary teal */
+.nurse main .flag.call button.escalate:not(.ghost):not([data-tab]):not(:disabled) {background:var(--red);color:#fff}
+.nurse main .flag.urgent button.escalate:not(.ghost):not([data-tab]):not(:disabled) {background:#fff;color:#7a4f0e;box-shadow:inset 0 0 0 1px #d9b679}
+.nurse main .acvpu-quick button:not(.ghost):not([data-tab]):not(:disabled) {background:#fff;color:#173f35;box-shadow:inset 0 0 0 1px #bbc9bd}
+.nurse main .acvpu-quick button:not(.ghost):not([data-tab]):not(:disabled):hover {background:#dae6d8}
+.nurse main button.mic.on:not(.ghost):not([data-tab]):not(:disabled) {background:var(--red)}
+.ledger details.cell-src {border-top:0;margin:0}
+.nurse-content > .trop-line,.nurse-content > .phys-detail {grid-column:1/-1}
+.phys-grid {display:grid;grid-template-columns:1.3fr 1fr;gap:0 4px;align-items:start}
+.phys-grid > section {margin:12px}
+@media (max-width:860px) {.phys-grid {grid-template-columns:1fr}}
+
+
+/* Nurse copilot: top-bar button and panel, same look as the physician copilot */
+#copilotSlot {display:flex}
+#copilotSlot:empty {display:none}
+.nurse .mast .copilot-call {display:inline-flex;gap:7px;align-items:center;padding:6px 11px;color:#1d302d;background:#fcfcf7;border:1px solid #bbc9bd;border-radius:8px;font:600 14px/1.2 Inter,'Segoe UI',sans-serif;cursor:pointer}
+.nurse .mast .copilot-call:hover,.nurse .mast .copilot-call[aria-expanded=true] {background:#dae6d8}
+.copilot-call svg,.nurse-copilot svg {width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+.nurse-copilot {margin:0 0 18px;padding:18px 24px;background:#f0f3ea;border:1px solid #cdd5cc;border-radius:15px;scroll-margin-top:16px;animation:nc-in .28s cubic-bezier(.2,.8,.2,1) both}
+@keyframes nc-in {from {opacity:0;transform:translateY(-6px)}}
+@media (prefers-reduced-motion:reduce) {.nurse-copilot {animation:none}}
+.nc-head {display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:1px solid #cdd5cc}
+.nc-ribbon {display:grid;place-items:center;width:42px;height:34px;border-radius:9px;background:#182e29;color:#d7e9ca}
+.nc-head h2 {margin:0;font:400 24px/1.1 Georgia,serif;letter-spacing:-.02em;color:#1d302d}
+.nc-case {color:#53645e;font-size:14px}
+.nurse main button.nc-close:not(.ghost):not([data-tab]):not(:disabled) {margin-left:auto;background:transparent;color:#275e50;padding:4px 0;font-weight:650;text-decoration:underline;text-underline-offset:3px;box-shadow:none}
+.nc-studio {display:grid;grid-template-columns:minmax(170px,.52fr) minmax(0,1fr);gap:18px;padding-top:14px}
+.nc-deck {display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px;background:#182e29;color:#d7e9ca;border-radius:11px;min-height:170px}
+.nc-state {font-size:12px;letter-spacing:.045em}
+/* Same ribbon as the physician copilot (copilot-motion.js), same size as in its record deck */
+.nc-deck copilot-ribbon {display:block;width:100%;height:100px;pointer-events:none}
+.nc-deck copilot-ribbon canvas {display:block;width:100%;height:100%}
+.nurse main .nc-deck button:not(.ghost):not([data-tab]):not(:disabled) {background:#e6f0d4;color:#213e30;border:0;border-radius:6px;padding:6px 12px;min-height:32px;font-weight:600;box-shadow:none}
+.nc-prompts {display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.nurse main .nc-prompts button:not(.ghost):not([data-tab]):not(:disabled) {padding:7px 10px;border-radius:7px;background:#fffefa;border:1px solid #cdd5cc;color:#173f35;font-weight:500;font-size:14px;box-shadow:none}
+.nurse main .nc-prompts button:not(.ghost):not([data-tab]):not(:disabled):hover {background:#e0e9dc}
+.nc-compose label {display:block;font-size:14px;font-weight:600;margin-bottom:5px}
+.nc-compose textarea {width:100%;min-height:72px;padding:10px;border:1px solid #bbc9bd;border-radius:8px;background:#fff;font:inherit;font-size:14px;resize:vertical}
+.nc-row {display:flex;gap:12px;align-items:center;margin-top:10px}
+.nurse main .nc-row button:not(.ghost):not([data-tab]):not(:disabled) {background:#fff;color:#1d302d;border:1px solid #bbc9bd;box-shadow:none;font-weight:650}
+.nc-row small {font-size:12.5px;color:#53645e}
+.nc-row .err {color:var(--red)}
+.nurse-copilot .voice-card {margin:16px 0 0;background:#fff;border-color:#cdd5cc}
+@media (max-width:700px) {
+  .nurse-copilot {padding:12px}
+  .nc-studio {grid-template-columns:1fr;gap:8px}
+  .nc-deck {flex-direction:row;min-height:0;justify-content:flex-start}
+  .nc-deck copilot-ribbon {width:75px;height:56px}
+  .nurse .mast .copilot-call {padding:6px 9px}
+}
+
+/* Narrow top bar: brand + Copilot on the first row, the role switch on its own row */
+@media (max-width:720px) {
+  .mast {flex-wrap:wrap;row-gap:10px}
+  .mast .setting {display:none}
+  #copilotSlot {order:2;margin-left:auto}
+  #roleSwitch {order:3;flex-basis:100%;margin-left:0}
+  #roleSwitch .role-switch {width:100%}
+  #roleSwitch .role {flex:1;text-align:center}
+}

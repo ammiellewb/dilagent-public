@@ -1,0 +1,477 @@
+body.in-case {
+  --paper:#f5f5ef; --ink:#1d302d; --muted:#53645e; --line:#cdd5cc; --brand:#275e50;
+  --brand-dark:#173f35; --tint:#e7ede4; --r:12px;
+  display:block; background:var(--paper); color:var(--ink); font-family:Inter,"Segoe UI",sans-serif;
+}
+[hidden] {display:none!important}
+.in-case *, .in-case *::before,.in-case *::after {box-sizing:border-box}
+.in-case .sidebar,.in-case .topbar,.in-case footer {display:none}
+.in-case .app-shell {margin:0;width:100%;padding:0}
+.in-case #main {display:grid;grid-template-columns:182px minmax(0,1fr);gap:0;width:100%;max-width:none;margin:0;padding:0!important;align-items:start}
+#illustrativeBanner:not([hidden]) {position:sticky;top:0;z-index:10;padding:5px 12px;text-align:center;color:#593511;background:#f2dfb9;font:600 12px/1.4 "Segoe UI",sans-serif}
+.workspace-rail {position:sticky;top:0;display:flex;flex-direction:column;min-height:calc(100dvh - 29px);padding:29px 15px 22px;background:#e8ede5;border-right:1px solid #cfd8cd;align-self:start}
+.rail-brand {display:flex;align-items:center;gap:10px;padding:0 8px 45px;white-space:nowrap}
+.rail-brand strong {font:650 22px/1.1 Georgia,serif;letter-spacing:-1px}
+.in-case .tabs {display:flex;flex-direction:column;gap:6px;overflow:visible;position:static;width:100%;background:none;border:0;padding:0;margin:0;box-shadow:none}
+.in-case .tabs .tab,.rail-tools {display:flex;align-items:center;gap:12px;width:100%;padding:11px 13px;border:0;border-radius:9px;background:transparent;color:#4b5b53;font:540 14px/1.2 "Segoe UI",sans-serif;cursor:pointer;transition:background .2s,transform .2s}
+.in-case .tabs .tab.active {background:#cfdccf;color:#18392c;font-weight:700}
+.in-case .tabs .tab:hover,.rail-tools:hover {background:#dae4d8}
+.in-case .tab::before {display:none}
+.in-case .tab svg,#openPhysicianVoice svg {width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+.rail-tools {margin-top:auto}
+.rail-tools span {font-size:18px}
+.case-desk {width:min(1200px,100%);padding:0 clamp(22px,4.4vw,74px) 44px;margin:0 auto;min-width:0}
+.desk-bar,.instrument-context,.patient-picker,.lab-figure figcaption,.next-review,.copilot-call {display:flex;align-items:center}
+.desk-bar {height:64px;justify-content:space-between;border-bottom:1px solid var(--line);color:var(--muted);font-size:13px}
+.desk-bar b {font-weight:650;color:var(--ink)}
+.desk-bar i {font-style:normal;margin:0 9px;color:#85978d}
+#openPhysicianVoice {display:inline-flex;gap:7px;align-items:center;padding:7px 12px;color:var(--ink);background:#fcfcf7;border:1px solid #bbc9bd;border-radius:8px;font-weight:600;cursor:pointer}
+#openPhysicianVoice:hover,#openPhysicianVoice[aria-expanded=true]{background:#dae6d8}
+.instrument-context {justify-content:space-between;gap:14px;padding:22px 0}
+.instrument-context small,.micro {display:block;color:var(--muted);font:650 11px/1.5 "Segoe UI",sans-serif;letter-spacing:.065em;text-transform:uppercase}
+.patient-picker {display:inline-flex;gap:10px;position:relative}
+.patient-picker h1 {margin:1px 0;font:500 clamp(32px,3vw,45px)/1.1 Georgia,serif;letter-spacing:-.06em;color:var(--ink)}
+.patient-picker span {width:7px;height:7px;border:solid var(--muted);border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.patient-picker select {position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.instrument-context p {margin:5px 0 0;color:var(--muted);font-size:14px}
+.instrument-context .case-identity {min-width:0}
+.encounter-facts .fact-chip {max-width:100%;flex-wrap:wrap;white-space:normal}
+.encounter-facts {margin-top:6px;font-size:13px;color:var(--muted)}
+.encounter-facts summary {width:fit-content;cursor:pointer}
+.encounter-facts[open] summary {margin-bottom:7px}
+.record-state {flex:none;text-align:right;font-size:13px}
+.record-state small {margin-top:3px;font-weight:500;letter-spacing:.03em;text-transform:none}
+.in-case :focus-visible,.patient-picker:focus-within {outline:3px solid #bc6d35;outline-offset:3px}
+.in-case button:active {translate:0 1px}
+#patientContent {min-width:0}
+.risk-field {position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:1fr .9fr;align-items:stretch;background:#182e29;color:#f0f3dc;border-radius:21px;min-height:275px}
+.reading {align-self:center;padding:clamp(23px,3.3vw,50px);padding-right:8px}
+.reading .micro {color:#bdd0b8;letter-spacing:.11em}
+.reading h2 {margin:12px 0;color:#f4f5df}
+.reading .score-state {font:normal clamp(34px,3.5vw,58px)/1.03 Georgia,serif;letter-spacing:-.047em;max-width:14ch}
+.reading .numeric {font:450 clamp(70px,7vw,108px)/.98 "Segoe UI",sans-serif;letter-spacing:-.085em;font-variant-numeric:tabular-nums}
+.numeric small {font-size:.44em;letter-spacing:-.04em;margin-left:4px}
+.reading p {max-width:42ch;margin:0 0 7px;color:#d3ded0;font-size:15px;line-height:1.48}
+.detail-link {padding:7px 0;background:transparent;color:var(--brand);border:0;cursor:pointer;font-weight:650}
+.detail-link:hover {text-decoration:underline;text-underline-offset:3px}
+.reading .detail-link {color:#e2edbf}
+.copilot-stage {background:none;border:0;color:#daedce;display:grid;align-content:center;justify-items:center;position:relative;cursor:pointer;min-width:0;padding:11px 12px 20px}
+copilot-ribbon {display:block;width:100%;height:clamp(160px,15vw,230px);pointer-events:none}
+copilot-ribbon canvas {display:block;width:100%;height:100%}
+.copilot-call {gap:9px;padding:6px 13px;border:1px solid #658276;border-radius:22px;font:600 13px/1.5 "Segoe UI",sans-serif;transition:background .2s,transform .25s}
+.copilot-call i {font:20px/1 Georgia,serif;color:#d2ffa9}
+.copilot-call b {font-weight:400}
+.copilot-stage:hover .copilot-call {background:#304b40;transform:translateY(-2px)}
+.risk-support {display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;margin:17px 0}
+.lab-figure,.next-review {margin:0;border:1px solid var(--line);background:#fffefa;border-radius:15px;padding:20px 24px}
+.lab-figure figcaption {justify-content:space-between}
+.lab-figure figcaption>span {color:var(--muted);font-size:12px}
+.lab-figure h3,.next-review h3,.case-sheet h2,.in-case .panel-head h2 {color:var(--ink);font:normal 26px/1.15 Georgia,serif;letter-spacing:-.04em}
+.lab-figure h3,.next-review h3 {margin:5px 0}
+.series-plot {display:block;width:100%;height:auto;max-height:150px;margin:5px auto;color:#ab593b}
+.plot-grid line {stroke:#d9dfd6;stroke-dasharray:3 4}
+.plot-grid text,.plot-time {fill:#53625b;font:11px "Segoe UI",sans-serif}
+.plot-value {fill:#803d22;font:600 14px "Segoe UI",sans-serif}
+.next-review {flex-direction:column;align-items:start;background:#e8eee3}
+.next-review p {color:#47594d;line-height:1.5;font-size:14px;max-width:32ch;margin:6px 0 18px}
+.review-action,#physicianVoice .primary {background:var(--brand-dark);color:white;border:0;border-radius:8px;padding:10px 15px;font-weight:600;cursor:pointer}
+.review-action {margin-top:auto}
+.review-action:hover {background:#285b46}
+.review-action span {margin-left:5px}
+.in-case .panel {background:#fffefa;border-radius:13px;box-shadow:none}
+#explanation {background:#fffefa;border-radius:12px;padding:20px 24px;margin:12px 0;border:1px solid var(--line)}
+.in-case #patientContent * {background-image:none}
+.case-sheet, #explanation, .review-surface { max-width: 900px; margin: 0 auto 24px; }
+#explanation { max-width: none; padding: 18px 0; border-top: 1px solid var(--line); }
+.case-sheet h2 { font-size: 32px; margin: 4px 0 14px; }
+.case-sheet article, .ecg, .review-more { border-top: 1px solid var(--line); padding: 15px 0; }
+.case-sheet .series { display: flex; flex-wrap: wrap; gap: 18px; margin: 20px 0; }
+.series details { flex: 1 1 140px; border-top: 2px solid #a8b5bb; padding: 12px 0; }
+.series summary small, .series summary b { display: block; }
+.series summary b { font: 500 32px/1.3 "Segoe UI",sans-serif; }
+.series em { font: 15px "Segoe UI",sans-serif; color: var(--muted); }
+.case-sheet summary, .review-more > summary, #devDialog summary { cursor: pointer; }
+.capture-note { margin: 0 0 16px; padding: 10px 15px; border-left: 3px solid #8ba1b1; background: #edf1f2; color: #354b58; }
+.review-surface > .panel, .case-sheet > .panel { padding: 14px; border-color: var(--line); margin-bottom: 16px; }
+.review-more { max-width: 900px; margin: auto; }
+.review-more > summary { font-weight: 600; margin-bottom: 12px; }
+#physicianVoice:not([hidden]) { max-width: 900px; margin: 18px auto; padding: 18px 24px; background: #f0f3f3; border: 1px solid #c7d0d3; border-radius: 6px; }
+#physicianVoice .panel { border: 0; box-shadow: none; background: transparent; }
+#physicianVoice .panel-head { display: flex; align-items: center; justify-content: flex-start; gap: 12px; padding: 0 0 12px; border-bottom: 1px solid var(--line); }
+#closeVoice { margin-left: auto; }
+#physicianVoice .card-body { padding: 14px 0 0; }
+#physicianVoice textarea { width: 100%; padding: 10px; min-height: 68px; border: 1px solid #97a9ae; background: #fff; }
+#physicianVoice label, #physicianVoice audio:not([hidden]) { display: block; margin-block: 10px; }
+#physicianVoice audio { max-width: 100%; }
+#physicianVoice blockquote { margin: 10px 0; padding: 8px 14px; border-left: 2px solid #91a5ad; }
+#physicianVoice details, #devDialog details { padding: 6px 0; }
+#devDialog { width: min(560px,94vw); padding: 24px; }
+#devDialog form { float: right; }
+#devDialog h2 { font: 27px Georgia,serif; margin: 0; }
+#devDialog summary { overflow-wrap: anywhere; }
+#physicianVoice:not([hidden]) {max-width:none;background:#f0f3ea;border-radius:15px;margin:0 0 18px}
+#physicianVoice .voice-ribbon {width:58px;height:42px;border-radius:9px;background:#182e29;flex:none}
+#physicianVoice .panel-head h2 {font-size:24px}
+#physicianVoice .panel-head [data-voice=case] {color:var(--muted)}
+#physicianVoice textarea {border-radius:8px}
+.case-sheet,.review-surface,.review-more {max-width:none}
+.case-sheet {background:#fffefa;border:1px solid var(--line);border-radius:14px;padding:22px 26px}
+@keyframes surface-enter {from {opacity:.35;transform:translateY(9px)} to {opacity:1;transform:translateY(0)}}
+@keyframes plot-enter {from {stroke-dashoffset:1} to {stroke-dashoffset:0}}
+@media(prefers-reduced-motion:no-preference){
+  .surface-arrive,#explanation:not([hidden]),#physicianVoice:not([hidden]),dialog[open] {animation:surface-enter .32s cubic-bezier(.2,.8,.2,1) both}
+  .surface-arrive .series-plot polyline {stroke-dasharray:1;animation:plot-enter .68s ease-out both}
+  .in-case button {transition:background-color .18s,translate .12s}
+}
+@media(max-width:1020px) and (min-width:701px){
+  .in-case #main {grid-template-columns:92px minmax(0,1fr)}
+  .workspace-rail {padding-inline:8px}
+  .rail-brand {justify-content:center;padding:0 0 32px}
+  .rail-brand strong {display:none}
+  .in-case .tabs .tab,.rail-tools {flex-direction:column;justify-content:center;gap:4px;padding:8px 2px;font-size:12px}
+  .case-desk {padding-inline:24px}
+}
+@media(max-width:700px) {
+  .in-case #main {display:block}
+  .workspace-rail {position:fixed;z-index:9;top:auto;bottom:0;left:0;right:0;min-height:0;padding:5px 6px max(5px,env(safe-area-inset-bottom));border:0;border-top:1px solid #bdc9bd;background:#eaf0e6}
+  .rail-brand,.rail-tools {display:none}
+  .in-case .tabs {flex-direction:row;gap:0}
+  .in-case .tabs .tab {flex:1;min-width:0;flex-direction:column;gap:4px;padding:5px 1px;font-size:11px}
+  .case-desk {padding:0 15px 80px}
+  .desk-bar {height:48px;font-size:12px}
+  .instrument-context {padding:16px 0;align-items:start}
+  .instrument-context p {font-size:13px}
+  .record-state {font-size:11px}
+  .record-state small {font-size:10px}
+  .risk-field {min-height:0;grid-template-columns:minmax(0,1fr) 38%;border-radius:15px}
+  .reading {padding:19px 0 19px 17px}
+  .reading .micro {font-size:10px}
+  .reading .score-state {font-size:30px}
+  .reading .numeric {font-size:66px}
+  .reading p {font-size:13px;line-height:1.42}
+  .copilot-stage {padding:4px 5px 8px 0}
+  copilot-ribbon {height:110px}
+  .copilot-call {padding:4px 6px;font-size:11px;gap:3px}
+  .copilot-call i {display:none}
+  .risk-support {grid-template-columns:1fr;gap:10px;margin:10px 0}
+  .lab-figure,.next-review,.case-sheet {padding:15px 17px}
+  .series-plot {max-height:127px}
+  .next-review h3,.lab-figure h3 {font-size:23px}
+  #physicianVoice:not([hidden]) {padding:12px}
+  #physicianVoice .panel-head {gap:7px}
+  #physicianVoice .panel-head h2 {font-size:21px}
+  .in-case .stack {min-width:0}
+  .in-case .chart-grid,.in-case .workspace-grid {display:block}
+  .in-case .source-text {overflow-wrap:anywhere}
+}
+@media(prefers-reduced-motion:reduce){.in-case *,.in-case *::before,.in-case *::after {animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+body:not(.in-case) .sidebar { background: #223541; }
+body:not(.in-case) .brand { gap: 10px; color: white; }
+body:not(.in-case) .brand .label { font: 600 24px Georgia,serif; letter-spacing: -.8px; }
+body:not(.in-case) .button.primary { background: #244a62; border-color: #244a62; }
+body:not(.in-case) .panel { border-radius: 6px; box-shadow: none; }
+
+.desk-actions {display:flex;align-items:center;gap:12px}
+#devOpen {border:0;background:transparent;color:#56665b;font:inherit;cursor:pointer;padding:7px 3px}
+#measurementInspector {padding:14px 16px;background:#edf1e9;border-radius:10px;margin:16px 0}
+#measurementInspector label {display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-weight:650}
+#measurementInspector output {margin-left:auto;font-variant-numeric:tabular-nums}
+#measurementInspector input {flex:1 0 100%;width:100%;accent-color:#386b55;cursor:pointer}
+#measurementInspector blockquote {margin:9px 0 0;color:var(--muted);font-size:14px}
+.case-sheet .series-plot {cursor:crosshair}
+.selected-point {stroke:#793d28;stroke-width:4;paint-order:stroke;fill:#faf6ed}
+@media(max-width:400px){.desk-actions{gap:7px}.desk-bar i{margin:0 3px}.desk-bar{font-size:11px}.copilot-call{letter-spacing:-.02em}}
+
+.mobile-crumb {display:none}
+.in-case .tabs .tab {position:relative;isolation:isolate}
+.in-case .tabs .tab.active {background:transparent}
+.nav-active {position:absolute;inset:0;border-radius:9px;background:#cfdccf;z-index:-1;pointer-events:none}
+.voice-prompts {display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}
+.voice-prompts button {padding:7px 10px;border-radius:7px;background:#fffefa;border:1px solid var(--line);color:var(--brand-dark);cursor:pointer}
+.voice-prompts button:hover {background:#e0e9dc}
+@media(min-width:701px) and (max-height:820px) {
+ .desk-bar {height:51px}
+ .instrument-context {padding:15px 0}
+ .reading {padding-block:22px}
+ .risk-field {min-height:238px}
+ copilot-ribbon {height:153px}
+ .lab-figure,.next-review {padding:16px 20px}
+ .lab-figure .series-plot {max-height:112px}
+}
+@media(max-width:700px) {
+ .desktop-crumb {display:none}
+ .desk-bar .mobile-crumb {display:inline-flex;align-items:center;gap:5px;vertical-align:middle;min-height:44px;padding:0;border:0;background:transparent;color:var(--brand-dark);font:inherit;font-weight:600;cursor:pointer}
+ .mobile-crumb .dil-heart {width:20px;height:20px}
+ .in-case #toast {bottom:76px;left:50%;max-width:90vw;width:max-content}
+ .reading .micro {text-transform:none;letter-spacing:.035em;font-size:11px}
+}
+
+.voice-studio {display:grid;grid-template-columns:minmax(170px,.52fr) minmax(0,1fr);gap:18px}
+.record-deck {display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:13px;background:#182e29;color:#d7e9ca;border-radius:11px}
+.record-deck [data-voice=mic-state] {font-size:12px;letter-spacing:.045em}
+#physicianVoice .record-deck .voice-ribbon {width:100%;height:100px;background:transparent}
+#physicianVoice .record-deck .voice-toolbar {display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px}
+#physicianVoice .record-deck button {flex:none;margin:0;min-height:32px;width:auto;border-radius:6px;background:#e6f0d4;color:#213e30;border:0;padding:6px 10px}
+#physicianVoice .record-deck button:disabled {opacity:.5}
+#physicianVoice [data-voice=output]:not(:empty) {margin-top:16px;border-top:1px solid var(--line);padding:12px 0}
+#physicianVoice [data-voice=output] section {padding-block:4px}
+#physicianVoice [data-voice=status]:empty {display:none}
+#physicianVoice .voice-composer textarea {min-height:72px;margin-top:5px}
+@media(max-width:700px) {
+ .voice-studio {grid-template-columns:1fr;gap:8px}
+ .record-deck {display:grid;grid-template-columns:75px 1fr;text-align:left;justify-items:start;column-gap:13px}
+ #physicianVoice .record-deck .voice-ribbon {grid-column:1;grid-row:1/3;height:58px}
+ .record-deck [data-voice=mic-state],#physicianVoice .record-deck .voice-toolbar {grid-column:2;justify-content:start}
+ .record-deck [data-voice=mic-state]{grid-row:1}
+}
+body:not(.in-case) {--paper:#f5f5ef;--ink:#1d302d;--brand:#275e50;--brand-dark:#173f35;--line:#cdd5cc;background:#f5f5ef}
+body:not(.in-case) .sidebar {background:#20392f}
+body:not(.in-case) .topbar {background:#f5f5ef;border-bottom:1px solid #cdd5cc}
+body:not(.in-case) .board-head h1,body:not(.in-case) .page-head h1 {font:normal 38px/1.12 Georgia,serif;letter-spacing:-.055em}
+body:not(.in-case) .button.primary {background:#214b3a;border-color:#214b3a}
+body:not(.in-case) .panel {border-radius:13px;box-shadow:none}
+body:not(.in-case) .board-actions .spark::before {display:none}
+
+body:has(#illustrativeBanner:not([hidden])) {--model-strip:27px}
+@media(min-width:701px){.workspace-rail {top:var(--model-strip,0px);min-height:calc(100dvh - var(--model-strip,0px))}}
+#physicianVoice,#resultTrend,.reading h2 {scroll-margin-top:calc(var(--model-strip,0px) + 8px)}
+
+.case-desk {overflow-anchor:none}
+.case-desk:has(#physicianVoice:not([hidden])) .copilot-stage {display:none}
+.case-desk:has(#physicianVoice:not([hidden])) .risk-field {grid-template-columns:1fr;min-height:0}
+.case-desk:has(#physicianVoice:not([hidden])) .reading {padding:18px 24px}
+.case-desk:has(#physicianVoice:not([hidden])) .reading .numeric {font-size:54px}
+
+.revision-comparison,.evidence-clock,.review-priorities {margin:16px 0;padding:18px 22px;border:1px solid var(--line);border-radius:12px;background:#fffefa;color:var(--ink)}
+.revision-comparison h3,.review-priorities h3 {margin:5px 0;font:normal 25px/1.2 Georgia,serif}
+.revision-comparison p,.review-priorities p,.cutoff-summary {margin:7px 0;color:var(--muted);line-height:1.45}
+.revision-comparison table {width:100%;min-width:0;border-collapse:collapse;table-layout:fixed;font-size:14px}
+.revision-comparison th,.revision-comparison td {padding:8px 6px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);overflow-wrap:anywhere;white-space:normal}
+.revision-comparison th:first-child {width:38%}
+.revision-comparison blockquote {margin:8px 0;padding-left:12px;border-left:2px solid #849f8b}
+.revision-comparison summary {cursor:pointer;color:var(--brand);font-weight:600}
+.withdrawal-track {display:flex;flex-wrap:wrap;gap:12px;margin-block:14px 26px}
+.withdrawal-track > div {display:grid;gap:2px;padding:6px 14px;border-left:3px solid #618565}
+.withdrawal-track small,.withdrawal-track span {font-size:12px}
+.withdrawal-track .retired-sample {border-color:#ae714e;transform:translateY(9px)}
+.retired-sample strong {text-decoration:line-through}
+@media(prefers-reduced-motion:no-preference){.retired-sample {animation:archive-sample .55s ease-out both}@keyframes archive-sample {from{transform:translateY(0)}to{transform:translateY(9px)}}}
+.evidence-clock {background:#e9efe4}
+.evidence-clock label,.evidence-clock > div {display:flex;justify-content:space-between;gap:12px}
+.evidence-clock label {font-weight:650}
+.evidence-clock input {width:100%;margin:12px 0 4px;accent-color:#386b55}
+.evidence-clock > div,.reading .risk-window {font-size:12px}
+.review-form { container-type:inline-size; }
+.review-priorities {
+  margin:12px clamp(8px, 2.5cqi, 22px) 16px;
+  padding:clamp(12px, 2.5cqi, 20px);
+  background:#f1f4eb;
+}
+.review-priorities h3 { margin:0 0 8px; font-size:21px; }
+.review-priorities .input-row {
+  grid-template-columns:minmax(0, 2fr) minmax(0, 3fr);
+  align-items:start;
+  gap:10px 16px;
+  padding:12px 0;
+  border-top:1px solid var(--line);
+}
+.review-priorities :is(.input-control,.input-evidence) { min-width:0; overflow-wrap:anywhere; }
+.review-priorities .evidence { box-sizing:border-box; max-width:100%; white-space:normal; }
+.review-priorities .inline-field { flex-wrap:wrap; }
+.review-priorities .priority-reason { margin:4px 0 0; line-height:1.4; }
+.review-priorities .priority-actions { border-top:1px solid var(--line); padding-top:12px; margin-top:0; }
+@container (max-width: 530px) {
+  .review-priorities .input-row { grid-template-columns:minmax(0,1fr); gap:8px; }
+}
+@container (max-width: 350px) {
+  .review-priorities .priority-actions { flex-direction:column; align-items:stretch; }
+  .review-priorities .priority-actions button { white-space:normal; }
+}
+.review-priorities .input-row {background:transparent}
+.priority-reason {display:block;color:#526c51;margin:4px 0;font-size:12px}
+@media(max-width:700px){.revision-comparison,.evidence-clock,.review-priorities {padding:13px}.revision-comparison th,.revision-comparison td {font-size:12px;padding:6px 3px}}
+
+.input-provenance {display:block;width:100%;color:var(--muted);font-size:11px}
+.review-priorities details {width:100%;font-size:12px}
+.priority-actions {display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:14px}
+
+.risk-field {grid-template-columns:1fr 1fr;min-height:0;align-items:center}
+.encounter-brief {min-width:0;margin:24px 30px;padding-left:28px;border-left:1px solid #506459}
+.encounter-brief h3 {margin:0 0 8px;color:#e9ecd9;font:normal 22px/1.1 Georgia,serif}
+.brief-row {border-top:1px solid #42584d}
+.brief-row summary {display:grid;grid-template-columns:84px 1fr 12px;align-items:baseline;gap:7px;padding:10px 0;cursor:pointer;list-style:none}
+.brief-row summary::-webkit-details-marker {display:none}
+.brief-row summary::after {content:'+';color:#bbd4bb}
+.brief-row[open] summary::after {content:'−'}
+.brief-row small {color:#c3d1c1;font-size:12px}
+.brief-row strong {color:#f5f5dc;font-size:15px;font-weight:550}
+.brief-row p,.brief-row .detail-link {color:#d2e2cf;font-size:13px}
+.decision-prompt {display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid var(--line);padding:12px 8px}
+#askClinicalQuestion {display:block;text-align:left;padding:5px 0;background:none;border:0;color:var(--ink);font:normal clamp(18px,2vw,27px)/1.15 Georgia,serif;cursor:pointer}
+#askClinicalQuestion:hover {text-decoration:underline;text-underline-offset:4px}
+#askClinicalQuestion span {font-family:sans-serif;color:#567766}
+.decision-prompt .copilot-stage {flex:none;display:flex;align-items:center;background:#1b322c;border-radius:30px;padding:0 14px 0 3px;gap:0;color:#e1ecd4}
+.decision-prompt copilot-ribbon {width:63px;height:43px}
+.decision-prompt .copilot-call {border:0;padding:0;font-size:12px;color:inherit}
+.decision-prompt .copilot-call i {display:none}
+@media(max-width:700px){
+ .risk-field {grid-template-columns:1fr}
+ .risk-field .reading {padding:17px 19px 10px}
+ .encounter-brief {margin:0 19px 10px;padding:8px 0 0;border-left:0;border-top:1px solid #53665b}
+ .encounter-brief h3 {font-size:16px;margin:0 0 6px}
+ .brief-row summary {grid-template-columns:85px 1fr 10px;padding:6px 0}
+ .brief-row strong {font-size:14px}
+ .decision-prompt {padding:11px 0;gap:8px}
+ .decision-prompt .copilot-stage {padding:0}
+ .decision-prompt copilot-ribbon {width:52px;height:47px}
+ .decision-prompt .copilot-call {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+}
+
+.brief-row em {display:block;color:#bacbbd;font:normal 12px/1.4 system-ui;margin-top:2px}
+.brief-row strong {line-height:1.35}
+
+.view-switch {display:flex;align-items:center}
+.view-switch details {position:relative}
+.view-switch summary {cursor:pointer;list-style:none;padding:7px 4px 7px 0}
+.view-switch summary::-webkit-details-marker {display:none}
+.view-switch nav {position:absolute;z-index:8;top:100%;left:0;width:168px;background:#fffefa;border:1px solid var(--line);border-radius:10px;padding:4px;box-shadow:0 5px 14px #23332912}
+.view-switch a {display:block;color:var(--ink);padding:10px;border-radius:6px;font-size:14px;text-decoration:none}
+.view-switch a:hover,.view-switch a:focus-visible {background:#e7ede4}
+
+.desk-actions .role-switch{margin-right:6px}
+@media(max-width:700px){.desk-actions .role-switch .role{padding:5px 8px}}
+
+.case-columns,.case-columns > * {min-width:0}
+.numeric-driver {grid-template-columns:minmax(0,1.6fr) minmax(30px,1fr) minmax(66px,auto)}
+.numeric-driver small {display:block;font-size:11px;color:var(--muted)}
+.numeric-driver b {text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+#physicianVoice:not([hidden]) {padding:0;background:#fafbf5;margin:0;border:1px solid #b8c8bc;overflow:hidden}
+#physicianVoice .panel-head {padding:12px 16px;gap:8px}
+#physicianVoice .panel-head h2 {font:normal 22px/1.1 Georgia,serif;letter-spacing:-.04em}
+#physicianVoice .panel-head [data-voice=case] {font-size:11px}
+#physicianVoice #closeVoice {margin-left:auto;font-size:12px}
+#physicianVoice .card-body {padding:0;display:flex;flex-direction:column}
+.voice-thread {overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;min-height:0;max-height:clamp(150px,39dvh,480px);padding:12px 14px;position:relative}
+#physicianVoice .voice-composer {padding:9px 14px 13px;border-top:1px solid #d2ddcf;background:#ebf0e7}
+#physicianVoice .voice-composer label {margin:0;font-size:12px;font-weight:650}
+#physicianVoice .voice-composer textarea {min-height:48px;max-height:104px;resize:vertical;margin:4px 0 7px}
+.voice-actions {display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#physicianVoice .voice-actions .record-deck {display:inline-flex;flex-direction:row;padding:2px 7px 2px 3px;gap:0;border-radius:7px;background:#214037}
+#physicianVoice .voice-actions .voice-ribbon {height:28px;width:33px}
+#physicianVoice .voice-actions .record-deck button {background:transparent;color:#fff;padding:4px;min-height:30px}
+#physicianVoice .voice-actions [data-voice=submit] {width:auto;margin:0 0 0 auto}
+.mic-indicator {font-size:10px;color:#536456}
+.voice-actions meter {width:42px}
+#physicianVoice .voice-question {font-size:14px;font-weight:650;padding:9px 11px;background:#e4eddf;border-radius:8px;margin:4px 0 7px}
+#physicianVoice [data-voice=output]:not(:empty) {margin:0;padding:2px 0;border:0}
+#physicianVoice [data-voice=output] p,.previous-exchange p {font-size:13px;line-height:1.5;margin:4px 0}
+.previous-exchange,.voice-thread details {font-size:12px;overflow-wrap:anywhere}
+.previous-exchange {border-bottom:1px solid #ced8ca}.previous-exchange summary {cursor:pointer}
+#physicianVoice [data-voice=status] {font-size:12px;margin:0 0 6px}
+@media(min-width:900px){
+  .case-desk:has(#physicianVoice:not([hidden])) {max-width:1550px;width:100%;padding-inline:clamp(18px,2.3vw,40px)}
+  .case-columns:has(#physicianVoice:not([hidden])) {display:grid;grid-template-columns:minmax(0,1fr) clamp(285px,27vw,415px);gap:clamp(12px,1.55vw,24px);align-items:start}
+  #physicianVoiceSlot {position:sticky;top:calc(var(--model-strip,0px) + 8px)}
+  .case-columns:has(#physicianVoice:not([hidden])) .risk-support {grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr))}
+  .case-columns:has(#physicianVoice:not([hidden])) .encounter-brief {border-left:0;border-top:1px solid #506459;padding:12px 0 0;margin:0 24px 18px}
+  .case-desk:has(#physicianVoice:not([hidden])) .reading .numeric {font-size:clamp(64px,6vw,92px)}
+}
+@media(max-width:899px){
+  .case-columns:has(#physicianVoice:not([hidden])) {display:flex;flex-direction:column;gap:10px}
+  .case-columns:has(#physicianVoice:not([hidden])) #patientContent:has(.risk-field) {display:contents}
+  .case-columns .risk-field {order:-2}
+  .case-columns #physicianVoiceSlot {order:-1}
+  .case-columns:has(#physicianVoice:not([hidden])) .voice-thread {max-height:27dvh}
+}
+
+@media(min-width:1260px) {
+  .case-desk:has(#physicianVoice:not([hidden])) .risk-field {grid-template-columns:1fr 1.05fr}
+  .case-columns:has(#physicianVoice:not([hidden])) .encounter-brief {border-top:0;border-left:1px solid #506459;margin:18px 16px 18px 0;padding:0 0 0 18px}
+}
+
+/* risk tab: contributing factors and local practice */
+.factor-sheet,.practice-sheet {border:1px solid var(--line);background:#fffefa;border-radius:15px;padding:20px 24px;margin:17px 0}
+.factor-sheet header,.practice-sheet header {display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:12px}
+.factor-sheet h3,.practice-sheet h3 {color:var(--ink);font:normal 26px/1.15 Georgia,serif;letter-spacing:-.04em;margin:5px 0 0}
+.factor-sheet header p,.practice-sheet header p {color:var(--muted);font-size:13px;margin:0;max-width:44ch}
+.factor-list {list-style:none;margin:0;padding:0}
+.factor-list li {display:grid;grid-template-columns:minmax(120px,1.1fr) minmax(80px,1.6fr) 46px 54px;gap:12px;align-items:center;padding:7px 0;border-top:1px solid #e6ebe3;font-size:14px}
+.factor-name small {color:var(--muted);font-size:11px}
+.factor-bar {height:8px;border-radius:99px;background:#e9eee6;overflow:hidden}
+.factor-bar i {display:block;height:100%;border-radius:99px;background:#a8463c}
+.factor-list li.down .factor-bar i {background:#2f7a5c}
+.factor-list b {text-align:right;font:650 15px/1 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums;color:var(--ink)}
+.factor-list em {font-style:normal;font-size:12px;color:#a8463c}.factor-list li.down em {color:#2f7a5c}
+.factor-note,.practice-hint {display:block;color:var(--muted);font-size:12px;line-height:1.5;margin:10px 0 0}
+.practice-sheet {background:#f3f1e7}
+.practice-note,.practice-row label {display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--muted);font-weight:600}
+.practice-sheet textarea,.practice-sheet select {font:inherit;font-size:14px;font-weight:400;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:#fff;resize:vertical}
+.practice-row {display:flex;gap:14px;align-items:end;flex-wrap:wrap;margin-top:10px}
+.practice-reuse,.practice-history {margin-top:16px}
+.practice-chip {display:block;width:100%;text-align:left;margin-top:6px;padding:8px 11px;border:1px solid var(--line);border-radius:10px;background:#fffefa;color:var(--ink);font-size:13px;cursor:pointer}
+.practice-chip:hover {border-color:var(--brand)}.practice-chip b {font-weight:650;margin-right:6px}.practice-chip i {color:var(--muted);font-style:normal}
+.practice-history ol {list-style:none;margin:6px 0 0;padding:0}
+.practice-history li {display:flex;gap:10px;align-items:baseline;padding:7px 0;border-top:1px solid #dfe0d3;font-size:13px}
+.practice-history li p {margin:2px 0;color:var(--ink)}.practice-history li small,.practice-empty {color:var(--muted);font-size:12px}
+@media (max-width:700px){.factor-list li {grid-template-columns:1fr 40px 50px}.factor-bar {display:none}.factor-sheet,.practice-sheet {padding:15px 17px}}
+.practice-sheet textarea {min-height:0;height:76px}
+.factor-rows .driver {padding:7px 0;border-top:1px solid #e6ebe3}
+.verdict-log {margin-top:22px}.verdict-log ol {list-style:none;margin:6px 0 0;padding:0}
+.verdict-log li {display:flex;gap:10px;align-items:baseline;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.verdict-log li p {margin:2px 0}.verdict-log li small {color:var(--muted);font-size:12px}
+.practice-all {float:right;font-size:12px;padding:0}
+.similar-verdicts {padding:16px 22px 18px;border-top:1px solid var(--line)}
+.similar-verdicts article {padding:9px 0;border-bottom:1px solid #e6ebe3;font-size:14px}.similar-verdicts article p {margin:2px 0}
+.similar-verdicts article small {color:var(--muted);font-size:12px}
+.practice-links {display:flex;gap:22px;flex-wrap:wrap;margin-top:14px;padding-top:10px;border-top:1px solid #dfe0d3}
+#rosterCopilot {margin-top:12px;border:1px solid #527467;color:#eff5e9;flex-shrink:0}
+#rosterCopilot:hover,#rosterCopilot:focus-visible {background:#31574b}
+#copilotPatients {width:min(410px,calc(100% - 32px));max-height:80dvh;overflow:auto}
+#copilotPatientList {display:grid;margin-top:12px}
+#copilotPatientList button {display:flex;align-items:center;justify-content:space-between;gap:12px;border:0;border-top:1px solid var(--line);padding:12px 8px;background:transparent;color:var(--ink);text-align:left}
+#copilotPatientList button:hover,#copilotPatientList button:focus-visible {background:#eaf0e6}
+#copilotPatientList small {color:var(--muted)}
+@media(max-width:750px){#rosterCopilot {width:42px;height:42px;margin:0;padding:0;justify-content:center}#rosterCopilot .label{display:none}}
+@media(max-width:400px){.sidebar{gap:5px;padding-inline:9px}}
+
+#evidenceReplay {margin:16px 0 20px;background:#eff3eb;border:1px solid #d0dbce;border-radius:14px;overflow:hidden}
+#cutoffReading {padding:18px 20px 4px}
+.cutoff-readings {display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cutoff-readings small {display:block;font-size:11px;color:#445b51;font-weight:650}
+.cutoff-readings b {display:block;margin:4px 0;color:#184b3d;font:normal clamp(28px,4vw,48px)/1.1 Georgia,serif;font-variant-numeric:tabular-nums}
+.cutoff-readings em {font:normal 13px system-ui}
+.cutoff-change {font-weight:650;color:#285748;margin:6px 0;font-size:14px}
+.cutoff-method {font-size:12px;color:#4a6257;margin:4px 0}
+#evidenceReplay .evidence-clock {margin:0;padding:12px 20px 14px;background:transparent}
+@media(max-width:480px){#cutoffReading{padding:14px 12px 4px}#evidenceReplay .evidence-clock{padding:10px 12px}.cutoff-readings{gap:8px}}
+
+.timing-study {padding:16px;margin-top:12px;border-radius:10px;background:#f4f3ea;color:#234239}
+.timing-study h3 {font:normal 23px/1.15 Georgia,serif;margin:5px 0 13px}
+.timing-study dl,.timing-study dd {margin:0}
+.timing-study dl>div {margin-bottom:7px}
+.timing-study dt,.timing-study p,.timing-study a {font-size:12px}
+.timing-study dd {display:flex;align-items:center;gap:8px}
+.timing-bar {height:6px;flex:1;display:block;background:#dce1d5}
+.timing-bar::before {content:'';display:block;width:var(--rate);height:100%;background:#497463}
+.timing-study dl>div:last-child .timing-bar::before {background:#9a662d}
+.timing-study strong {font-variant-numeric:tabular-nums}
+
+.response-scale {display:flex;gap:8px;align-items:center;margin:8px 20px 10px;font-size:10px;color:#526859;font-variant-numeric:tabular-nums}
+.response-scale[hidden] {display:none}
+.response-scale i {position:relative;display:block;flex:1;height:3px;background:#ccd8ca}
+.response-scale i::before {content:'';position:absolute;left:min(var(--score),var(--prior));right:calc(100% - max(var(--score),var(--prior)));height:3px;background:#32614c}
+.response-scale b,.response-scale em {position:absolute;top:50%;transform:translate(-50%,-50%);border:2px solid #275c45;border-radius:50%;width:10px;height:10px}
+.response-scale b {background:#eff3eb;left:var(--prior)}
+.response-scale em {background:#275c45;left:var(--score);transition:left .32s ease}
+@media(prefers-reduced-motion:reduce){.response-scale em{transition:none}}
+
+.cutoff-choices {display:flex;gap:6px;padding:0 20px 12px}
+.cutoff-choices[hidden] {display:none}
+.cutoff-choices button {padding:5px 10px;background:transparent;color:#294d3b;border:1px solid #a8b9a9;border-radius:16px;font-size:12px;cursor:pointer}
+.cutoff-choices button[aria-pressed="true"] {background:#254b3c;color:white;border-color:#254b3c}
+.guideline-scope { margin: 0 20px 16px; padding: 12px 16px; background: #f3f3e9; color: #203b30; border-radius: 8px; }
+.guideline-scope summary { cursor: pointer; font-weight: 650; }
+.guideline-scope small, .guideline-scope a { display: block; }
+.guideline-scope small { margin: 12px 0 3px; color: #4b6355; }
+.guideline-scope p { margin: 4px 0; }
+.guideline-scope blockquote { margin: 5px 0; padding-left: 12px; border-left: 2px solid #889d88; font: normal 19px/1.3 Georgia, serif; }

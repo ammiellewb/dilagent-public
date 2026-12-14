@@ -1,0 +1,108 @@
+'use strict';
+const acts = [
+  { title: 'Clinical impact' },
+  { title: 'Prediction task' },
+  { title: 'Use of Cohere' },
+  { title: 'Creativity & ambition' },
+];
+const presenters = [
+  'Mahek Patel',
+  'Mahek Patel',
+  'Mahek Patel',
+  'Ammielle',
+  'Ammielle',
+  'Ammielle',
+  'Ananya',
+  'Ananya',
+  'Anirudh Dabas',
+  'Anirudh Dabas',
+  'Maggie Lu',
+  'Maggie Lu',
+];
+// Each scene has a 25-second speaking slot. The rehearsal clock stays independent of navigation.
+const scenes = [
+  [
+    'shift',
+    'The evening shift',
+    'It’s 5:30 p.m.',
+    'A monitored room may open soon. Before Dr. White decides who needs it, he opens Dil to take a second look at bed 12.',
+    'It’s five thirty. Picture Dr. White near the end of his shift. A monitored room is about to open. Another round of tests takes time and costs money. Across the hall, a man came in short of breath. Before Dr. White makes a decision about the room, he needs to look at that chart again.',
+  ],
+  [
+    'patient',
+    'Bed 12 · synthetic encounter',
+    '“No chest pain.”',
+    'Rohan Shah, 64, came in short of breath and sweating. The reassuring-sounding line is only one part of his chart.',
+    'Meet Rohan Shah, our synthetic patient in bed twelve. He denies chest pain. He also has chronic kidney disease, which complicates how we interpret an elevated troponin. Dil brings the complaint, the ECG and the blood results together. Dr. White can go straight back to the words that support each finding.',
+  ],
+  [
+    'window',
+    'The first six hours',
+    'A second result changes the conversation.',
+    'Move through the chart as the blood results arrive. A clinician at arrival and a clinician three hours later have different evidence.',
+    'At arrival, there is one troponin of 185. Move the clock to three hours and the repeat of 342 appears. That rise deserves review alongside the ECG and clinical history. The practical win is seeing when another look is warranted. We haven’t measured beds or dollars saved. How do we turn the chart into an estimate?',
+  ],
+  [
+    'cutoff',
+    'Model inputs',
+    'What could we know by hour six?',
+    'A test can be drawn inside the window and reported outside it. The result-availability timestamp decides whether the value enters the model.',
+    'The challenge asks us to predict acute MI at presentation using the first six hours. This sample was drawn inside the window but reported ten minutes too late. It is excluded. Inside HDN, we fit a twenty-feature logistic model. We export the schema and fitted parameters so the laptop can score a case locally.',
+  ],
+  [
+    'score',
+    'Live model call',
+    'Shah’s estimate, explained.',
+    'The same scoring endpoint powers the physician workspace. Each comparison shows how the estimate changes when one model term returns to its training reference.',
+    'This calls the running model with Shah’s chart inputs. Read the percentage on screen, then the largest comparison. The model uses its fitted coefficients to show how the estimate moves with one term at its training reference, holding the others fixed. These comparisons explain the calculation. They cannot establish what caused an individual patient’s illness.',
+  ],
+  [
+    'evaluation',
+    'Held-out evaluation',
+    'Did the probabilities hold up?',
+    'The released grader evaluated 3,000 held-out encounters. Ranking patients and assigning credible probabilities are two separate tests.',
+    'On three thousand held-out encounters, 159 had an MI. The official grader reported an AUROC of point eight eight nine and a calibration slope of one point zero five five. The plot shows how predicted and observed risk align. These numbers describe the evaluated six-hour model. Where did those chart inputs come from?',
+  ],
+  [
+    'quote',
+    'Cohere · chart extraction',
+    'Show me the exact words.',
+    'Command A+ extracts ECG findings, troponin values and symptoms with the source words. Select a finding to check it against the chart.',
+    'A chart statement can change meaning if we lose a single word. Take the ECG finding. The note explicitly says no ST-segment elevation. Switch to the repeat troponin and the exact timestamp and units come with it. These are saved extraction results from our synthetic note, so anyone can inspect the source during a review.',
+  ],
+  [
+    'evidence',
+    'Cohere · retrieval',
+    'A good citation can still be a poor fit.',
+    'Cohere Embed 4 and Rerank 5 Pro find relevant Canadian Cardiovascular Society passages. The ECG and clinical context determine which guidance applies.',
+    'We filter the reviewed Canadian guidelines for applicability, then use Cohere Embed and Rerank to find relevant passages. Shah’s ECG has no ST elevation, which excludes this reperfusion passage. Try the search: if nothing clears the relevance threshold, we show that result. What if the clinician spots an error in the chart?',
+  ],
+  [
+    'revision',
+    'Cohere · voice evaluation',
+    '“That repeat was filed on the wrong encounter.”',
+    'Follow a recorded voice-workflow test from a proposed correction through confirmation and a refreshed assessment.',
+    'Imagine the repeat belonged to somebody else. A voice correction becomes a proposal. Only confirmation changes the active chart. In this recorded test the first measurement survives, the withdrawal stays in history, and the stale assessment is replaced. Prediction was pending in that run. Both tested routers passed all four frozen workflow cases.',
+  ],
+  [
+    'stages',
+    'Research · staged prediction',
+    'Six hours is a window. Care starts earlier.',
+    'We also tested models matched to the evidence available at four stages. Explore how cohort-level discrimination changed across the shift.',
+    'At arrival, the clinician has very little information. We tested a separate staged approach on the same held-out cohort. At arrival it reached point seven eight four AUROC, compared with point seven six three using the six-hour model on early data. These are cohort results. What does each person at the bedside actually see?',
+  ],
+  [
+    'handoff',
+    'One encounter · three perspectives',
+    'Who needs to know what next?',
+    'The physician sees the MI estimate. The nurse can compare chest pain, radiation and breathlessness across patient surveys and see the SMS reminders. Shah can open his blood results and report a change.',
+    'Back in Shah’s original encounter, switch from physician to nurse to patient. The nurse needs confirmed findings and a clear request for the next shift. Shah needs language he can use and a way to raise questions.',
+  ],
+  [
+    'bedside',
+    'Back in bed 12',
+    'Back to Mr. Shah.',
+    'Dr. White can now explain what changed, show where the evidence came from, and hear what the patient has to say.',
+    'Back at bed twelve, Dr. White pulls up a chair. “Mr. Shah, I’d like to go over your heart tests with you. First, can you tell me how you’re feeling now?” The chart, score and sources are there if either of them has questions. The care team makes the decision about what happens next.',
+  ],
+];

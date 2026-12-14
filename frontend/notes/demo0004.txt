@@ -1,0 +1,7 @@
+# FICTIONAL demo note assembled from demo_data/ for DEMO0004 by make_roster_notes.py; not a real patient.
+34-year-old man with sharp left-sided chest pain since lifting weights yesterday. The pain is worse on deep breathing and when pressing on the chest wall, and does not spread to the arm or jaw. No sweating, no nausea, no shortness of breath. No fever or cough. No past medical history and no family history of early heart disease.
+Vitals at 18 min after arrival: systolic BP 124 mmHg, diastolic BP 78 mmHg, heart rate 72 bpm, respiratory rate 14 breaths/min, temperature 36.8 °C.
+ECG at 24 min after arrival: rhythm normal sinus, ST segment normal, T waves normal, Q waves normal.
+Initial high-sensitivity troponin I drawn at 0.6 h after arrival: 3 ng/L.
+Repeat high-sensitivity troponin I drawn at 3.4 h after arrival: 3 ng/L.
+Initial labs: haemoglobin 152 g/L, wbc 6.8 10^9/L, sodium 141 mmol/L, potassium 4.0 mmol/L, creatinine 82 umol/L, glucose 5.2 mmol/L.

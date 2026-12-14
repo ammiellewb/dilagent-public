@@ -1,0 +1,29 @@
+# FICTIONAL DEMO NOTE (DEMO0011) - invented for the hackathon demo; not a real patient.
+Hospital Admission Note
+Patient: Mr. Olsen
+Age: 88 years
+Sex: male
+Reason for admission: Abdominal pain and vomiting
+Symptoms recorded at admission: abdominal pain, vomiting, diarrhea.
+History of Presenting Illness
+88-year-old man with two days of cramping lower abdominal pain, vomiting and watery diarrhea after a family meal. He is drinking little. No chest pain and no breathlessness. History of colon cancer treated with surgery and mild liver disease.
+Past Medical History (coded problem list)
+Malignancy
+Mild liver disease
+Initial Vital Signs
+Blood pressure: 98/56 mmHg
+Heart rate: 102 bpm
+Respiratory rate: 18 breaths/min
+Temperature: 37.4 °C
+Initial Laboratory Results
+Hemoglobin: 102 g/L
+White blood cell count: 13.0 10^9/L
+Sodium: 130 mmol/L
+Potassium: 3.3 mmol/L
+Creatinine: 118 µmol/L
+Glucose: 6.6 mmol/L
+Urea: 12.9 mmol/L
+High-sensitivity troponin I: not measured.
+Other Investigations
+ECG: not performed.
+Imaging ordered (results not yet available): X-ray, CT.

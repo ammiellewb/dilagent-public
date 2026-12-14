@@ -1,0 +1,28 @@
+# FICTIONAL DEMO NOTE (DEMO0008) - invented for the hackathon demo; not a real patient.
+Hospital Admission Note
+Patient: Mr. Haddad
+Age: 55 years
+Sex: male
+Reason for admission: Chest discomfort and reduced exercise tolerance
+Symptoms recorded at admission: chest discomfort, reduced exercise tolerance.
+History of Presenting Illness
+55-year-old man with two weeks of chest tightness when climbing stairs that settles within minutes of resting. No pain at rest, no sweating, no nausea. No fever or cough. He had a heart attack four years ago treated with a stent, and takes a statin for high cholesterol. History of peptic ulcer disease.
+Past Medical History (coded problem list)
+Peptic ulcer disease
+Initial Vital Signs
+Blood pressure: 138/84 mmHg
+Heart rate: 68 bpm
+Respiratory rate: 16 breaths/min
+Temperature: 36.7 °C
+Initial Laboratory Results
+Hemoglobin: 143 g/L
+White blood cell count: 7.0 10^9/L
+Sodium: 140 mmol/L
+Potassium: 4.2 mmol/L
+Creatinine: 90 µmol/L
+Glucose: 5.9 mmol/L
+Initial high-sensitivity troponin I: 6 ng/L.
+Repeat high-sensitivity troponin I at 3 hours: 7 ng/L.
+Other Investigations
+ECG: Sinus bradycardia. No ST-segment elevation or depression. No T-wave inversion. Pathological Q waves in the inferior leads.
+Imaging ordered (results not yet available): X-ray.

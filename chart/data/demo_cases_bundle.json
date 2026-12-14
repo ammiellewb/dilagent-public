@@ -1,0 +1,2972 @@
+{
+ "resourceType": "Bundle",
+ "type": "collection",
+ "meta": {
+  "tag": [
+   {
+    "system": "urn:better:demo",
+    "code": "fictional",
+    "display": "Invented for the hackathon demo; not a real patient"
+   }
+  ]
+ },
+ "entry": [
+  {
+   "fullUrl": "urn:better:Patient/DEMO0002",
+   "resource": {
+    "resourceType": "Patient",
+    "id": "DEMO0002",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:better:demo",
+       "code": "fictional",
+       "display": "Invented for the hackathon demo; not a real patient"
+      }
+     ]
+    },
+    "gender": "male",
+    "birthDate": "1968-07-22"
+   }
+  },
+  {
+   "fullUrl": "urn:better:Condition/demo0002-cond-1",
+   "resource": {
+    "resourceType": "Condition",
+    "id": "demo0002-cond-1",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:better:demo",
+       "code": "fictional",
+       "display": "Invented for the hackathon demo; not a real patient"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/DEMO0002"
+    },
+    "clinicalStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+       "code": "active"
+      }
+     ]
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+        "code": "problem-list-item"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "text": "Type 2 diabetes mellitus"
+    },
+    "onsetDateTime": "2019-03-12",
+    "recordedDate": "2019-03-12"
+   }
+  },
+  {
+   "fullUrl": "urn:better:Condition/demo0002-cond-2",
+   "resource": {
+    "resourceType": "Condition",
+    "id": "demo0002-cond-2",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:better:demo",
+       "code": "fictional",
+       "display": "Invented for the hackathon demo; not a real patient"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/DEMO0002"
+    },
+    "clinicalStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+       "code": "active"
+      }
+     ]
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+        "code": "problem-list-item"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "text": "Dyslipidemia"
+    },
+    "onsetDateTime": "2020-01-20",
+    "recordedDate": "2020-01-20"
+   }
+  },
+  {
+   "fullUrl": "urn:better:Condition/demo0002-cond-3",
+   "resource": {
+    "resourceType": "Condition",
+    "id": "demo0002-cond-3",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:better:demo",
+       "code": "fictional",
+       "display": "Invented for the hackathon demo; not a real patient"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/DEMO0002"
+    },
+    "clinicalStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+       "code": "active"
+      }
+     ]
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+        "code": "problem-list-item"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "text": "Tobacco use"
+    },
+    "onsetDateTime": "2015-06-01",
+    "recordedDate": "2015-06-01"
+   }
+  },
+  {
+   "fullUrl": "urn:better:Encounter/demo0002-enc-2026-05-14",
+   "resource": {
+    "resourceType": "Encounter",
+    "id": "demo0002-enc-2026-05-14",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:better:demo",
+       "code": "fictional",
+       "display": "Invented for the hackathon demo; not a real patient"
+      }
+     ]
+    },
+    "status": "finished",
+    "subject": {
+     "reference": "Patient/DEMO0002"
+    },
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB",
+     "display": "ambulatory"
+    },
+    "period": {
+     "start": "2026-05-14T09:00:00-05:00"
+    },
+    "reasonCode": [
+     {
+      "text": "Diabetes follow-up"
+     }
+    ],
+    "hospitalization": {
+     "dischargeDisposition": {
+      "text": "Returned home"
+     }
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:better:DiagnosticReport/demo0002-ecg-2024-09-10",
+   "resource": {
+    "resourceType": "DiagnosticReport",
+    "id": "demo0002-ecg-2024-09-10",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:better:demo",
+       "code": "fictional",
+       "display": "Invented for the hackathon demo; not a real patient"
+      }
+     ]
+    },
+    "status": "final",
+    "subject": {
+     "reference": "Patient/DEMO0002"
+    },
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "11524-6",
+       "display": "EKG study"
+      }
+     ],
+     "text": "12-lead ECG"
+    },
+    "effectiveDateTime": "2024-09-10T09:30:00-05:00",
+    "conclusion": "Normal sinus rhythm at 70 beats/min. No ST-segment or T-wave abnormality. No pathological Q waves."
+   }
+  },
+  {
+   "fullUrl": "urn:better:Observation/demo0002-creat-2026-05-14",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "demo0002-creat-2026-05-14",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:better:demo",
+       "code": "fictional",
+       "display": "Invented for the hackathon demo; not a real patient"
+      }
+     ]
+    },
+    "status": "final",
+    "subject": {
+     "reference": "Patient/DEMO0002"
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "text": "Creatinine"
+    },
+    "effectiveDateTime": "2026-05-14T09:45:00-05:00",
+    "valueQuantity": {
+     "value": 84,
+     "unit": "µmol/L"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:better:Patient/DEMO0003",
+   "resource": {
+    "resourceType": "Patient",
+    "id": "DEMO0003",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:better:demo",
+       "code": "fictional",
+       "display": "Invented for the hackathon demo; not a real patient"
+      }
+     ]
+    },
+    "gender": "female",
+    "birthDate": "1954-02-03"
+   }
+  },
+  {
+   "fullUrl": "urn:better:Condition/demo0003-cond-1",
+   "resource": {
+    "resourceType": "Condition",
+    "id": "demo0003-cond-1",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:better:demo",
+       "code": "fictional",
+       "display": "Invented for the hackathon demo; not a real patient"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/DEMO0003"
+    },
+    "clinicalStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+       "code": "active"
+      }
+     ]
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+        "code": "problem-list-item"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "text": "Type 2 diabetes mellitus"
+    },
+    "onsetDateTime": "2006-10-05",
+    "recordedDate": "2006-10-05"
+   }
+  },
+  {
+   "fullUrl": "urn:better:Condition/demo0003-cond-2",
+   "resource": {
+    "resourceType": "Condition",
+    "id": "demo0003-cond-2",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:better:demo",
+       "code": "fictional",
+       "display": "Invented for the hackathon demo; not a real patient"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/DEMO0003"
+    },
+    "clinicalStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+       "code": "active"
+      }
+     ]
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+        "code": "problem-list-item"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "text": "Rheumatoid arthritis"
+    },
+    "onsetDateTime": "2015-04-17",
+    "recordedDate": "2015-04-17"
+   }
+  },
+  {
+   "fullUrl": "urn:better:Condition/demo0003-cond-3",
+   "resource": {
+    "resourceType": "Condition",
+    "id": "demo0003-cond-3",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:better:demo",
+       "code": "fictional",
+       "display": "Invented for the hackathon demo; not a real patient"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/DEMO0003"
+    },
+    "clinicalStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+       "code": "active"
+      }
+     ]
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+        "code": "problem-list-item"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "text": "Hypertension"
+    },
+    "onsetDateTime": "2012-08-30",
+    "recordedDate": "2012-08-30"
+   }
+  },
+  {
+   "fullUrl": "urn:better:Encounter/demo0003-enc-2025-11-03",
+   "resource": {
+    "resourceType": "Encounter",
+    "id": "demo0003-enc-2025-11-03",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:better:demo",
+       "code": "fictional",
+       "display": "Invented for the hackathon demo; not a real patient"
+      }
+     ]
+    },
+    "status": "finished",
+    "subject": {
+     "reference": "Patient/DEMO0003"
+    },
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB",
+     "display": "ambulatory"
+    },
+    "period": {
+     "start": "2025-11-03T09:00:00-05:00"
+    },
+    "reasonCode": [
+     {
+      "text": "Pre-operative assessment for cataract surgery"
+     }
+    ],
+    "hospitalization": {
+     "dischargeDisposition": {
+      "text": "Returned home"
+     }
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:better:DiagnosticReport/demo0003-ecg-2025-11-03",
+   "resource": {
+    "resourceType": "DiagnosticReport",
+    "id": "demo0003-ecg-2025-11-03",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:better:demo",
+       "code": "fictional",
+       "display": "Invented for the hackathon demo; not a real patient"
+      }
+     ]
+    },
+    "status": "final",
+    "subject": {
+     "reference": "Patient/DEMO0003"
+    },
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "11524-6",
+       "display": "EKG study"
+      }
+     ],
+     "text": "12-lead ECG"
+    },
+    "effectiveDateTime": "2025-11-03T09:30:00-05:00",
+    "conclusion": "Normal sinus rhythm at 74 beats/min. No ST-segment depression or elevation. No T-wave inversion. No pathological Q waves."
+   }
+  },
+  {
+   "fullUrl": "urn:better:Observation/demo0003-creat-2026-06-22",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "demo0003-creat-2026-06-22",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:better:demo",
+       "code": "fictional",
+       "display": "Invented for the hackathon demo; not a real patient"
+      }
+     ]
+    },
+    "status": "final",
+    "subject": {
+     "reference": "Patient/DEMO0003"
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "text": "Creatinine"
+    },
+    "effectiveDateTime": "2026-06-22T09:45:00-05:00",
+    "valueQuantity": {
+     "value": 76,
+     "unit": "µmol/L"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:better:Observation/demo0003-creat-2025-11-03",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "demo0003-creat-2025-11-03",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:better:demo",
+       "code": "fictional",
+       "display": "Invented for the hackathon demo; not a real patient"
+      }
+     ]
+    },
+    "status": "final",
+    "subject": {
+     "reference": "Patient/DEMO0003"
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "text": "Creatinine"
+    },
+    "effectiveDateTime": "2025-11-03T09:45:00-05:00",
+    "valueQuantity": {
+     "value": 74,
+     "unit": "µmol/L"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:better:Patient/DEMO0005",
+   "resource": {
+    "resourceType": "Patient",
+    "id": "DEMO0005",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:better:demo",
+       "code": "fictional",
+       "display": "Invented for the hackathon demo; not a real patient"
+      }
+     ]
+    },
+    "gender": "female",
+    "birthDate": "1945-09-19"
+   }
+  },
+  {
+   "fullUrl": "urn:better:Condition/demo0005-cond-1",
+   "resource": {
+    "resourceType": "Condition",
+    "id": "demo0005-cond-1",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:better:demo",
+       "code": "fictional",
+       "display": "Invented for the hackathon demo; not a real patient"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/DEMO0005"
+    },
+    "clinicalStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+       "code": "active"
+      }
+     ]
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+        "code": "problem-list-item"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "text": "COPD (chronic obstructive pulmonary disease)"
+    },
+    "onsetDateTime": "2014-11-02",
+    "recordedDate": "2014-11-02"
+   }
+  },
+  {
+   "fullUrl": "urn:better:Condition/demo0005-cond-2",
+   "resource": {
+    "resourceType": "Condition",
+    "id": "demo0005-cond-2",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:better:demo",
+       "code": "fictional",
+       "display": "Invented for the hackathon demo; not a real patient"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/DEMO0005"
+    },
+    "clinicalStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+       "code": "active"
+      }
+     ]
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+        "code": "problem-list-item"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "text": "Dementia"
+    },
+    "onsetDateTime": "2023-05-16",
+    "recordedDate": "2023-05-16"
+   }
+  },
+  {
+   "fullUrl": "urn:better:Condition/demo0005-cond-3",
+   "resource": {
+    "resourceType": "Condition",
+    "id": "demo0005-cond-3",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:better:demo",
+       "code": "fictional",
+       "display": "Invented for the hackathon demo; not a real patient"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/DEMO0005"
+    },
+    "clinicalStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+       "code": "active"
+      }
+     ]
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+        "code": "problem-list-item"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "text": "Hypertension"
+    },
+    "onsetDateTime": "2005-03-08",
+    "recordedDate": "2005-03-08"
+   }
+  },
+  {
+   "fullUrl": "urn:better:Encounter/demo0005-enc-2026-02-09",
+   "resource": {
+    "resourceType": "Encounter",
+    "id": "demo0005-enc-2026-02-09",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:better:demo",
+       "code": "fictional",
+       "display": "Invented for the hackathon demo; not a real patient"
+      }
+     ]
+    },
+    "status": "finished",
+    "subject": {
+     "reference": "Patient/DEMO0005"
+    },
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "IMP",
+     "display": "inpatient"
+    },
+    "period": {
+     "start": "2026-02-09T09:00:00-05:00"
+    },
+    "reasonCode": [
+     {
+      "text": "COPD exacerbation"
+     }
+    ],
+    "hospitalization": {
+     "dischargeDisposition": {
+      "text": "Discharged home after 4 days"
+     }
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:better:DiagnosticReport/demo0005-ecg-2026-02-09",
+   "resource": {
+    "resourceType": "DiagnosticReport",
+    "id": "demo0005-ecg-2026-02-09",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:better:demo",
+       "code": "fictional",
+       "display": "Invented for the hackathon demo; not a real patient"
+      }
+     ]
+    },
+    "status": "final",
+    "subject": {
+     "reference": "Patient/DEMO0005"
+    },
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "11524-6",
+       "display": "EKG study"
+      }
+     ],
+     "text": "12-lead ECG"
+    },
+    "effectiveDateTime": "2026-02-09T09:30:00-05:00",
+    "conclusion": "Sinus tachycardia at 108 beats/min. Nonspecific T-wave abnormality. No ST-segment elevation or depression. No pathological Q waves."
+   }
+  },
+  {
+   "fullUrl": "urn:better:Observation/demo0005-trop-2026-02-09",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "demo0005-trop-2026-02-09",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:better:demo",
+       "code": "fictional",
+       "display": "Invented for the hackathon demo; not a real patient"
+      }
+     ]
+    },
+    "status": "final",
+    "subject": {
+     "reference": "Patient/DEMO0005"
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "text": "High-sensitivity troponin I"
+    },
+    "effectiveDateTime": "2026-02-09T09:45:00-05:00",
+    "valueQuantity": {
+     "value": 18,
+     "unit": "ng/L"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:better:Observation/demo0005-creat-2026-02-09",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "demo0005-creat-2026-02-09",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:better:demo",
+       "code": "fictional",
+       "display": "Invented for the hackathon demo; not a real patient"
+      }
+     ]
+    },
+    "status": "final",
+    "subject": {
+     "reference": "Patient/DEMO0005"
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "text": "Creatinine"
+    },
+    "effectiveDateTime": "2026-02-09T09:45:00-05:00",
+    "valueQuantity": {
+     "value": 91,
+     "unit": "µmol/L"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:better:Patient/DEMO0006",
+   "resource": {
+    "resourceType": "Patient",
+    "id": "DEMO0006",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:better:demo",
+       "code": "fictional",
+       "display": "Invented for the hackathon demo; not a real patient"
+      }
+     ]
+    },
+    "gender": "male",
+    "birthDate": "1957-04-11"
+   }
+  },
+  {
+   "fullUrl": "urn:better:Condition/demo0006-cond-1",
+   "resource": {
+    "resourceType": "Condition",
+    "id": "demo0006-cond-1",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:better:demo",
+       "code": "fictional",
+       "display": "Invented for the hackathon demo; not a real patient"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/DEMO0006"
+    },
+    "clinicalStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+       "code": "active"
+      }
+     ]
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+        "code": "problem-list-item"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "text": "Chronic kidney disease stage 4"
+    },
+    "onsetDateTime": "2019-06-24",
+    "recordedDate": "2019-06-24"
+   }
+  },
+  {
+   "fullUrl": "urn:better:Condition/demo0006-cond-2",
+   "resource": {
+    "resourceType": "Condition",
+    "id": "demo0006-cond-2",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:better:demo",
+       "code": "fictional",
+       "display": "Invented for the hackathon demo; not a real patient"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/DEMO0006"
+    },
+    "clinicalStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+       "code": "active"
+      }
+     ]
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+        "code": "problem-list-item"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "text": "Heart failure"
+    },
+    "onsetDateTime": "2022-02-15",
+    "recordedDate": "2022-02-15"
+   }
+  },
+  {
+   "fullUrl": "urn:better:Condition/demo0006-cond-3",
+   "resource": {
+    "resourceType": "Condition",
+    "id": "demo0006-cond-3",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:better:demo",
+       "code": "fictional",
+       "display": "Invented for the hackathon demo; not a real patient"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/DEMO0006"
+    },
+    "clinicalStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+       "code": "active"
+      }
+     ]
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+        "code": "problem-list-item"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "text": "Type 2 diabetes mellitus"
+    },
+    "onsetDateTime": "2008-09-01",
+    "recordedDate": "2008-09-01"
+   }
+  },
+  {
+   "fullUrl": "urn:better:Condition/demo0006-cond-4",
+   "resource": {
+    "resourceType": "Condition",
+    "id": "demo0006-cond-4",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:better:demo",
+       "code": "fictional",
+       "display": "Invented for the hackathon demo; not a real patient"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/DEMO0006"
+    },
+    "clinicalStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+       "code": "active"
+      }
+     ]
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+        "code": "problem-list-item"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "text": "Peripheral vascular disease"
+    },
+    "onsetDateTime": "2020-10-13",
+    "recordedDate": "2020-10-13"
+   }
+  },
+  {
+   "fullUrl": "urn:better:Condition/demo0006-cond-5",
+   "resource": {
+    "resourceType": "Condition",
+    "id": "demo0006-cond-5",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:better:demo",
+       "code": "fictional",
+       "display": "Invented for the hackathon demo; not a real patient"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/DEMO0006"
+    },
+    "clinicalStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+       "code": "active"
+      }
+     ]
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+        "code": "problem-list-item"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "text": "Left bundle branch block"
+    },
+    "onsetDateTime": "2022-02-15",
+    "recordedDate": "2022-02-15"
+   }
+  },
+  {
+   "fullUrl": "urn:better:Encounter/demo0006-enc-2026-08-19",
+   "resource": {
+    "resourceType": "Encounter",
+    "id": "demo0006-enc-2026-08-19",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:better:demo",
+       "code": "fictional",
+       "display": "Invented for the hackathon demo; not a real patient"
+      }
+     ]
+    },
+    "status": "finished",
+    "subject": {
+     "reference": "Patient/DEMO0006"
+    },
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "IMP",
+     "display": "inpatient"
+    },
+    "period": {
+     "start": "2026-08-19T09:00:00-05:00"
+    },
+    "reasonCode": [
+     {
+      "text": "Fluid overload"
+     }
+    ],
+    "hospitalization": {
+     "dischargeDisposition": {
+      "text": "Discharged home after 5 days"
+     }
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:better:Encounter/demo0006-enc-2026-03-04",
+   "resource": {
+    "resourceType": "Encounter",
+    "id": "demo0006-enc-2026-03-04",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:better:demo",
+       "code": "fictional",
+       "display": "Invented for the hackathon demo; not a real patient"
+      }
+     ]
+    },
+    "status": "finished",
+    "subject": {
+     "reference": "Patient/DEMO0006"
+    },
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB",
+     "display": "ambulatory"
+    },
+    "period": {
+     "start": "2026-03-04T09:00:00-05:00"
+    },
+    "reasonCode": [
+     {
+      "text": "Kidney clinic follow-up"
+     }
+    ],
+    "hospitalization": {
+     "dischargeDisposition": {
+      "text": "Returned home"
+     }
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:better:DiagnosticReport/demo0006-ecg-2026-08-19",
+   "resource": {
+    "resourceType": "DiagnosticReport",
+    "id": "demo0006-ecg-2026-08-19",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:better:demo",
+       "code": "fictional",
+       "display": "Invented for the hackathon demo; not a real patient"
+      }
+     ]
+    },
+    "status": "final",
+    "subject": {
+     "reference": "Patient/DEMO0006"
+    },
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "11524-6",
+       "display": "EKG study"
+      }
+     ],
+     "text": "12-lead ECG"
+    },
+    "effectiveDateTime": "2026-08-19T09:30:00-05:00",
+    "conclusion": "Normal sinus rhythm at 72 beats/min. Left bundle branch block, unchanged from 2022. Nonspecific T-wave abnormality."
+   }
+  },
+  {
+   "fullUrl": "urn:better:Observation/demo0006-trop-2026-08-19",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "demo0006-trop-2026-08-19",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:better:demo",
+       "code": "fictional",
+       "display": "Invented for the hackathon demo; not a real patient"
+      }
+     ]
+    },
+    "status": "final",
+    "subject": {
+     "reference": "Patient/DEMO0006"
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "text": "High-sensitivity troponin I"
+    },
+    "effectiveDateTime": "2026-08-19T09:45:00-05:00",
+    "valueQuantity": {
+     "value": 58,
+     "unit": "ng/L"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:better:Observation/demo0006-trop-2026-03-04",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "demo0006-trop-2026-03-04",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:better:demo",
+       "code": "fictional",
+       "display": "Invented for the hackathon demo; not a real patient"
+      }
+     ]
+    },
+    "status": "final",
+    "subject": {
+     "reference": "Patient/DEMO0006"
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "text": "High-sensitivity troponin I"
+    },
+    "effectiveDateTime": "2026-03-04T09:45:00-05:00",
+    "valueQuantity": {
+     "value": 55,
+     "unit": "ng/L"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:better:Observation/demo0006-creat-2026-08-19",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "demo0006-creat-2026-08-19",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:better:demo",
+       "code": "fictional",
+       "display": "Invented for the hackathon demo; not a real patient"
+      }
+     ]
+    },
+    "status": "final",
+    "subject": {
+     "reference": "Patient/DEMO0006"
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "text": "Creatinine"
+    },
+    "effectiveDateTime": "2026-08-19T09:45:00-05:00",
+    "valueQuantity": {
+     "value": 262,
+     "unit": "µmol/L"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:better:Observation/demo0006-creat-2026-03-04",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "demo0006-creat-2026-03-04",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:better:demo",
+       "code": "fictional",
+       "display": "Invented for the hackathon demo; not a real patient"
+      }
+     ]
+    },
+    "status": "final",
+    "subject": {
+     "reference": "Patient/DEMO0006"
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "text": "Creatinine"
+    },
+    "effectiveDateTime": "2026-03-04T09:45:00-05:00",
+    "valueQuantity": {
+     "value": 248,
+     "unit": "µmol/L"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:better:Patient/DEMO0007",
+   "resource": {
+    "resourceType": "Patient",
+    "id": "DEMO0007",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:better:demo",
+       "code": "fictional",
+       "display": "Invented for the hackathon demo; not a real patient"
+      }
+     ]
+    },
+    "gender": "female",
+    "birthDate": "1949-01-27"
+   }
+  },
+  {
+   "fullUrl": "urn:better:Condition/demo0007-cond-1",
+   "resource": {
+    "resourceType": "Condition",
+    "id": "demo0007-cond-1",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:better:demo",
+       "code": "fictional",
+       "display": "Invented for the hackathon demo; not a real patient"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/DEMO0007"
+    },
+    "clinicalStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+       "code": "active"
+      }
+     ]
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+        "code": "problem-list-item"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "text": "Dementia"
+    },
+    "onsetDateTime": "2022-07-08",
+    "recordedDate": "2022-07-08"
+   }
+  },
+  {
+   "fullUrl": "urn:better:Condition/demo0007-cond-2",
+   "resource": {
+    "resourceType": "Condition",
+    "id": "demo0007-cond-2",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:better:demo",
+       "code": "fictional",
+       "display": "Invented for the hackathon demo; not a real patient"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/DEMO0007"
+    },
+    "clinicalStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+       "code": "active"
+      }
+     ]
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+        "code": "problem-list-item"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "text": "Previous ischemic stroke"
+    },
+    "onsetDateTime": "2020-03-21",
+    "recordedDate": "2020-03-21"
+   }
+  },
+  {
+   "fullUrl": "urn:better:Condition/demo0007-cond-3",
+   "resource": {
+    "resourceType": "Condition",
+    "id": "demo0007-cond-3",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:better:demo",
+       "code": "fictional",
+       "display": "Invented for the hackathon demo; not a real patient"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/DEMO0007"
+    },
+    "clinicalStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+       "code": "active"
+      }
+     ]
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+        "code": "problem-list-item"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "text": "Atrial fibrillation"
+    },
+    "onsetDateTime": "2018-12-04",
+    "recordedDate": "2018-12-04"
+   }
+  },
+  {
+   "fullUrl": "urn:better:Condition/demo0007-cond-4",
+   "resource": {
+    "resourceType": "Condition",
+    "id": "demo0007-cond-4",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:better:demo",
+       "code": "fictional",
+       "display": "Invented for the hackathon demo; not a real patient"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/DEMO0007"
+    },
+    "clinicalStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+       "code": "active"
+      }
+     ]
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+        "code": "problem-list-item"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "text": "Type 2 diabetes mellitus, diet controlled"
+    },
+    "onsetDateTime": "2018-05-10",
+    "recordedDate": "2018-05-10"
+   }
+  },
+  {
+   "fullUrl": "urn:better:Encounter/demo0007-enc-2026-05-28",
+   "resource": {
+    "resourceType": "Encounter",
+    "id": "demo0007-enc-2026-05-28",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:better:demo",
+       "code": "fictional",
+       "display": "Invented for the hackathon demo; not a real patient"
+      }
+     ]
+    },
+    "status": "finished",
+    "subject": {
+     "reference": "Patient/DEMO0007"
+    },
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "EMER",
+     "display": "emergency"
+    },
+    "period": {
+     "start": "2026-05-28T09:00:00-05:00"
+    },
+    "reasonCode": [
+     {
+      "text": "Fall at home"
+     }
+    ],
+    "hospitalization": {
+     "dischargeDisposition": {
+      "text": "Discharged home"
+     }
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:better:DiagnosticReport/demo0007-ecg-2026-05-28",
+   "resource": {
+    "resourceType": "DiagnosticReport",
+    "id": "demo0007-ecg-2026-05-28",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:better:demo",
+       "code": "fictional",
+       "display": "Invented for the hackathon demo; not a real patient"
+      }
+     ]
+    },
+    "status": "final",
+    "subject": {
+     "reference": "Patient/DEMO0007"
+    },
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "11524-6",
+       "display": "EKG study"
+      }
+     ],
+     "text": "12-lead ECG"
+    },
+    "effectiveDateTime": "2026-05-28T09:30:00-05:00",
+    "conclusion": "Atrial fibrillation with ventricular rate 82 beats/min. No ST-segment or T-wave abnormality. No pathological Q waves."
+   }
+  },
+  {
+   "fullUrl": "urn:better:Observation/demo0007-creat-2026-05-28",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "demo0007-creat-2026-05-28",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:better:demo",
+       "code": "fictional",
+       "display": "Invented for the hackathon demo; not a real patient"
+      }
+     ]
+    },
+    "status": "final",
+    "subject": {
+     "reference": "Patient/DEMO0007"
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "text": "Creatinine"
+    },
+    "effectiveDateTime": "2026-05-28T09:45:00-05:00",
+    "valueQuantity": {
+     "value": 68,
+     "unit": "µmol/L"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:better:Patient/DEMO0008",
+   "resource": {
+    "resourceType": "Patient",
+    "id": "DEMO0008",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:better:demo",
+       "code": "fictional",
+       "display": "Invented for the hackathon demo; not a real patient"
+      }
+     ]
+    },
+    "gender": "male",
+    "birthDate": "1971-06-30"
+   }
+  },
+  {
+   "fullUrl": "urn:better:Condition/demo0008-cond-1",
+   "resource": {
+    "resourceType": "Condition",
+    "id": "demo0008-cond-1",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:better:demo",
+       "code": "fictional",
+       "display": "Invented for the hackathon demo; not a real patient"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/DEMO0008"
+    },
+    "clinicalStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+       "code": "active"
+      }
+     ]
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+        "code": "problem-list-item"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "text": "Old inferior myocardial infarction"
+    },
+    "onsetDateTime": "2022-10-18",
+    "recordedDate": "2022-10-18"
+   }
+  },
+  {
+   "fullUrl": "urn:better:Condition/demo0008-cond-2",
+   "resource": {
+    "resourceType": "Condition",
+    "id": "demo0008-cond-2",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:better:demo",
+       "code": "fictional",
+       "display": "Invented for the hackathon demo; not a real patient"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/DEMO0008"
+    },
+    "clinicalStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+       "code": "active"
+      }
+     ]
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+        "code": "problem-list-item"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "text": "Coronary artery disease with stent to the right coronary artery"
+    },
+    "onsetDateTime": "2022-10-18",
+    "recordedDate": "2022-10-18"
+   }
+  },
+  {
+   "fullUrl": "urn:better:Condition/demo0008-cond-3",
+   "resource": {
+    "resourceType": "Condition",
+    "id": "demo0008-cond-3",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:better:demo",
+       "code": "fictional",
+       "display": "Invented for the hackathon demo; not a real patient"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/DEMO0008"
+    },
+    "clinicalStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+       "code": "active"
+      }
+     ]
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+        "code": "problem-list-item"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "text": "Dyslipidemia"
+    },
+    "onsetDateTime": "2022-10-20",
+    "recordedDate": "2022-10-20"
+   }
+  },
+  {
+   "fullUrl": "urn:better:Condition/demo0008-cond-4",
+   "resource": {
+    "resourceType": "Condition",
+    "id": "demo0008-cond-4",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:better:demo",
+       "code": "fictional",
+       "display": "Invented for the hackathon demo; not a real patient"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/DEMO0008"
+    },
+    "clinicalStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+       "code": "active"
+      }
+     ]
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+        "code": "problem-list-item"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "text": "Peptic ulcer disease"
+    },
+    "onsetDateTime": "2017-02-09",
+    "recordedDate": "2017-02-09"
+   }
+  },
+  {
+   "fullUrl": "urn:better:Encounter/demo0008-enc-2025-11-12",
+   "resource": {
+    "resourceType": "Encounter",
+    "id": "demo0008-enc-2025-11-12",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:better:demo",
+       "code": "fictional",
+       "display": "Invented for the hackathon demo; not a real patient"
+      }
+     ]
+    },
+    "status": "finished",
+    "subject": {
+     "reference": "Patient/DEMO0008"
+    },
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB",
+     "display": "ambulatory"
+    },
+    "period": {
+     "start": "2025-11-12T09:00:00-05:00"
+    },
+    "reasonCode": [
+     {
+      "text": "Cardiology follow-up"
+     }
+    ],
+    "hospitalization": {
+     "dischargeDisposition": {
+      "text": "Returned home"
+     }
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:better:Encounter/demo0008-enc-2022-10-18",
+   "resource": {
+    "resourceType": "Encounter",
+    "id": "demo0008-enc-2022-10-18",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:better:demo",
+       "code": "fictional",
+       "display": "Invented for the hackathon demo; not a real patient"
+      }
+     ]
+    },
+    "status": "finished",
+    "subject": {
+     "reference": "Patient/DEMO0008"
+    },
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "IMP",
+     "display": "inpatient"
+    },
+    "period": {
+     "start": "2022-10-18T09:00:00-05:00"
+    },
+    "reasonCode": [
+     {
+      "text": "Inferior myocardial infarction treated with a stent"
+     }
+    ],
+    "hospitalization": {
+     "dischargeDisposition": {
+      "text": "Discharged home after 3 days"
+     }
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:better:DiagnosticReport/demo0008-ecg-2025-11-12",
+   "resource": {
+    "resourceType": "DiagnosticReport",
+    "id": "demo0008-ecg-2025-11-12",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:better:demo",
+       "code": "fictional",
+       "display": "Invented for the hackathon demo; not a real patient"
+      }
+     ]
+    },
+    "status": "final",
+    "subject": {
+     "reference": "Patient/DEMO0008"
+    },
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "11524-6",
+       "display": "EKG study"
+      }
+     ],
+     "text": "12-lead ECG"
+    },
+    "effectiveDateTime": "2025-11-12T09:30:00-05:00",
+    "conclusion": "Sinus bradycardia at 56 beats/min. Pathological Q waves in the inferior leads, unchanged since 2022. No ST-segment elevation or depression. No T-wave inversion."
+   }
+  },
+  {
+   "fullUrl": "urn:better:DiagnosticReport/demo0008-ecg-2022-10-21",
+   "resource": {
+    "resourceType": "DiagnosticReport",
+    "id": "demo0008-ecg-2022-10-21",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:better:demo",
+       "code": "fictional",
+       "display": "Invented for the hackathon demo; not a real patient"
+      }
+     ]
+    },
+    "status": "final",
+    "subject": {
+     "reference": "Patient/DEMO0008"
+    },
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "11524-6",
+       "display": "EKG study"
+      }
+     ],
+     "text": "12-lead ECG"
+    },
+    "effectiveDateTime": "2022-10-21T09:30:00-05:00",
+    "conclusion": "Normal sinus rhythm at 64 beats/min. Pathological Q waves in the inferior leads after inferior myocardial infarction."
+   }
+  },
+  {
+   "fullUrl": "urn:better:Observation/demo0008-trop-2025-11-12",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "demo0008-trop-2025-11-12",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:better:demo",
+       "code": "fictional",
+       "display": "Invented for the hackathon demo; not a real patient"
+      }
+     ]
+    },
+    "status": "final",
+    "subject": {
+     "reference": "Patient/DEMO0008"
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "text": "High-sensitivity troponin I"
+    },
+    "effectiveDateTime": "2025-11-12T09:45:00-05:00",
+    "valueQuantity": {
+     "value": 5,
+     "unit": "ng/L"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:better:Observation/demo0008-creat-2025-11-12",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "demo0008-creat-2025-11-12",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:better:demo",
+       "code": "fictional",
+       "display": "Invented for the hackathon demo; not a real patient"
+      }
+     ]
+    },
+    "status": "final",
+    "subject": {
+     "reference": "Patient/DEMO0008"
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "text": "Creatinine"
+    },
+    "effectiveDateTime": "2025-11-12T09:45:00-05:00",
+    "valueQuantity": {
+     "value": 88,
+     "unit": "µmol/L"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:better:Patient/DEMO0009",
+   "resource": {
+    "resourceType": "Patient",
+    "id": "DEMO0009",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:better:demo",
+       "code": "fictional",
+       "display": "Invented for the hackathon demo; not a real patient"
+      }
+     ]
+    },
+    "gender": "female",
+    "birthDate": "1960-08-14"
+   }
+  },
+  {
+   "fullUrl": "urn:better:Condition/demo0009-cond-1",
+   "resource": {
+    "resourceType": "Condition",
+    "id": "demo0009-cond-1",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:better:demo",
+       "code": "fictional",
+       "display": "Invented for the hackathon demo; not a real patient"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/DEMO0009"
+    },
+    "clinicalStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+       "code": "active"
+      }
+     ]
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+        "code": "problem-list-item"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "text": "Type 2 diabetes mellitus"
+    },
+    "onsetDateTime": "2010-01-25",
+    "recordedDate": "2010-01-25"
+   }
+  },
+  {
+   "fullUrl": "urn:better:Condition/demo0009-cond-2",
+   "resource": {
+    "resourceType": "Condition",
+    "id": "demo0009-cond-2",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:better:demo",
+       "code": "fictional",
+       "display": "Invented for the hackathon demo; not a real patient"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/DEMO0009"
+    },
+    "clinicalStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+       "code": "active"
+      }
+     ]
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+        "code": "problem-list-item"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "text": "Chronic kidney disease stage 3b"
+    },
+    "onsetDateTime": "2022-11-07",
+    "recordedDate": "2022-11-07"
+   }
+  },
+  {
+   "fullUrl": "urn:better:Condition/demo0009-cond-3",
+   "resource": {
+    "resourceType": "Condition",
+    "id": "demo0009-cond-3",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:better:demo",
+       "code": "fictional",
+       "display": "Invented for the hackathon demo; not a real patient"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/DEMO0009"
+    },
+    "clinicalStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+       "code": "active"
+      }
+     ]
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+        "code": "problem-list-item"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "text": "Hypertension"
+    },
+    "onsetDateTime": "2011-06-13",
+    "recordedDate": "2011-06-13"
+   }
+  },
+  {
+   "fullUrl": "urn:better:Encounter/demo0009-enc-2026-04-16",
+   "resource": {
+    "resourceType": "Encounter",
+    "id": "demo0009-enc-2026-04-16",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:better:demo",
+       "code": "fictional",
+       "display": "Invented for the hackathon demo; not a real patient"
+      }
+     ]
+    },
+    "status": "finished",
+    "subject": {
+     "reference": "Patient/DEMO0009"
+    },
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "EMER",
+     "display": "emergency"
+    },
+    "period": {
+     "start": "2026-04-16T09:00:00-05:00"
+    },
+    "reasonCode": [
+     {
+      "text": "Dizziness"
+     }
+    ],
+    "hospitalization": {
+     "dischargeDisposition": {
+      "text": "Discharged home"
+     }
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:better:DiagnosticReport/demo0009-ecg-2026-04-16",
+   "resource": {
+    "resourceType": "DiagnosticReport",
+    "id": "demo0009-ecg-2026-04-16",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:better:demo",
+       "code": "fictional",
+       "display": "Invented for the hackathon demo; not a real patient"
+      }
+     ]
+    },
+    "status": "final",
+    "subject": {
+     "reference": "Patient/DEMO0009"
+    },
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "11524-6",
+       "display": "EKG study"
+      }
+     ],
+     "text": "12-lead ECG"
+    },
+    "effectiveDateTime": "2026-04-16T09:30:00-05:00",
+    "conclusion": "Normal sinus rhythm at 76 beats/min. No T-wave inversion. No pathological Q waves. No ST-segment elevation or depression."
+   }
+  },
+  {
+   "fullUrl": "urn:better:Observation/demo0009-trop-2026-04-16",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "demo0009-trop-2026-04-16",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:better:demo",
+       "code": "fictional",
+       "display": "Invented for the hackathon demo; not a real patient"
+      }
+     ]
+    },
+    "status": "final",
+    "subject": {
+     "reference": "Patient/DEMO0009"
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "text": "High-sensitivity troponin I"
+    },
+    "effectiveDateTime": "2026-04-16T09:45:00-05:00",
+    "valueQuantity": {
+     "value": 9,
+     "unit": "ng/L"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:better:Observation/demo0009-creat-2026-09-02",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "demo0009-creat-2026-09-02",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:better:demo",
+       "code": "fictional",
+       "display": "Invented for the hackathon demo; not a real patient"
+      }
+     ]
+    },
+    "status": "final",
+    "subject": {
+     "reference": "Patient/DEMO0009"
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "text": "Creatinine"
+    },
+    "effectiveDateTime": "2026-09-02T09:45:00-05:00",
+    "valueQuantity": {
+     "value": 136,
+     "unit": "µmol/L"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:better:Observation/demo0009-creat-2026-04-16",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "demo0009-creat-2026-04-16",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:better:demo",
+       "code": "fictional",
+       "display": "Invented for the hackathon demo; not a real patient"
+      }
+     ]
+    },
+    "status": "final",
+    "subject": {
+     "reference": "Patient/DEMO0009"
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "text": "Creatinine"
+    },
+    "effectiveDateTime": "2026-04-16T09:45:00-05:00",
+    "valueQuantity": {
+     "value": 131,
+     "unit": "µmol/L"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:better:Patient/DEMO0010",
+   "resource": {
+    "resourceType": "Patient",
+    "id": "DEMO0010",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:better:demo",
+       "code": "fictional",
+       "display": "Invented for the hackathon demo; not a real patient"
+      }
+     ]
+    },
+    "gender": "female",
+    "birthDate": "1979-03-05"
+   }
+  },
+  {
+   "fullUrl": "urn:better:Encounter/demo0010-enc-2025-08-21",
+   "resource": {
+    "resourceType": "Encounter",
+    "id": "demo0010-enc-2025-08-21",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:better:demo",
+       "code": "fictional",
+       "display": "Invented for the hackathon demo; not a real patient"
+      }
+     ]
+    },
+    "status": "finished",
+    "subject": {
+     "reference": "Patient/DEMO0010"
+    },
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "EMER",
+     "display": "emergency"
+    },
+    "period": {
+     "start": "2025-08-21T09:00:00-05:00"
+    },
+    "reasonCode": [
+     {
+      "text": "Palpitations"
+     }
+    ],
+    "hospitalization": {
+     "dischargeDisposition": {
+      "text": "Discharged home"
+     }
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:better:DiagnosticReport/demo0010-ecg-2025-08-21",
+   "resource": {
+    "resourceType": "DiagnosticReport",
+    "id": "demo0010-ecg-2025-08-21",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:better:demo",
+       "code": "fictional",
+       "display": "Invented for the hackathon demo; not a real patient"
+      }
+     ]
+    },
+    "status": "final",
+    "subject": {
+     "reference": "Patient/DEMO0010"
+    },
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "11524-6",
+       "display": "EKG study"
+      }
+     ],
+     "text": "12-lead ECG"
+    },
+    "effectiveDateTime": "2025-08-21T09:30:00-05:00",
+    "conclusion": "Normal sinus rhythm at 88 beats/min. No ST-segment or T-wave abnormality. No pathological Q waves."
+   }
+  },
+  {
+   "fullUrl": "urn:better:Patient/DEMO0011",
+   "resource": {
+    "resourceType": "Patient",
+    "id": "DEMO0011",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:better:demo",
+       "code": "fictional",
+       "display": "Invented for the hackathon demo; not a real patient"
+      }
+     ]
+    },
+    "gender": "male",
+    "birthDate": "1938-10-12"
+   }
+  },
+  {
+   "fullUrl": "urn:better:Condition/demo0011-cond-1",
+   "resource": {
+    "resourceType": "Condition",
+    "id": "demo0011-cond-1",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:better:demo",
+       "code": "fictional",
+       "display": "Invented for the hackathon demo; not a real patient"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/DEMO0011"
+    },
+    "clinicalStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+       "code": "active"
+      }
+     ]
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+        "code": "problem-list-item"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "text": "Colon cancer, treated with surgery"
+    },
+    "onsetDateTime": "2021-04-06",
+    "recordedDate": "2021-04-06"
+   }
+  },
+  {
+   "fullUrl": "urn:better:Condition/demo0011-cond-2",
+   "resource": {
+    "resourceType": "Condition",
+    "id": "demo0011-cond-2",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:better:demo",
+       "code": "fictional",
+       "display": "Invented for the hackathon demo; not a real patient"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/DEMO0011"
+    },
+    "clinicalStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+       "code": "active"
+      }
+     ]
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+        "code": "problem-list-item"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "text": "Mild liver disease (fatty liver)"
+    },
+    "onsetDateTime": "2019-09-17",
+    "recordedDate": "2019-09-17"
+   }
+  },
+  {
+   "fullUrl": "urn:better:Encounter/demo0011-enc-2026-07-08",
+   "resource": {
+    "resourceType": "Encounter",
+    "id": "demo0011-enc-2026-07-08",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:better:demo",
+       "code": "fictional",
+       "display": "Invented for the hackathon demo; not a real patient"
+      }
+     ]
+    },
+    "status": "finished",
+    "subject": {
+     "reference": "Patient/DEMO0011"
+    },
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB",
+     "display": "ambulatory"
+    },
+    "period": {
+     "start": "2026-07-08T09:00:00-05:00"
+    },
+    "reasonCode": [
+     {
+      "text": "Cancer clinic follow-up"
+     }
+    ],
+    "hospitalization": {
+     "dischargeDisposition": {
+      "text": "Returned home"
+     }
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:better:DiagnosticReport/demo0011-ecg-2021-03-30",
+   "resource": {
+    "resourceType": "DiagnosticReport",
+    "id": "demo0011-ecg-2021-03-30",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:better:demo",
+       "code": "fictional",
+       "display": "Invented for the hackathon demo; not a real patient"
+      }
+     ]
+    },
+    "status": "final",
+    "subject": {
+     "reference": "Patient/DEMO0011"
+    },
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "11524-6",
+       "display": "EKG study"
+      }
+     ],
+     "text": "12-lead ECG"
+    },
+    "effectiveDateTime": "2021-03-30T09:30:00-05:00",
+    "conclusion": "Normal sinus rhythm at 68 beats/min. No ST-segment or T-wave abnormality. No pathological Q waves."
+   }
+  },
+  {
+   "fullUrl": "urn:better:Observation/demo0011-creat-2026-07-08",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "demo0011-creat-2026-07-08",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:better:demo",
+       "code": "fictional",
+       "display": "Invented for the hackathon demo; not a real patient"
+      }
+     ]
+    },
+    "status": "final",
+    "subject": {
+     "reference": "Patient/DEMO0011"
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "text": "Creatinine"
+    },
+    "effectiveDateTime": "2026-07-08T09:45:00-05:00",
+    "valueQuantity": {
+     "value": 104,
+     "unit": "µmol/L"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:better:Patient/DEMO0012",
+   "resource": {
+    "resourceType": "Patient",
+    "id": "DEMO0012",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:better:demo",
+       "code": "fictional",
+       "display": "Invented for the hackathon demo; not a real patient"
+      }
+     ]
+    },
+    "gender": "male",
+    "birthDate": "1964-05-23"
+   }
+  },
+  {
+   "fullUrl": "urn:better:Condition/demo0012-cond-1",
+   "resource": {
+    "resourceType": "Condition",
+    "id": "demo0012-cond-1",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:better:demo",
+       "code": "fictional",
+       "display": "Invented for the hackathon demo; not a real patient"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/DEMO0012"
+    },
+    "clinicalStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+       "code": "active"
+      }
+     ]
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+        "code": "problem-list-item"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "text": "Heart failure with reduced ejection fraction"
+    },
+    "onsetDateTime": "2023-09-11",
+    "recordedDate": "2023-09-11"
+   }
+  },
+  {
+   "fullUrl": "urn:better:Condition/demo0012-cond-2",
+   "resource": {
+    "resourceType": "Condition",
+    "id": "demo0012-cond-2",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:better:demo",
+       "code": "fictional",
+       "display": "Invented for the hackathon demo; not a real patient"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/DEMO0012"
+    },
+    "clinicalStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+       "code": "active"
+      }
+     ]
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+        "code": "problem-list-item"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "text": "Chronic kidney disease stage 3a"
+    },
+    "onsetDateTime": "2023-12-01",
+    "recordedDate": "2023-12-01"
+   }
+  },
+  {
+   "fullUrl": "urn:better:Condition/demo0012-cond-3",
+   "resource": {
+    "resourceType": "Condition",
+    "id": "demo0012-cond-3",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:better:demo",
+       "code": "fictional",
+       "display": "Invented for the hackathon demo; not a real patient"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/DEMO0012"
+    },
+    "clinicalStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+       "code": "active"
+      }
+     ]
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+        "code": "problem-list-item"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "text": "Atrial fibrillation"
+    },
+    "onsetDateTime": "2024-10-28",
+    "recordedDate": "2024-10-28"
+   }
+  },
+  {
+   "fullUrl": "urn:better:Encounter/demo0012-enc-2026-06-17",
+   "resource": {
+    "resourceType": "Encounter",
+    "id": "demo0012-enc-2026-06-17",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:better:demo",
+       "code": "fictional",
+       "display": "Invented for the hackathon demo; not a real patient"
+      }
+     ]
+    },
+    "status": "finished",
+    "subject": {
+     "reference": "Patient/DEMO0012"
+    },
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "IMP",
+     "display": "inpatient"
+    },
+    "period": {
+     "start": "2026-06-17T09:00:00-05:00"
+    },
+    "reasonCode": [
+     {
+      "text": "Heart failure with fluid overload"
+     }
+    ],
+    "hospitalization": {
+     "dischargeDisposition": {
+      "text": "Discharged home after 6 days"
+     }
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:better:DiagnosticReport/demo0012-ecg-2026-06-17",
+   "resource": {
+    "resourceType": "DiagnosticReport",
+    "id": "demo0012-ecg-2026-06-17",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:better:demo",
+       "code": "fictional",
+       "display": "Invented for the hackathon demo; not a real patient"
+      }
+     ]
+    },
+    "status": "final",
+    "subject": {
+     "reference": "Patient/DEMO0012"
+    },
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "11524-6",
+       "display": "EKG study"
+      }
+     ],
+     "text": "12-lead ECG"
+    },
+    "effectiveDateTime": "2026-06-17T09:30:00-05:00",
+    "conclusion": "Atrial fibrillation with ventricular rate 96 beats/min. Nonspecific T-wave abnormality. No ST-segment elevation or depression. No pathological Q waves."
+   }
+  },
+  {
+   "fullUrl": "urn:better:DiagnosticReport/demo0012-report-2024-11-19",
+   "resource": {
+    "resourceType": "DiagnosticReport",
+    "id": "demo0012-report-2024-11-19",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:better:demo",
+       "code": "fictional",
+       "display": "Invented for the hackathon demo; not a real patient"
+      }
+     ]
+    },
+    "status": "final",
+    "subject": {
+     "reference": "Patient/DEMO0012"
+    },
+    "code": {
+     "text": "Coronary angiogram"
+    },
+    "effectiveDateTime": "2024-11-19T11:00:00-05:00",
+    "conclusion": "No obstructive coronary artery disease."
+   }
+  },
+  {
+   "fullUrl": "urn:better:Observation/demo0012-trop-2026-06-17",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "demo0012-trop-2026-06-17",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:better:demo",
+       "code": "fictional",
+       "display": "Invented for the hackathon demo; not a real patient"
+      }
+     ]
+    },
+    "status": "final",
+    "subject": {
+     "reference": "Patient/DEMO0012"
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "text": "High-sensitivity troponin I"
+    },
+    "effectiveDateTime": "2026-06-17T09:45:00-05:00",
+    "valueQuantity": {
+     "value": 35,
+     "unit": "ng/L"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:better:Observation/demo0012-creat-2026-06-17",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "demo0012-creat-2026-06-17",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:better:demo",
+       "code": "fictional",
+       "display": "Invented for the hackathon demo; not a real patient"
+      }
+     ]
+    },
+    "status": "final",
+    "subject": {
+     "reference": "Patient/DEMO0012"
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "text": "Creatinine"
+    },
+    "effectiveDateTime": "2026-06-17T09:45:00-05:00",
+    "valueQuantity": {
+     "value": 124,
+     "unit": "µmol/L"
+    }
+   }
+  }
+ ]
+}

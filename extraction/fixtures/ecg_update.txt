@@ -1,0 +1,3 @@
+# FICTIONAL DEMO UPDATE - invented for the hackathon demo, not part of the official Mr. Shah case.
+# Lines starting with '#' are stripped by load_note() before extraction.
+A prior ECG from 12 months earlier has now been retrieved. The clinician's comparison reports that the same T-wave inversions and pathological Q waves were present previously.

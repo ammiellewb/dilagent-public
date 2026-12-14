@@ -1,0 +1,5793 @@
+{
+  "demo0002": {
+    "note_sha256": "458a55b101f43161d275a5de3761090de1376e438ac4eb863a4854c97fe8979d",
+    "extraction": {
+      "facts": [
+        {
+          "id": "f1",
+          "field": "age",
+          "value": "58",
+          "unit": "",
+          "observed_time": null,
+          "status": "present",
+          "source_text": "58-year-old"
+        },
+        {
+          "id": "f2",
+          "field": "sex",
+          "value": "man",
+          "unit": "",
+          "observed_time": null,
+          "status": "present",
+          "source_text": "man"
+        },
+        {
+          "id": "f3",
+          "field": "chief_complaint",
+          "value": "heavy central chest pressure radiating to the left arm and jaw, with sweating and nausea",
+          "unit": "",
+          "observed_time": null,
+          "status": "present",
+          "source_text": "heavy central chest pressure radiating to the left arm and jaw, with sweating and nausea"
+        },
+        {
+          "id": "f4",
+          "field": "chest_pain",
+          "value": "heavy central chest pressure",
+          "unit": "",
+          "observed_time": null,
+          "status": "present",
+          "source_text": "heavy central chest pressure"
+        },
+        {
+          "id": "f5",
+          "field": "diaphoresis",
+          "value": "sweating",
+          "unit": "",
+          "observed_time": null,
+          "status": "present",
+          "source_text": "sweating"
+        },
+        {
+          "id": "f6",
+          "field": "nausea",
+          "value": "nausea",
+          "unit": "",
+          "observed_time": null,
+          "status": "present",
+          "source_text": "nausea"
+        },
+        {
+          "id": "f7",
+          "field": "radiation_of_pain",
+          "value": "radiating to the left arm and jaw",
+          "unit": "",
+          "observed_time": null,
+          "status": "present",
+          "source_text": "radiating to the left arm and jaw"
+        },
+        {
+          "id": "f8",
+          "field": "dyspnea",
+          "value": "",
+          "unit": "",
+          "observed_time": null,
+          "status": "absent",
+          "source_text": "No shortness of breath at rest"
+        },
+        {
+          "id": "f9",
+          "field": "fever",
+          "value": "",
+          "unit": "",
+          "observed_time": null,
+          "status": "absent",
+          "source_text": "no fever"
+        },
+        {
+          "id": "f10",
+          "field": "cough",
+          "value": "",
+          "unit": "",
+          "observed_time": null,
+          "status": "absent",
+          "source_text": "no cough"
+        },
+        {
+          "id": "f11",
+          "field": "diabetes",
+          "value": "type 2 diabetes",
+          "unit": "",
+          "observed_time": null,
+          "status": "present",
+          "source_text": "type 2 diabetes"
+        },
+        {
+          "id": "f12",
+          "field": "dyslipidemia",
+          "value": "dyslipidemia",
+          "unit": "",
+          "observed_time": null,
+          "status": "present",
+          "source_text": "dyslipidemia"
+        },
+        {
+          "id": "f13",
+          "field": "smoking",
+          "value": "current smoker",
+          "unit": "",
+          "observed_time": null,
+          "status": "present",
+          "source_text": "current smoker"
+        },
+        {
+          "id": "f14",
+          "field": "prior_mi",
+          "value": "",
+          "unit": "",
+          "observed_time": null,
+          "status": "absent",
+          "source_text": "No previous heart attack"
+        },
+        {
+          "id": "f15",
+          "field": "prior_pci",
+          "value": "",
+          "unit": "",
+          "observed_time": null,
+          "status": "absent",
+          "source_text": "No previous heart attack, stent"
+        },
+        {
+          "id": "f16",
+          "field": "prior_cabg",
+          "value": "",
+          "unit": "",
+          "observed_time": null,
+          "status": "absent",
+          "source_text": "No previous heart attack, stent or bypass surgery."
+        },
+        {
+          "id": "f17",
+          "field": "troponin_i",
+          "value": "420",
+          "unit": "ng/L",
+          "observed_time": "drawn at 0.3 h; reported at 1.2 h",
+          "status": "present",
+          "source_text": "Initial high-sensitivity troponin I drawn at 0.3 h after arrival: 420 ng/L."
+        },
+        {
+          "id": "f18",
+          "field": "troponin_i",
+          "value": "2900",
+          "unit": "ng/L",
+          "observed_time": "drawn at 3.2 h; reported at 4.1 h",
+          "status": "present",
+          "source_text": "Repeat high-sensitivity troponin I drawn at 3.2 h after arrival: 2900 ng/L."
+        },
+        {
+          "id": "f19",
+          "field": "hemoglobin",
+          "value": "147",
+          "unit": "g/L",
+          "observed_time": "drawn at 0.3 h; reported at 1.2 h",
+          "status": "present",
+          "source_text": "haemoglobin 147 g/L"
+        },
+        {
+          "id": "f20",
+          "field": "wbc",
+          "value": "12.1",
+          "unit": "10^9/L",
+          "observed_time": "drawn at 0.3 h; reported at 1.2 h",
+          "status": "present",
+          "source_text": "wbc 12.1 10^9/L"
+        },
+        {
+          "id": "f21",
+          "field": "sodium",
+          "value": "139",
+          "unit": "mmol/L",
+          "observed_time": "drawn at 0.3 h; reported at 1.2 h",
+          "status": "present",
+          "source_text": "sodium 139 mmol/L"
+        },
+        {
+          "id": "f22",
+          "field": "potassium",
+          "value": "4.1",
+          "unit": "mmol/L",
+          "observed_time": "drawn at 0.3 h; reported at 1.2 h",
+          "status": "present",
+          "source_text": "potassium 4.1 mmol/L"
+        },
+        {
+          "id": "f23",
+          "field": "creatinine",
+          "value": "88",
+          "unit": "umol/L",
+          "observed_time": "drawn at 0.3 h; reported at 1.2 h",
+          "status": "present",
+          "source_text": "creatinine 88 umol/L"
+        },
+        {
+          "id": "f24",
+          "field": "glucose",
+          "value": "9.6",
+          "unit": "mmol/L",
+          "observed_time": "drawn at 0.3 h; reported at 1.2 h",
+          "status": "present",
+          "source_text": "glucose 9.6 mmol/L"
+        },
+        {
+          "id": "f25",
+          "field": "ecg_rhythm",
+          "value": "Sinus tachycardia",
+          "unit": "",
+          "observed_time": "0.15 h after arrival",
+          "status": "present",
+          "source_text": "ECG at 9 min after arrival: rhythm sinus tachycardia, ST segment elevation, T waves normal, Q waves normal, anterior leads."
+        },
+        {
+          "id": "f26",
+          "field": "ecg_st_elevation",
+          "value": "Elevation",
+          "unit": "",
+          "observed_time": "0.15 h after arrival",
+          "status": "present",
+          "source_text": "ECG at 9 min after arrival: rhythm sinus tachycardia, ST segment elevation, T waves normal, Q waves normal, anterior leads."
+        },
+        {
+          "id": "f27",
+          "field": "ecg_st_depression",
+          "value": "Elevation",
+          "unit": "",
+          "observed_time": "0.15 h after arrival",
+          "status": "absent",
+          "source_text": "ECG at 9 min after arrival: rhythm sinus tachycardia, ST segment elevation, T waves normal, Q waves normal, anterior leads."
+        },
+        {
+          "id": "f28",
+          "field": "ecg_t_wave_inversion",
+          "value": "Normal",
+          "unit": "",
+          "observed_time": "0.15 h after arrival",
+          "status": "absent",
+          "source_text": "ECG at 9 min after arrival: rhythm sinus tachycardia, ST segment elevation, T waves normal, Q waves normal, anterior leads."
+        },
+        {
+          "id": "f29",
+          "field": "ecg_q_waves",
+          "value": "Normal",
+          "unit": "",
+          "observed_time": "0.15 h after arrival",
+          "status": "absent",
+          "source_text": "ECG at 9 min after arrival: rhythm sinus tachycardia, ST segment elevation, T waves normal, Q waves normal, anterior leads."
+        },
+        {
+          "id": "f30",
+          "field": "blood_pressure",
+          "value": "156",
+          "unit": "mmHg",
+          "observed_time": "0.1 h after arrival",
+          "status": "present",
+          "source_text": "systolic BP 156 mmHg"
+        },
+        {
+          "id": "f31",
+          "field": "blood_pressure",
+          "value": "96",
+          "unit": "mmHg",
+          "observed_time": "0.1 h after arrival",
+          "status": "present",
+          "source_text": "diastolic BP 96 mmHg"
+        },
+        {
+          "id": "f32",
+          "field": "heart_rate",
+          "value": "108",
+          "unit": "bpm",
+          "observed_time": "0.1 h after arrival",
+          "status": "present",
+          "source_text": "heart rate 108 bpm"
+        },
+        {
+          "id": "f33",
+          "field": "respiratory_rate",
+          "value": "22",
+          "unit": "breaths/min",
+          "observed_time": "0.1 h after arrival",
+          "status": "present",
+          "source_text": "respiratory rate 22 breaths/min"
+        },
+        {
+          "id": "f34",
+          "field": "temperature",
+          "value": "36.7",
+          "unit": "°C",
+          "observed_time": "0.1 h after arrival",
+          "status": "present",
+          "source_text": "temperature 36.7 °C"
+        }
+      ],
+      "rejected": []
+    },
+    "model_input": {
+      "age": 58.0,
+      "sex": "M",
+      "comorbidities": [
+        "Diabetes"
+      ],
+      "prior_ischemic_heart_disease": false,
+      "troponin_ng_l": [
+        420.0,
+        2900.0
+      ],
+      "ecg": {
+        "st_elevation": true,
+        "st_depression": false,
+        "t_inverted": false,
+        "q_pathological": false
+      },
+      "symptoms": {
+        "chest_discomfort": true,
+        "radiation": true,
+        "sweating": true,
+        "cough_or_fever": false
+      },
+      "resp_rate_first": 22.0
+    },
+    "mapping_notes": [
+      "age, sex, comorbidities, troponin, ECG and respiratory rate taken from the coded tables for encounter DEMO0002",
+      "coded tables differed from the note extraction and were used for: troponin_ng_l",
+      "comorbidities are matched by field name; check the list against the note (only the 14 table categories count, liver disease is not auto-mapped)"
+    ],
+    "input_sources": {
+      "age": "coded encounter tables",
+      "sex": "coded encounter tables",
+      "comorbidities": "coded encounter tables",
+      "troponin": "coded encounter tables",
+      "ecg": "coded encounter tables",
+      "respiratory_rate": "coded encounter tables"
+    },
+    "history": {
+      "patient_id": "DEMO0002",
+      "transport": "local",
+      "fictional": true,
+      "sex": "M",
+      "items": [
+        {
+          "id": "h-demo0002-cond-2",
+          "kind": "condition",
+          "label": "Dyslipidemia",
+          "value": null,
+          "unit": "",
+          "text": "",
+          "date": "2020-01-20",
+          "date_meaning": "recorded since",
+          "source": "Condition/demo0002-cond-2"
+        },
+        {
+          "id": "h-demo0002-cond-1",
+          "kind": "condition",
+          "label": "Type 2 diabetes mellitus",
+          "value": null,
+          "unit": "",
+          "text": "",
+          "date": "2019-03-12",
+          "date_meaning": "recorded since",
+          "source": "Condition/demo0002-cond-1"
+        },
+        {
+          "id": "h-demo0002-cond-3",
+          "kind": "condition",
+          "label": "Tobacco use",
+          "value": null,
+          "unit": "",
+          "text": "",
+          "date": "2015-06-01",
+          "date_meaning": "recorded since",
+          "source": "Condition/demo0002-cond-3"
+        },
+        {
+          "id": "h-demo0002-ecg-2024-09-10",
+          "kind": "ecg",
+          "label": "12-lead ECG",
+          "value": null,
+          "unit": "",
+          "text": "Normal sinus rhythm at 70 beats/min. No ST-segment or T-wave abnormality. No pathological Q waves.",
+          "date": "2024-09-10",
+          "date_meaning": "performed",
+          "source": "DiagnosticReport/demo0002-ecg-2024-09-10"
+        },
+        {
+          "id": "h-demo0002-creat-2026-05-14",
+          "kind": "lab",
+          "label": "Creatinine",
+          "value": 84.0,
+          "unit": "µmol/L",
+          "text": "",
+          "date": "2026-05-14",
+          "date_meaning": "collected",
+          "source": "Observation/demo0002-creat-2026-05-14"
+        },
+        {
+          "id": "h-demo0002-enc-2026-05-14",
+          "kind": "encounter",
+          "label": "Ambulatory visit",
+          "value": null,
+          "unit": "",
+          "text": "Diabetes follow-up. Returned home",
+          "date": "2026-05-14",
+          "date_meaning": "visit date",
+          "source": "Encounter/demo0002-enc-2026-05-14"
+        }
+      ],
+      "warnings": []
+    },
+    "demoScores": [
+      {
+        "at": 0,
+        "values": [],
+        "score": {
+          "model_status": "ready",
+          "model": {
+            "kind": "mock",
+            "version": "0d7e36b2845f7350eb94617e21a7fd0893854f62bc6d04bcef63f945ab4d1ad9",
+            "name": "logistic_regression",
+            "target": "myocardial_infarction",
+            "window_hours": 6.0,
+            "n_features": 20,
+            "training": {},
+            "source": "team_mock.json"
+          },
+          "probability": 0.6169,
+          "interval": null,
+          "prevalence": null,
+          "features": {
+            "age": 58.0,
+            "male": 1.0,
+            "cm_count": 1.0,
+            "cm_ckd": 0.0,
+            "cm_heart_failure": 0.0,
+            "hx_ischemic_heart_disease": 0.0,
+            "trop_measured": 0.0,
+            "trop_repeated": 0.0,
+            "trop_log_max": 0.0,
+            "trop_abs_log_change": 0.0,
+            "ecg_done": 1.0,
+            "ecg_st_elevation": 1.0,
+            "ecg_st_depression": 0.0,
+            "ecg_t_inverted": 0.0,
+            "ecg_q_pathological": 0.0,
+            "sx_chest_discomfort": 1.0,
+            "sx_radiation": 1.0,
+            "sx_sweating": 1.0,
+            "sx_cough_fever": 0.0,
+            "resp_rate_first": 22.0
+          },
+          "imputed": [],
+          "contributions": [
+            {
+              "feature": "ecg_st_elevation",
+              "value": 1.0,
+              "log_odds": 2.4654
+            },
+            {
+              "feature": "sx_radiation",
+              "value": 1.0,
+              "log_odds": 0.759
+            },
+            {
+              "feature": "sx_chest_discomfort",
+              "value": 1.0,
+              "log_odds": 0.6197
+            },
+            {
+              "feature": "sx_sweating",
+              "value": 1.0,
+              "log_odds": 0.5646
+            },
+            {
+              "feature": "trop_log_max",
+              "value": 0.0,
+              "log_odds": -0.4563
+            },
+            {
+              "feature": "trop_measured",
+              "value": 0.0,
+              "log_odds": 0.3269
+            },
+            {
+              "feature": "male",
+              "value": 1.0,
+              "log_odds": 0.2042
+            },
+            {
+              "feature": "age",
+              "value": 58.0,
+              "log_odds": -0.1342
+            },
+            {
+              "feature": "hx_ischemic_heart_disease",
+              "value": 0.0,
+              "log_odds": -0.133
+            },
+            {
+              "feature": "trop_abs_log_change",
+              "value": 0.0,
+              "log_odds": -0.1025
+            },
+            {
+              "feature": "resp_rate_first",
+              "value": 22.0,
+              "log_odds": 0.1012
+            },
+            {
+              "feature": "cm_count",
+              "value": 1.0,
+              "log_odds": -0.0798
+            },
+            {
+              "feature": "trop_repeated",
+              "value": 0.0,
+              "log_odds": 0.0788
+            },
+            {
+              "feature": "ecg_done",
+              "value": 1.0,
+              "log_odds": 0.069
+            },
+            {
+              "feature": "ecg_st_depression",
+              "value": 0.0,
+              "log_odds": -0.0675
+            },
+            {
+              "feature": "ecg_t_inverted",
+              "value": 0.0,
+              "log_odds": -0.0614
+            },
+            {
+              "feature": "cm_ckd",
+              "value": 0.0,
+              "log_odds": -0.0458
+            },
+            {
+              "feature": "sx_cough_fever",
+              "value": 0.0,
+              "log_odds": 0.0458
+            },
+            {
+              "feature": "ecg_q_pathological",
+              "value": 0.0,
+              "log_odds": -0.0445
+            },
+            {
+              "feature": "cm_heart_failure",
+              "value": 0.0,
+              "log_odds": 0.0249
+            }
+          ],
+          "warnings": [
+            "Illustrative prediction · development mock model."
+          ]
+        }
+      },
+      {
+        "at": 1.2,
+        "values": [
+          420.0
+        ],
+        "score": {
+          "model_status": "ready",
+          "model": {
+            "kind": "mock",
+            "version": "0d7e36b2845f7350eb94617e21a7fd0893854f62bc6d04bcef63f945ab4d1ad9",
+            "name": "logistic_regression",
+            "target": "myocardial_infarction",
+            "window_hours": 6.0,
+            "n_features": 20,
+            "training": {},
+            "source": "team_mock.json"
+          },
+          "probability": 0.8902,
+          "interval": null,
+          "prevalence": null,
+          "features": {
+            "age": 58.0,
+            "male": 1.0,
+            "cm_count": 1.0,
+            "cm_ckd": 0.0,
+            "cm_heart_failure": 0.0,
+            "hx_ischemic_heart_disease": 0.0,
+            "trop_measured": 1.0,
+            "trop_repeated": 0.0,
+            "trop_log_max": 2.6232492903979003,
+            "trop_abs_log_change": 0.0,
+            "ecg_done": 1.0,
+            "ecg_st_elevation": 1.0,
+            "ecg_st_depression": 0.0,
+            "ecg_t_inverted": 0.0,
+            "ecg_q_pathological": 0.0,
+            "sx_chest_discomfort": 1.0,
+            "sx_radiation": 1.0,
+            "sx_sweating": 1.0,
+            "sx_cough_fever": 0.0,
+            "resp_rate_first": 22.0
+          },
+          "imputed": [],
+          "contributions": [
+            {
+              "feature": "ecg_st_elevation",
+              "value": 1.0,
+              "log_odds": 2.4654
+            },
+            {
+              "feature": "trop_log_max",
+              "value": 2.6232492903979003,
+              "log_odds": 2.0582
+            },
+            {
+              "feature": "sx_radiation",
+              "value": 1.0,
+              "log_odds": 0.759
+            },
+            {
+              "feature": "sx_chest_discomfort",
+              "value": 1.0,
+              "log_odds": 0.6197
+            },
+            {
+              "feature": "trop_measured",
+              "value": 1.0,
+              "log_odds": -0.5712
+            },
+            {
+              "feature": "sx_sweating",
+              "value": 1.0,
+              "log_odds": 0.5646
+            },
+            {
+              "feature": "male",
+              "value": 1.0,
+              "log_odds": 0.2042
+            },
+            {
+              "feature": "age",
+              "value": 58.0,
+              "log_odds": -0.1342
+            },
+            {
+              "feature": "hx_ischemic_heart_disease",
+              "value": 0.0,
+              "log_odds": -0.133
+            },
+            {
+              "feature": "trop_abs_log_change",
+              "value": 0.0,
+              "log_odds": -0.1025
+            },
+            {
+              "feature": "resp_rate_first",
+              "value": 22.0,
+              "log_odds": 0.1012
+            },
+            {
+              "feature": "cm_count",
+              "value": 1.0,
+              "log_odds": -0.0798
+            },
+            {
+              "feature": "trop_repeated",
+              "value": 0.0,
+              "log_odds": 0.0788
+            },
+            {
+              "feature": "ecg_done",
+              "value": 1.0,
+              "log_odds": 0.069
+            },
+            {
+              "feature": "ecg_st_depression",
+              "value": 0.0,
+              "log_odds": -0.0675
+            },
+            {
+              "feature": "ecg_t_inverted",
+              "value": 0.0,
+              "log_odds": -0.0614
+            },
+            {
+              "feature": "cm_ckd",
+              "value": 0.0,
+              "log_odds": -0.0458
+            },
+            {
+              "feature": "sx_cough_fever",
+              "value": 0.0,
+              "log_odds": 0.0458
+            },
+            {
+              "feature": "ecg_q_pathological",
+              "value": 0.0,
+              "log_odds": -0.0445
+            },
+            {
+              "feature": "cm_heart_failure",
+              "value": 0.0,
+              "log_odds": 0.0249
+            }
+          ],
+          "warnings": [
+            "Illustrative prediction · development mock model."
+          ]
+        }
+      },
+      {
+        "at": 4.1,
+        "values": [
+          420.0,
+          2900.0
+        ],
+        "score": {
+          "model_status": "ready",
+          "model": {
+            "kind": "mock",
+            "version": "0d7e36b2845f7350eb94617e21a7fd0893854f62bc6d04bcef63f945ab4d1ad9",
+            "name": "logistic_regression",
+            "target": "myocardial_infarction",
+            "window_hours": 6.0,
+            "n_features": 20,
+            "training": {},
+            "source": "team_mock.json"
+          },
+          "probability": 0.9915,
+          "interval": null,
+          "prevalence": null,
+          "features": {
+            "age": 58.0,
+            "male": 1.0,
+            "cm_count": 1.0,
+            "cm_ckd": 0.0,
+            "cm_heart_failure": 0.0,
+            "hx_ischemic_heart_disease": 0.0,
+            "trop_measured": 1.0,
+            "trop_repeated": 1.0,
+            "trop_log_max": 3.462397997898956,
+            "trop_abs_log_change": 0.8391487075010557,
+            "ecg_done": 1.0,
+            "ecg_st_elevation": 1.0,
+            "ecg_st_depression": 0.0,
+            "ecg_t_inverted": 0.0,
+            "ecg_q_pathological": 0.0,
+            "sx_chest_discomfort": 1.0,
+            "sx_radiation": 1.0,
+            "sx_sweating": 1.0,
+            "sx_cough_fever": 0.0,
+            "resp_rate_first": 22.0
+          },
+          "imputed": [],
+          "contributions": [
+            {
+              "feature": "trop_log_max",
+              "value": 3.462397997898956,
+              "log_odds": 2.8626
+            },
+            {
+              "feature": "ecg_st_elevation",
+              "value": 1.0,
+              "log_odds": 2.4654
+            },
+            {
+              "feature": "trop_abs_log_change",
+              "value": 0.8391487075010557,
+              "log_odds": 2.1611
+            },
+            {
+              "feature": "sx_radiation",
+              "value": 1.0,
+              "log_odds": 0.759
+            },
+            {
+              "feature": "sx_chest_discomfort",
+              "value": 1.0,
+              "log_odds": 0.6197
+            },
+            {
+              "feature": "trop_measured",
+              "value": 1.0,
+              "log_odds": -0.5712
+            },
+            {
+              "feature": "sx_sweating",
+              "value": 1.0,
+              "log_odds": 0.5646
+            },
+            {
+              "feature": "trop_repeated",
+              "value": 1.0,
+              "log_odds": -0.3172
+            },
+            {
+              "feature": "male",
+              "value": 1.0,
+              "log_odds": 0.2042
+            },
+            {
+              "feature": "age",
+              "value": 58.0,
+              "log_odds": -0.1342
+            },
+            {
+              "feature": "hx_ischemic_heart_disease",
+              "value": 0.0,
+              "log_odds": -0.133
+            },
+            {
+              "feature": "resp_rate_first",
+              "value": 22.0,
+              "log_odds": 0.1012
+            },
+            {
+              "feature": "cm_count",
+              "value": 1.0,
+              "log_odds": -0.0798
+            },
+            {
+              "feature": "ecg_done",
+              "value": 1.0,
+              "log_odds": 0.069
+            },
+            {
+              "feature": "ecg_st_depression",
+              "value": 0.0,
+              "log_odds": -0.0675
+            },
+            {
+              "feature": "ecg_t_inverted",
+              "value": 0.0,
+              "log_odds": -0.0614
+            },
+            {
+              "feature": "cm_ckd",
+              "value": 0.0,
+              "log_odds": -0.0458
+            },
+            {
+              "feature": "sx_cough_fever",
+              "value": 0.0,
+              "log_odds": 0.0458
+            },
+            {
+              "feature": "ecg_q_pathological",
+              "value": 0.0,
+              "log_odds": -0.0445
+            },
+            {
+              "feature": "cm_heart_failure",
+              "value": 0.0,
+              "log_odds": 0.0249
+            }
+          ],
+          "warnings": [
+            "Illustrative prediction · development mock model."
+          ]
+        }
+      }
+    ]
+  },
+  "demo0003": {
+    "note_sha256": "a6a58036d56233405b264526d31f6884c32027f8fd9eca01369c20045fa84de7",
+    "extraction": {
+      "facts": [
+        {
+          "id": "f1",
+          "field": "sex",
+          "value": "woman",
+          "unit": "",
+          "observed_time": null,
+          "status": "present",
+          "source_text": "woman"
+        },
+        {
+          "id": "f2",
+          "field": "nausea",
+          "value": "",
+          "unit": "",
+          "observed_time": null,
+          "status": "present",
+          "source_text": "nausea"
+        },
+        {
+          "id": "f3",
+          "field": "vomiting",
+          "value": "",
+          "unit": "",
+          "observed_time": null,
+          "status": "present",
+          "source_text": "vomiting"
+        },
+        {
+          "id": "f4",
+          "field": "indigestion",
+          "value": "",
+          "unit": "",
+          "observed_time": null,
+          "status": "present",
+          "source_text": "indigestion"
+        },
+        {
+          "id": "f5",
+          "field": "chest_pain",
+          "value": "",
+          "unit": "",
+          "observed_time": null,
+          "status": "absent",
+          "source_text": "does not describe chest pain"
+        },
+        {
+          "id": "f6",
+          "field": "diaphoresis",
+          "value": "",
+          "unit": "",
+          "observed_time": null,
+          "status": "absent",
+          "source_text": "does not describe chest pain, arm pain or sweating."
+        },
+        {
+          "id": "f7",
+          "field": "cough",
+          "value": "",
+          "unit": "",
+          "observed_time": null,
+          "status": "absent",
+          "source_text": "No fever or cough."
+        },
+        {
+          "id": "f8",
+          "field": "fever",
+          "value": "",
+          "unit": "",
+          "observed_time": null,
+          "status": "absent",
+          "source_text": "No fever or cough."
+        },
+        {
+          "id": "f9",
+          "field": "diabetes",
+          "value": "type 2 diabetes",
+          "unit": "",
+          "observed_time": "20 years",
+          "status": "present",
+          "source_text": "type 2 diabetes"
+        },
+        {
+          "id": "f10",
+          "field": "connective_tissue_disease",
+          "value": "rheumatoid arthritis",
+          "unit": "",
+          "observed_time": null,
+          "status": "present",
+          "source_text": "rheumatoid arthritis"
+        },
+        {
+          "id": "f11",
+          "field": "heart_disease",
+          "value": "",
+          "unit": "",
+          "observed_time": null,
+          "status": "absent",
+          "source_text": "No known heart disease."
+        },
+        {
+          "id": "f12",
+          "field": "troponin_i",
+          "value": "48",
+          "unit": "ng/L",
+          "observed_time": "drawn at 0.9 h; reported at 1.8 h",
+          "status": "present",
+          "source_text": "Initial high-sensitivity troponin I drawn at 0.9 h after arrival: 48 ng/L."
+        },
+        {
+          "id": "f13",
+          "field": "troponin_i",
+          "value": "131",
+          "unit": "ng/L",
+          "observed_time": "drawn at 3.9 h; reported at 4.8 h",
+          "status": "present",
+          "source_text": "Repeat high-sensitivity troponin I drawn at 3.9 h after arrival: 131 ng/L."
+        },
+        {
+          "id": "f14",
+          "field": "hemoglobin",
+          "value": "121",
+          "unit": "g/L",
+          "observed_time": "drawn at 0.9 h; reported at 1.8 h",
+          "status": "present",
+          "source_text": "haemoglobin 121 g/L"
+        },
+        {
+          "id": "f15",
+          "field": "wbc",
+          "value": "9.4",
+          "unit": "10^9/L",
+          "observed_time": "drawn at 0.9 h; reported at 1.8 h",
+          "status": "present",
+          "source_text": "wbc 9.4 10^9/L"
+        },
+        {
+          "id": "f16",
+          "field": "sodium",
+          "value": "137",
+          "unit": "mmol/L",
+          "observed_time": "drawn at 0.9 h; reported at 1.8 h",
+          "status": "present",
+          "source_text": "sodium 137 mmol/L"
+        },
+        {
+          "id": "f17",
+          "field": "potassium",
+          "value": "4.4",
+          "unit": "mmol/L",
+          "observed_time": "drawn at 0.9 h; reported at 1.8 h",
+          "status": "present",
+          "source_text": "potassium 4.4 mmol/L"
+        },
+        {
+          "id": "f18",
+          "field": "creatinine",
+          "value": "79",
+          "unit": "umol/L",
+          "observed_time": "drawn at 0.9 h; reported at 1.8 h",
+          "status": "present",
+          "source_text": "creatinine 79 umol/L"
+        },
+        {
+          "id": "f19",
+          "field": "glucose",
+          "value": "14.2",
+          "unit": "mmol/L",
+          "observed_time": "drawn at 0.9 h; reported at 1.8 h",
+          "status": "present",
+          "source_text": "glucose 14.2 mmol/L"
+        },
+        {
+          "id": "f20",
+          "field": "urea",
+          "value": "7.1",
+          "unit": "mmol/L",
+          "observed_time": "drawn at 0.9 h; reported at 1.8 h",
+          "status": "present",
+          "source_text": "urea 7.1 mmol/L"
+        },
+        {
+          "id": "f21",
+          "field": "ecg_rhythm",
+          "value": "Normal sinus",
+          "unit": "",
+          "observed_time": "0.7 h after arrival",
+          "status": "present",
+          "source_text": "ECG at 42 min after arrival: rhythm normal sinus, ST segment depression, T waves inverted, Q waves normal, lateral leads."
+        },
+        {
+          "id": "f22",
+          "field": "ecg_st_elevation",
+          "value": "Depression",
+          "unit": "",
+          "observed_time": "0.7 h after arrival",
+          "status": "absent",
+          "source_text": "ECG at 42 min after arrival: rhythm normal sinus, ST segment depression, T waves inverted, Q waves normal, lateral leads."
+        },
+        {
+          "id": "f23",
+          "field": "ecg_st_depression",
+          "value": "Depression",
+          "unit": "",
+          "observed_time": "0.7 h after arrival",
+          "status": "present",
+          "source_text": "ECG at 42 min after arrival: rhythm normal sinus, ST segment depression, T waves inverted, Q waves normal, lateral leads."
+        },
+        {
+          "id": "f24",
+          "field": "ecg_t_wave_inversion",
+          "value": "Inverted",
+          "unit": "",
+          "observed_time": "0.7 h after arrival",
+          "status": "present",
+          "source_text": "ECG at 42 min after arrival: rhythm normal sinus, ST segment depression, T waves inverted, Q waves normal, lateral leads."
+        },
+        {
+          "id": "f25",
+          "field": "ecg_q_waves",
+          "value": "Normal",
+          "unit": "",
+          "observed_time": "0.7 h after arrival",
+          "status": "absent",
+          "source_text": "ECG at 42 min after arrival: rhythm normal sinus, ST segment depression, T waves inverted, Q waves normal, lateral leads."
+        },
+        {
+          "id": "f26",
+          "field": "blood_pressure",
+          "value": "118",
+          "unit": "mmHg",
+          "observed_time": "0.4 h after arrival",
+          "status": "present",
+          "source_text": "systolic BP 118 mmHg"
+        },
+        {
+          "id": "f27",
+          "field": "blood_pressure",
+          "value": "70",
+          "unit": "mmHg",
+          "observed_time": "0.4 h after arrival",
+          "status": "present",
+          "source_text": "diastolic BP 70 mmHg"
+        },
+        {
+          "id": "f28",
+          "field": "heart_rate",
+          "value": "94",
+          "unit": "bpm",
+          "observed_time": "0.4 h after arrival",
+          "status": "present",
+          "source_text": "heart rate 94 bpm"
+        },
+        {
+          "id": "f29",
+          "field": "respiratory_rate",
+          "value": "20",
+          "unit": "breaths/min",
+          "observed_time": "0.4 h after arrival",
+          "status": "present",
+          "source_text": "respiratory rate 20 breaths/min"
+        },
+        {
+          "id": "f30",
+          "field": "temperature",
+          "value": "36.4",
+          "unit": "°C",
+          "observed_time": "0.4 h after arrival",
+          "status": "present",
+          "source_text": "temperature 36.4 °C"
+        }
+      ],
+      "rejected": []
+    },
+    "model_input": {
+      "age": 72.0,
+      "sex": "F",
+      "comorbidities": [
+        "Diabetes",
+        "Rheumatic/connective-tissue disease"
+      ],
+      "prior_ischemic_heart_disease": false,
+      "troponin_ng_l": [
+        48.0,
+        131.0
+      ],
+      "ecg": {
+        "st_elevation": false,
+        "st_depression": true,
+        "t_inverted": true,
+        "q_pathological": false
+      },
+      "symptoms": {
+        "chest_discomfort": false,
+        "radiation": false,
+        "sweating": false,
+        "cough_or_fever": false
+      },
+      "resp_rate_first": 20.0
+    },
+    "mapping_notes": [
+      "age, sex, comorbidities, troponin, ECG and respiratory rate taken from the coded tables for encounter DEMO0003",
+      "coded tables differed from the note extraction and were used for: troponin_ng_l",
+      "age was not among the extracted facts; read from the note text ('72-year-old')",
+      "comorbidities are matched by field name; check the list against the note (only the 14 table categories count, liver disease is not auto-mapped)"
+    ],
+    "input_sources": {
+      "age": "coded encounter tables",
+      "sex": "coded encounter tables",
+      "comorbidities": "coded encounter tables",
+      "troponin": "coded encounter tables",
+      "ecg": "coded encounter tables",
+      "respiratory_rate": "coded encounter tables"
+    },
+    "history": {
+      "patient_id": "DEMO0003",
+      "transport": "local",
+      "fictional": true,
+      "sex": "F",
+      "items": [
+        {
+          "id": "h-demo0003-cond-2",
+          "kind": "condition",
+          "label": "Rheumatoid arthritis",
+          "value": null,
+          "unit": "",
+          "text": "",
+          "date": "2015-04-17",
+          "date_meaning": "recorded since",
+          "source": "Condition/demo0003-cond-2"
+        },
+        {
+          "id": "h-demo0003-cond-3",
+          "kind": "condition",
+          "label": "Hypertension",
+          "value": null,
+          "unit": "",
+          "text": "",
+          "date": "2012-08-30",
+          "date_meaning": "recorded since",
+          "source": "Condition/demo0003-cond-3"
+        },
+        {
+          "id": "h-demo0003-cond-1",
+          "kind": "condition",
+          "label": "Type 2 diabetes mellitus",
+          "value": null,
+          "unit": "",
+          "text": "",
+          "date": "2006-10-05",
+          "date_meaning": "recorded since",
+          "source": "Condition/demo0003-cond-1"
+        },
+        {
+          "id": "h-demo0003-ecg-2025-11-03",
+          "kind": "ecg",
+          "label": "12-lead ECG",
+          "value": null,
+          "unit": "",
+          "text": "Normal sinus rhythm at 74 beats/min. No ST-segment depression or elevation. No T-wave inversion. No pathological Q waves.",
+          "date": "2025-11-03",
+          "date_meaning": "performed",
+          "source": "DiagnosticReport/demo0003-ecg-2025-11-03"
+        },
+        {
+          "id": "h-demo0003-creat-2026-06-22",
+          "kind": "lab",
+          "label": "Creatinine",
+          "value": 76.0,
+          "unit": "µmol/L",
+          "text": "",
+          "date": "2026-06-22",
+          "date_meaning": "collected",
+          "source": "Observation/demo0003-creat-2026-06-22"
+        },
+        {
+          "id": "h-demo0003-creat-2025-11-03",
+          "kind": "lab",
+          "label": "Creatinine",
+          "value": 74.0,
+          "unit": "µmol/L",
+          "text": "",
+          "date": "2025-11-03",
+          "date_meaning": "collected",
+          "source": "Observation/demo0003-creat-2025-11-03"
+        },
+        {
+          "id": "h-demo0003-enc-2025-11-03",
+          "kind": "encounter",
+          "label": "Ambulatory visit",
+          "value": null,
+          "unit": "",
+          "text": "Pre-operative assessment for cataract surgery. Returned home",
+          "date": "2025-11-03",
+          "date_meaning": "visit date",
+          "source": "Encounter/demo0003-enc-2025-11-03"
+        }
+      ],
+      "warnings": []
+    },
+    "demoScores": [
+      {
+        "at": 0,
+        "values": [],
+        "score": {
+          "model_status": "ready",
+          "model": {
+            "kind": "mock",
+            "version": "0d7e36b2845f7350eb94617e21a7fd0893854f62bc6d04bcef63f945ab4d1ad9",
+            "name": "logistic_regression",
+            "target": "myocardial_infarction",
+            "window_hours": 6.0,
+            "n_features": 20,
+            "training": {},
+            "source": "team_mock.json"
+          },
+          "probability": 0.0492,
+          "interval": null,
+          "prevalence": null,
+          "features": {
+            "age": 72.0,
+            "male": 0.0,
+            "cm_count": 2.0,
+            "cm_ckd": 0.0,
+            "cm_heart_failure": 0.0,
+            "hx_ischemic_heart_disease": 0.0,
+            "trop_measured": 0.0,
+            "trop_repeated": 0.0,
+            "trop_log_max": 0.0,
+            "trop_abs_log_change": 0.0,
+            "ecg_done": 1.0,
+            "ecg_st_elevation": 0.0,
+            "ecg_st_depression": 1.0,
+            "ecg_t_inverted": 1.0,
+            "ecg_q_pathological": 0.0,
+            "sx_chest_discomfort": 0.0,
+            "sx_radiation": 0.0,
+            "sx_sweating": 0.0,
+            "sx_cough_fever": 0.0,
+            "resp_rate_first": 20.0
+          },
+          "imputed": [],
+          "contributions": [
+            {
+              "feature": "ecg_st_depression",
+              "value": 1.0,
+              "log_odds": 0.6904
+            },
+            {
+              "feature": "trop_log_max",
+              "value": 0.0,
+              "log_odds": -0.4563
+            },
+            {
+              "feature": "ecg_t_inverted",
+              "value": 1.0,
+              "log_odds": 0.434
+            },
+            {
+              "feature": "trop_measured",
+              "value": 0.0,
+              "log_odds": 0.3269
+            },
+            {
+              "feature": "male",
+              "value": 0.0,
+              "log_odds": -0.2018
+            },
+            {
+              "feature": "hx_ischemic_heart_disease",
+              "value": 0.0,
+              "log_odds": -0.133
+            },
+            {
+              "feature": "cm_count",
+              "value": 2.0,
+              "log_odds": 0.1178
+            },
+            {
+              "feature": "trop_abs_log_change",
+              "value": 0.0,
+              "log_odds": -0.1025
+            },
+            {
+              "feature": "trop_repeated",
+              "value": 0.0,
+              "log_odds": 0.0788
+            },
+            {
+              "feature": "sx_chest_discomfort",
+              "value": 0.0,
+              "log_odds": -0.0758
+            },
+            {
+              "feature": "ecg_done",
+              "value": 1.0,
+              "log_odds": 0.069
+            },
+            {
+              "feature": "ecg_st_elevation",
+              "value": 0.0,
+              "log_odds": -0.058
+            },
+            {
+              "feature": "cm_ckd",
+              "value": 0.0,
+              "log_odds": -0.0458
+            },
+            {
+              "feature": "sx_cough_fever",
+              "value": 0.0,
+              "log_odds": 0.0458
+            },
+            {
+              "feature": "ecg_q_pathological",
+              "value": 0.0,
+              "log_odds": -0.0445
+            },
+            {
+              "feature": "resp_rate_first",
+              "value": 20.0,
+              "log_odds": 0.0408
+            },
+            {
+              "feature": "age",
+              "value": 72.0,
+              "log_odds": 0.028
+            },
+            {
+              "feature": "sx_sweating",
+              "value": 0.0,
+              "log_odds": -0.0278
+            },
+            {
+              "feature": "cm_heart_failure",
+              "value": 0.0,
+              "log_odds": 0.0249
+            },
+            {
+              "feature": "sx_radiation",
+              "value": 0.0,
+              "log_odds": -0.0147
+            }
+          ],
+          "warnings": [
+            "Illustrative prediction · development mock model."
+          ]
+        }
+      },
+      {
+        "at": 1.8,
+        "values": [
+          48.0
+        ],
+        "score": {
+          "model_status": "ready",
+          "model": {
+            "kind": "mock",
+            "version": "0d7e36b2845f7350eb94617e21a7fd0893854f62bc6d04bcef63f945ab4d1ad9",
+            "name": "logistic_regression",
+            "target": "myocardial_infarction",
+            "window_hours": 6.0,
+            "n_features": 20,
+            "training": {},
+            "source": "team_mock.json"
+          },
+          "probability": 0.0955,
+          "interval": null,
+          "prevalence": null,
+          "features": {
+            "age": 72.0,
+            "male": 0.0,
+            "cm_count": 2.0,
+            "cm_ckd": 0.0,
+            "cm_heart_failure": 0.0,
+            "hx_ischemic_heart_disease": 0.0,
+            "trop_measured": 1.0,
+            "trop_repeated": 0.0,
+            "trop_log_max": 1.6812412373755872,
+            "trop_abs_log_change": 0.0,
+            "ecg_done": 1.0,
+            "ecg_st_elevation": 0.0,
+            "ecg_st_depression": 1.0,
+            "ecg_t_inverted": 1.0,
+            "ecg_q_pathological": 0.0,
+            "sx_chest_discomfort": 0.0,
+            "sx_radiation": 0.0,
+            "sx_sweating": 0.0,
+            "sx_cough_fever": 0.0,
+            "resp_rate_first": 20.0
+          },
+          "imputed": [],
+          "contributions": [
+            {
+              "feature": "trop_log_max",
+              "value": 1.6812412373755872,
+              "log_odds": 1.1553
+            },
+            {
+              "feature": "ecg_st_depression",
+              "value": 1.0,
+              "log_odds": 0.6904
+            },
+            {
+              "feature": "trop_measured",
+              "value": 1.0,
+              "log_odds": -0.5712
+            },
+            {
+              "feature": "ecg_t_inverted",
+              "value": 1.0,
+              "log_odds": 0.434
+            },
+            {
+              "feature": "male",
+              "value": 0.0,
+              "log_odds": -0.2018
+            },
+            {
+              "feature": "hx_ischemic_heart_disease",
+              "value": 0.0,
+              "log_odds": -0.133
+            },
+            {
+              "feature": "cm_count",
+              "value": 2.0,
+              "log_odds": 0.1178
+            },
+            {
+              "feature": "trop_abs_log_change",
+              "value": 0.0,
+              "log_odds": -0.1025
+            },
+            {
+              "feature": "trop_repeated",
+              "value": 0.0,
+              "log_odds": 0.0788
+            },
+            {
+              "feature": "sx_chest_discomfort",
+              "value": 0.0,
+              "log_odds": -0.0758
+            },
+            {
+              "feature": "ecg_done",
+              "value": 1.0,
+              "log_odds": 0.069
+            },
+            {
+              "feature": "ecg_st_elevation",
+              "value": 0.0,
+              "log_odds": -0.058
+            },
+            {
+              "feature": "cm_ckd",
+              "value": 0.0,
+              "log_odds": -0.0458
+            },
+            {
+              "feature": "sx_cough_fever",
+              "value": 0.0,
+              "log_odds": 0.0458
+            },
+            {
+              "feature": "ecg_q_pathological",
+              "value": 0.0,
+              "log_odds": -0.0445
+            },
+            {
+              "feature": "resp_rate_first",
+              "value": 20.0,
+              "log_odds": 0.0408
+            },
+            {
+              "feature": "age",
+              "value": 72.0,
+              "log_odds": 0.028
+            },
+            {
+              "feature": "sx_sweating",
+              "value": 0.0,
+              "log_odds": -0.0278
+            },
+            {
+              "feature": "cm_heart_failure",
+              "value": 0.0,
+              "log_odds": 0.0249
+            },
+            {
+              "feature": "sx_radiation",
+              "value": 0.0,
+              "log_odds": -0.0147
+            }
+          ],
+          "warnings": [
+            "Illustrative prediction · development mock model."
+          ]
+        }
+      },
+      {
+        "at": 4.8,
+        "values": [
+          48.0,
+          131.0
+        ],
+        "score": {
+          "model_status": "ready",
+          "model": {
+            "kind": "mock",
+            "version": "0d7e36b2845f7350eb94617e21a7fd0893854f62bc6d04bcef63f945ab4d1ad9",
+            "name": "logistic_regression",
+            "target": "myocardial_infarction",
+            "window_hours": 6.0,
+            "n_features": 20,
+            "training": {},
+            "source": "team_mock.json"
+          },
+          "probability": 0.2592,
+          "interval": null,
+          "prevalence": null,
+          "features": {
+            "age": 72.0,
+            "male": 0.0,
+            "cm_count": 2.0,
+            "cm_ckd": 0.0,
+            "cm_heart_failure": 0.0,
+            "hx_ischemic_heart_disease": 0.0,
+            "trop_measured": 1.0,
+            "trop_repeated": 1.0,
+            "trop_log_max": 2.1172712956557644,
+            "trop_abs_log_change": 0.43603005828017727,
+            "ecg_done": 1.0,
+            "ecg_st_elevation": 0.0,
+            "ecg_st_depression": 1.0,
+            "ecg_t_inverted": 1.0,
+            "ecg_q_pathological": 0.0,
+            "sx_chest_discomfort": 0.0,
+            "sx_radiation": 0.0,
+            "sx_sweating": 0.0,
+            "sx_cough_fever": 0.0,
+            "resp_rate_first": 20.0
+          },
+          "imputed": [],
+          "contributions": [
+            {
+              "feature": "trop_log_max",
+              "value": 2.1172712956557644,
+              "log_odds": 1.5732
+            },
+            {
+              "feature": "trop_abs_log_change",
+              "value": 0.43603005828017727,
+              "log_odds": 1.0737
+            },
+            {
+              "feature": "ecg_st_depression",
+              "value": 1.0,
+              "log_odds": 0.6904
+            },
+            {
+              "feature": "trop_measured",
+              "value": 1.0,
+              "log_odds": -0.5712
+            },
+            {
+              "feature": "ecg_t_inverted",
+              "value": 1.0,
+              "log_odds": 0.434
+            },
+            {
+              "feature": "trop_repeated",
+              "value": 1.0,
+              "log_odds": -0.3172
+            },
+            {
+              "feature": "male",
+              "value": 0.0,
+              "log_odds": -0.2018
+            },
+            {
+              "feature": "hx_ischemic_heart_disease",
+              "value": 0.0,
+              "log_odds": -0.133
+            },
+            {
+              "feature": "cm_count",
+              "value": 2.0,
+              "log_odds": 0.1178
+            },
+            {
+              "feature": "sx_chest_discomfort",
+              "value": 0.0,
+              "log_odds": -0.0758
+            },
+            {
+              "feature": "ecg_done",
+              "value": 1.0,
+              "log_odds": 0.069
+            },
+            {
+              "feature": "ecg_st_elevation",
+              "value": 0.0,
+              "log_odds": -0.058
+            },
+            {
+              "feature": "cm_ckd",
+              "value": 0.0,
+              "log_odds": -0.0458
+            },
+            {
+              "feature": "sx_cough_fever",
+              "value": 0.0,
+              "log_odds": 0.0458
+            },
+            {
+              "feature": "ecg_q_pathological",
+              "value": 0.0,
+              "log_odds": -0.0445
+            },
+            {
+              "feature": "resp_rate_first",
+              "value": 20.0,
+              "log_odds": 0.0408
+            },
+            {
+              "feature": "age",
+              "value": 72.0,
+              "log_odds": 0.028
+            },
+            {
+              "feature": "sx_sweating",
+              "value": 0.0,
+              "log_odds": -0.0278
+            },
+            {
+              "feature": "cm_heart_failure",
+              "value": 0.0,
+              "log_odds": 0.0249
+            },
+            {
+              "feature": "sx_radiation",
+              "value": 0.0,
+              "log_odds": -0.0147
+            }
+          ],
+          "warnings": [
+            "Illustrative prediction · development mock model."
+          ]
+        }
+      }
+    ]
+  },
+  "demo0004": {
+    "note_sha256": "e7fcec49b5e1ec732b0072b03d0f96ace0b3559b7a5d3262dc9eb4be45a78c4a",
+    "extraction": {
+      "facts": [
+        {
+          "id": "f1",
+          "field": "sex",
+          "value": "man",
+          "unit": "",
+          "observed_time": null,
+          "status": "present",
+          "source_text": "man"
+        },
+        {
+          "id": "f2",
+          "field": "chief_complaint",
+          "value": "sharp left-sided chest pain since lifting weights yesterday",
+          "unit": "",
+          "observed_time": null,
+          "status": "present",
+          "source_text": "sharp left-sided chest pain since lifting weights yesterday"
+        },
+        {
+          "id": "f3",
+          "field": "chest_pain",
+          "value": "sharp left-sided chest pain",
+          "unit": "",
+          "observed_time": null,
+          "status": "present",
+          "source_text": "sharp left-sided chest pain"
+        },
+        {
+          "id": "f4",
+          "field": "radiation_of_pain",
+          "value": "",
+          "unit": "",
+          "observed_time": null,
+          "status": "absent",
+          "source_text": "does not spread to the arm or jaw"
+        },
+        {
+          "id": "f5",
+          "field": "diaphoresis",
+          "value": "",
+          "unit": "",
+          "observed_time": null,
+          "status": "absent",
+          "source_text": "No sweating"
+        },
+        {
+          "id": "f6",
+          "field": "nausea",
+          "value": "",
+          "unit": "",
+          "observed_time": null,
+          "status": "absent",
+          "source_text": "no nausea"
+        },
+        {
+          "id": "f7",
+          "field": "cough",
+          "value": "",
+          "unit": "",
+          "observed_time": null,
+          "status": "absent",
+          "source_text": "No fever or cough"
+        },
+        {
+          "id": "f8",
+          "field": "fever",
+          "value": "",
+          "unit": "",
+          "observed_time": null,
+          "status": "absent",
+          "source_text": "No fever"
+        },
+        {
+          "id": "f9",
+          "field": "past_medical_history",
+          "value": "",
+          "unit": "",
+          "observed_time": null,
+          "status": "absent",
+          "source_text": "No past medical history"
+        },
+        {
+          "id": "f10",
+          "field": "family_history_cad",
+          "value": "",
+          "unit": "",
+          "observed_time": null,
+          "status": "absent",
+          "source_text": "no family history of early heart disease"
+        },
+        {
+          "id": "f11",
+          "field": "troponin_i",
+          "value": "3",
+          "unit": "ng/L",
+          "observed_time": "drawn at 0.6 h; reported at 1.5 h",
+          "status": "present",
+          "source_text": "Initial high-sensitivity troponin I drawn at 0.6 h after arrival: 3 ng/L."
+        },
+        {
+          "id": "f12",
+          "field": "troponin_i",
+          "value": "3",
+          "unit": "ng/L",
+          "observed_time": "drawn at 3.4 h; reported at 4.3 h",
+          "status": "present",
+          "source_text": "Repeat high-sensitivity troponin I drawn at 3.4 h after arrival: 3 ng/L."
+        },
+        {
+          "id": "f13",
+          "field": "hemoglobin",
+          "value": "152",
+          "unit": "g/L",
+          "observed_time": "drawn at 0.6 h; reported at 1.5 h",
+          "status": "present",
+          "source_text": "haemoglobin 152 g/L"
+        },
+        {
+          "id": "f14",
+          "field": "wbc",
+          "value": "6.8",
+          "unit": "10^9/L",
+          "observed_time": "drawn at 0.6 h; reported at 1.5 h",
+          "status": "present",
+          "source_text": "wbc 6.8 10^9/L"
+        },
+        {
+          "id": "f15",
+          "field": "sodium",
+          "value": "141",
+          "unit": "mmol/L",
+          "observed_time": "drawn at 0.6 h; reported at 1.5 h",
+          "status": "present",
+          "source_text": "sodium 141 mmol/L"
+        },
+        {
+          "id": "f16",
+          "field": "potassium",
+          "value": "4.0",
+          "unit": "mmol/L",
+          "observed_time": "drawn at 0.6 h; reported at 1.5 h",
+          "status": "present",
+          "source_text": "potassium 4.0 mmol/L"
+        },
+        {
+          "id": "f17",
+          "field": "creatinine",
+          "value": "82",
+          "unit": "umol/L",
+          "observed_time": "drawn at 0.6 h; reported at 1.5 h",
+          "status": "present",
+          "source_text": "creatinine 82 umol/L"
+        },
+        {
+          "id": "f18",
+          "field": "glucose",
+          "value": "5.2",
+          "unit": "mmol/L",
+          "observed_time": "drawn at 0.6 h; reported at 1.5 h",
+          "status": "present",
+          "source_text": "glucose 5.2 mmol/L"
+        },
+        {
+          "id": "f19",
+          "field": "ecg_rhythm",
+          "value": "Normal sinus",
+          "unit": "",
+          "observed_time": "0.4 h after arrival",
+          "status": "present",
+          "source_text": "ECG at 24 min after arrival: rhythm normal sinus, ST segment normal, T waves normal, Q waves normal."
+        },
+        {
+          "id": "f20",
+          "field": "ecg_st_elevation",
+          "value": "Normal",
+          "unit": "",
+          "observed_time": "0.4 h after arrival",
+          "status": "absent",
+          "source_text": "ECG at 24 min after arrival: rhythm normal sinus, ST segment normal, T waves normal, Q waves normal."
+        },
+        {
+          "id": "f21",
+          "field": "ecg_st_depression",
+          "value": "Normal",
+          "unit": "",
+          "observed_time": "0.4 h after arrival",
+          "status": "absent",
+          "source_text": "ECG at 24 min after arrival: rhythm normal sinus, ST segment normal, T waves normal, Q waves normal."
+        },
+        {
+          "id": "f22",
+          "field": "ecg_t_wave_inversion",
+          "value": "Normal",
+          "unit": "",
+          "observed_time": "0.4 h after arrival",
+          "status": "absent",
+          "source_text": "ECG at 24 min after arrival: rhythm normal sinus, ST segment normal, T waves normal, Q waves normal."
+        },
+        {
+          "id": "f23",
+          "field": "ecg_q_waves",
+          "value": "Normal",
+          "unit": "",
+          "observed_time": "0.4 h after arrival",
+          "status": "absent",
+          "source_text": "ECG at 24 min after arrival: rhythm normal sinus, ST segment normal, T waves normal, Q waves normal."
+        },
+        {
+          "id": "f24",
+          "field": "blood_pressure",
+          "value": "124",
+          "unit": "mmHg",
+          "observed_time": "0.3 h after arrival",
+          "status": "present",
+          "source_text": "systolic BP 124 mmHg"
+        },
+        {
+          "id": "f25",
+          "field": "blood_pressure",
+          "value": "78",
+          "unit": "mmHg",
+          "observed_time": "0.3 h after arrival",
+          "status": "present",
+          "source_text": "diastolic BP 78 mmHg"
+        },
+        {
+          "id": "f26",
+          "field": "heart_rate",
+          "value": "72",
+          "unit": "bpm",
+          "observed_time": "0.3 h after arrival",
+          "status": "present",
+          "source_text": "heart rate 72 bpm"
+        },
+        {
+          "id": "f27",
+          "field": "respiratory_rate",
+          "value": "14",
+          "unit": "breaths/min",
+          "observed_time": "0.3 h after arrival",
+          "status": "present",
+          "source_text": "respiratory rate 14 breaths/min"
+        },
+        {
+          "id": "f28",
+          "field": "temperature",
+          "value": "36.8",
+          "unit": "°C",
+          "observed_time": "0.3 h after arrival",
+          "status": "present",
+          "source_text": "temperature 36.8 °C"
+        }
+      ],
+      "rejected": []
+    },
+    "model_input": {
+      "age": 34.0,
+      "sex": "M",
+      "comorbidities": [],
+      "prior_ischemic_heart_disease": false,
+      "troponin_ng_l": [
+        3.0,
+        3.0
+      ],
+      "ecg": {
+        "st_elevation": false,
+        "st_depression": false,
+        "t_inverted": false,
+        "q_pathological": false
+      },
+      "symptoms": {
+        "chest_discomfort": true,
+        "radiation": false,
+        "sweating": false,
+        "cough_or_fever": false
+      },
+      "resp_rate_first": 14.0
+    },
+    "mapping_notes": [
+      "age, sex, comorbidities, troponin, ECG and respiratory rate taken from the coded tables for encounter DEMO0004",
+      "coded tables differed from the note extraction and were used for: troponin_ng_l",
+      "age was not among the extracted facts; read from the note text ('34-year-old')",
+      "comorbidities are matched by field name; check the list against the note (only the 14 table categories count, liver disease is not auto-mapped)"
+    ],
+    "input_sources": {
+      "age": "coded encounter tables",
+      "sex": "coded encounter tables",
+      "comorbidities": "coded encounter tables",
+      "troponin": "coded encounter tables",
+      "ecg": "coded encounter tables",
+      "respiratory_rate": "coded encounter tables"
+    },
+    "history": {
+      "patient_id": "DEMO0004",
+      "transport": "local",
+      "fictional": false,
+      "sex": null,
+      "items": [],
+      "warnings": [
+        "no chart record found for patient id 'DEMO0004'"
+      ]
+    },
+    "demoScores": [
+      {
+        "at": 0,
+        "values": [],
+        "score": {
+          "model_status": "ready",
+          "model": {
+            "kind": "mock",
+            "version": "0d7e36b2845f7350eb94617e21a7fd0893854f62bc6d04bcef63f945ab4d1ad9",
+            "name": "logistic_regression",
+            "target": "myocardial_infarction",
+            "window_hours": 6.0,
+            "n_features": 20,
+            "training": {},
+            "source": "team_mock.json"
+          },
+          "probability": 0.0158,
+          "interval": null,
+          "prevalence": null,
+          "features": {
+            "age": 34.0,
+            "male": 1.0,
+            "cm_count": 0.0,
+            "cm_ckd": 0.0,
+            "cm_heart_failure": 0.0,
+            "hx_ischemic_heart_disease": 0.0,
+            "trop_measured": 0.0,
+            "trop_repeated": 0.0,
+            "trop_log_max": 0.0,
+            "trop_abs_log_change": 0.0,
+            "ecg_done": 1.0,
+            "ecg_st_elevation": 0.0,
+            "ecg_st_depression": 0.0,
+            "ecg_t_inverted": 0.0,
+            "ecg_q_pathological": 0.0,
+            "sx_chest_discomfort": 1.0,
+            "sx_radiation": 0.0,
+            "sx_sweating": 0.0,
+            "sx_cough_fever": 0.0,
+            "resp_rate_first": 14.0
+          },
+          "imputed": [],
+          "contributions": [
+            {
+              "feature": "sx_chest_discomfort",
+              "value": 1.0,
+              "log_odds": 0.6197
+            },
+            {
+              "feature": "trop_log_max",
+              "value": 0.0,
+              "log_odds": -0.4563
+            },
+            {
+              "feature": "age",
+              "value": 34.0,
+              "log_odds": -0.4122
+            },
+            {
+              "feature": "trop_measured",
+              "value": 0.0,
+              "log_odds": 0.3269
+            },
+            {
+              "feature": "cm_count",
+              "value": 0.0,
+              "log_odds": -0.2774
+            },
+            {
+              "feature": "male",
+              "value": 1.0,
+              "log_odds": 0.2042
+            },
+            {
+              "feature": "resp_rate_first",
+              "value": 14.0,
+              "log_odds": -0.1403
+            },
+            {
+              "feature": "hx_ischemic_heart_disease",
+              "value": 0.0,
+              "log_odds": -0.133
+            },
+            {
+              "feature": "trop_abs_log_change",
+              "value": 0.0,
+              "log_odds": -0.1025
+            },
+            {
+              "feature": "trop_repeated",
+              "value": 0.0,
+              "log_odds": 0.0788
+            },
+            {
+              "feature": "ecg_done",
+              "value": 1.0,
+              "log_odds": 0.069
+            },
+            {
+              "feature": "ecg_st_depression",
+              "value": 0.0,
+              "log_odds": -0.0675
+            },
+            {
+              "feature": "ecg_t_inverted",
+              "value": 0.0,
+              "log_odds": -0.0614
+            },
+            {
+              "feature": "ecg_st_elevation",
+              "value": 0.0,
+              "log_odds": -0.058
+            },
+            {
+              "feature": "cm_ckd",
+              "value": 0.0,
+              "log_odds": -0.0458
+            },
+            {
+              "feature": "sx_cough_fever",
+              "value": 0.0,
+              "log_odds": 0.0458
+            },
+            {
+              "feature": "ecg_q_pathological",
+              "value": 0.0,
+              "log_odds": -0.0445
+            },
+            {
+              "feature": "sx_sweating",
+              "value": 0.0,
+              "log_odds": -0.0278
+            },
+            {
+              "feature": "cm_heart_failure",
+              "value": 0.0,
+              "log_odds": 0.0249
+            },
+            {
+              "feature": "sx_radiation",
+              "value": 0.0,
+              "log_odds": -0.0147
+            }
+          ],
+          "warnings": [
+            "Illustrative prediction · development mock model."
+          ]
+        }
+      },
+      {
+        "at": 1.5,
+        "values": [
+          3.0
+        ],
+        "score": {
+          "model_status": "ready",
+          "model": {
+            "kind": "mock",
+            "version": "0d7e36b2845f7350eb94617e21a7fd0893854f62bc6d04bcef63f945ab4d1ad9",
+            "name": "logistic_regression",
+            "target": "myocardial_infarction",
+            "window_hours": 6.0,
+            "n_features": 20,
+            "training": {},
+            "source": "team_mock.json"
+          },
+          "probability": 0.0102,
+          "interval": null,
+          "prevalence": null,
+          "features": {
+            "age": 34.0,
+            "male": 1.0,
+            "cm_count": 0.0,
+            "cm_ckd": 0.0,
+            "cm_heart_failure": 0.0,
+            "hx_ischemic_heart_disease": 0.0,
+            "trop_measured": 1.0,
+            "trop_repeated": 0.0,
+            "trop_log_max": 0.47712125471966244,
+            "trop_abs_log_change": 0.0,
+            "ecg_done": 1.0,
+            "ecg_st_elevation": 0.0,
+            "ecg_st_depression": 0.0,
+            "ecg_t_inverted": 0.0,
+            "ecg_q_pathological": 0.0,
+            "sx_chest_discomfort": 1.0,
+            "sx_radiation": 0.0,
+            "sx_sweating": 0.0,
+            "sx_cough_fever": 0.0,
+            "resp_rate_first": 14.0
+          },
+          "imputed": [],
+          "contributions": [
+            {
+              "feature": "sx_chest_discomfort",
+              "value": 1.0,
+              "log_odds": 0.6197
+            },
+            {
+              "feature": "trop_measured",
+              "value": 1.0,
+              "log_odds": -0.5712
+            },
+            {
+              "feature": "age",
+              "value": 34.0,
+              "log_odds": -0.4122
+            },
+            {
+              "feature": "cm_count",
+              "value": 0.0,
+              "log_odds": -0.2774
+            },
+            {
+              "feature": "male",
+              "value": 1.0,
+              "log_odds": 0.2042
+            },
+            {
+              "feature": "resp_rate_first",
+              "value": 14.0,
+              "log_odds": -0.1403
+            },
+            {
+              "feature": "hx_ischemic_heart_disease",
+              "value": 0.0,
+              "log_odds": -0.133
+            },
+            {
+              "feature": "trop_abs_log_change",
+              "value": 0.0,
+              "log_odds": -0.1025
+            },
+            {
+              "feature": "trop_repeated",
+              "value": 0.0,
+              "log_odds": 0.0788
+            },
+            {
+              "feature": "ecg_done",
+              "value": 1.0,
+              "log_odds": 0.069
+            },
+            {
+              "feature": "ecg_st_depression",
+              "value": 0.0,
+              "log_odds": -0.0675
+            },
+            {
+              "feature": "ecg_t_inverted",
+              "value": 0.0,
+              "log_odds": -0.0614
+            },
+            {
+              "feature": "ecg_st_elevation",
+              "value": 0.0,
+              "log_odds": -0.058
+            },
+            {
+              "feature": "cm_ckd",
+              "value": 0.0,
+              "log_odds": -0.0458
+            },
+            {
+              "feature": "sx_cough_fever",
+              "value": 0.0,
+              "log_odds": 0.0458
+            },
+            {
+              "feature": "ecg_q_pathological",
+              "value": 0.0,
+              "log_odds": -0.0445
+            },
+            {
+              "feature": "sx_sweating",
+              "value": 0.0,
+              "log_odds": -0.0278
+            },
+            {
+              "feature": "cm_heart_failure",
+              "value": 0.0,
+              "log_odds": 0.0249
+            },
+            {
+              "feature": "sx_radiation",
+              "value": 0.0,
+              "log_odds": -0.0147
+            },
+            {
+              "feature": "trop_log_max",
+              "value": 0.47712125471966244,
+              "log_odds": 0.0011
+            }
+          ],
+          "warnings": [
+            "Illustrative prediction · development mock model."
+          ]
+        }
+      },
+      {
+        "at": 4.3,
+        "values": [
+          3.0,
+          3.0
+        ],
+        "score": {
+          "model_status": "ready",
+          "model": {
+            "kind": "mock",
+            "version": "0d7e36b2845f7350eb94617e21a7fd0893854f62bc6d04bcef63f945ab4d1ad9",
+            "name": "logistic_regression",
+            "target": "myocardial_infarction",
+            "window_hours": 6.0,
+            "n_features": 20,
+            "training": {},
+            "source": "team_mock.json"
+          },
+          "probability": 0.0069,
+          "interval": null,
+          "prevalence": null,
+          "features": {
+            "age": 34.0,
+            "male": 1.0,
+            "cm_count": 0.0,
+            "cm_ckd": 0.0,
+            "cm_heart_failure": 0.0,
+            "hx_ischemic_heart_disease": 0.0,
+            "trop_measured": 1.0,
+            "trop_repeated": 1.0,
+            "trop_log_max": 0.47712125471966244,
+            "trop_abs_log_change": 0.0,
+            "ecg_done": 1.0,
+            "ecg_st_elevation": 0.0,
+            "ecg_st_depression": 0.0,
+            "ecg_t_inverted": 0.0,
+            "ecg_q_pathological": 0.0,
+            "sx_chest_discomfort": 1.0,
+            "sx_radiation": 0.0,
+            "sx_sweating": 0.0,
+            "sx_cough_fever": 0.0,
+            "resp_rate_first": 14.0
+          },
+          "imputed": [],
+          "contributions": [
+            {
+              "feature": "sx_chest_discomfort",
+              "value": 1.0,
+              "log_odds": 0.6197
+            },
+            {
+              "feature": "trop_measured",
+              "value": 1.0,
+              "log_odds": -0.5712
+            },
+            {
+              "feature": "age",
+              "value": 34.0,
+              "log_odds": -0.4122
+            },
+            {
+              "feature": "trop_repeated",
+              "value": 1.0,
+              "log_odds": -0.3172
+            },
+            {
+              "feature": "cm_count",
+              "value": 0.0,
+              "log_odds": -0.2774
+            },
+            {
+              "feature": "male",
+              "value": 1.0,
+              "log_odds": 0.2042
+            },
+            {
+              "feature": "resp_rate_first",
+              "value": 14.0,
+              "log_odds": -0.1403
+            },
+            {
+              "feature": "hx_ischemic_heart_disease",
+              "value": 0.0,
+              "log_odds": -0.133
+            },
+            {
+              "feature": "trop_abs_log_change",
+              "value": 0.0,
+              "log_odds": -0.1025
+            },
+            {
+              "feature": "ecg_done",
+              "value": 1.0,
+              "log_odds": 0.069
+            },
+            {
+              "feature": "ecg_st_depression",
+              "value": 0.0,
+              "log_odds": -0.0675
+            },
+            {
+              "feature": "ecg_t_inverted",
+              "value": 0.0,
+              "log_odds": -0.0614
+            },
+            {
+              "feature": "ecg_st_elevation",
+              "value": 0.0,
+              "log_odds": -0.058
+            },
+            {
+              "feature": "cm_ckd",
+              "value": 0.0,
+              "log_odds": -0.0458
+            },
+            {
+              "feature": "sx_cough_fever",
+              "value": 0.0,
+              "log_odds": 0.0458
+            },
+            {
+              "feature": "ecg_q_pathological",
+              "value": 0.0,
+              "log_odds": -0.0445
+            },
+            {
+              "feature": "sx_sweating",
+              "value": 0.0,
+              "log_odds": -0.0278
+            },
+            {
+              "feature": "cm_heart_failure",
+              "value": 0.0,
+              "log_odds": 0.0249
+            },
+            {
+              "feature": "sx_radiation",
+              "value": 0.0,
+              "log_odds": -0.0147
+            },
+            {
+              "feature": "trop_log_max",
+              "value": 0.47712125471966244,
+              "log_odds": 0.0011
+            }
+          ],
+          "warnings": [
+            "Illustrative prediction · development mock model."
+          ]
+        }
+      }
+    ]
+  },
+  "demo0006": {
+    "note_sha256": "f67fc9e285f5bb75c4edbaa24bc7993cebbf6b2f1502b8cc7c2db84abb33f767",
+    "extraction": {
+      "facts": [
+        {
+          "id": "f1",
+          "field": "sex",
+          "value": "male",
+          "unit": "",
+          "observed_time": null,
+          "status": "present",
+          "source_text": "man"
+        },
+        {
+          "id": "f2",
+          "field": "chief_complaint",
+          "value": "one week of worsening swelling in both legs, passing less urine and feeling weak",
+          "unit": "",
+          "observed_time": null,
+          "status": "present",
+          "source_text": "one week of worsening swelling in both legs, passing less urine and feeling weak"
+        },
+        {
+          "id": "f3",
+          "field": "chest_pain",
+          "value": "",
+          "unit": "",
+          "observed_time": null,
+          "status": "absent",
+          "source_text": "No chest pain"
+        },
+        {
+          "id": "f4",
+          "field": "diaphoresis",
+          "value": "",
+          "unit": "",
+          "observed_time": null,
+          "status": "absent",
+          "source_text": "no sweating"
+        },
+        {
+          "id": "f5",
+          "field": "dyspnea",
+          "value": "",
+          "unit": "",
+          "observed_time": null,
+          "status": "absent",
+          "source_text": "no breathlessness at rest"
+        },
+        {
+          "id": "f6",
+          "field": "cough",
+          "value": "",
+          "unit": "",
+          "observed_time": null,
+          "status": "absent",
+          "source_text": "No fever or cough."
+        },
+        {
+          "id": "f7",
+          "field": "fever",
+          "value": "",
+          "unit": "",
+          "observed_time": null,
+          "status": "absent",
+          "source_text": "No fever"
+        },
+        {
+          "id": "f8",
+          "field": "ckd",
+          "value": "stage 4 chronic kidney disease",
+          "unit": "",
+          "observed_time": null,
+          "status": "present",
+          "source_text": "stage 4 chronic kidney disease"
+        },
+        {
+          "id": "f9",
+          "field": "heart_failure",
+          "value": "heart failure",
+          "unit": "",
+          "observed_time": null,
+          "status": "present",
+          "source_text": "heart failure"
+        },
+        {
+          "id": "f10",
+          "field": "diabetes",
+          "value": "type 2 diabetes",
+          "unit": "",
+          "observed_time": null,
+          "status": "present",
+          "source_text": "type 2 diabetes"
+        },
+        {
+          "id": "f11",
+          "field": "peripheral_vascular_disease",
+          "value": "peripheral vascular disease",
+          "unit": "",
+          "observed_time": null,
+          "status": "present",
+          "source_text": "peripheral vascular disease"
+        },
+        {
+          "id": "f12",
+          "field": "ecg_rhythm",
+          "value": "left bundle branch block",
+          "unit": "",
+          "observed_time": "earlier ECGs",
+          "status": "present",
+          "source_text": "Left bundle branch block"
+        },
+        {
+          "id": "f13",
+          "field": "ecg_change_chronicity",
+          "value": "pre-existing",
+          "unit": "",
+          "observed_time": null,
+          "status": "present",
+          "source_text": "Left bundle branch block is documented on earlier ECGs."
+        },
+        {
+          "id": "f14",
+          "field": "troponin_i",
+          "value": "61",
+          "unit": "ng/L",
+          "observed_time": "drawn at 0.8 h; reported at 1.7 h",
+          "status": "present",
+          "source_text": "Initial high-sensitivity troponin I drawn at 0.8 h after arrival: 61 ng/L."
+        },
+        {
+          "id": "f15",
+          "field": "troponin_i",
+          "value": "64",
+          "unit": "ng/L",
+          "observed_time": "drawn at 3.8 h; reported at 4.7 h",
+          "status": "present",
+          "source_text": "Repeat high-sensitivity troponin I drawn at 3.8 h after arrival: 64 ng/L."
+        },
+        {
+          "id": "f16",
+          "field": "hemoglobin",
+          "value": "98",
+          "unit": "g/L",
+          "observed_time": "drawn at 0.8 h; reported at 1.7 h",
+          "status": "present",
+          "source_text": "haemoglobin 98 g/L"
+        },
+        {
+          "id": "f17",
+          "field": "wbc",
+          "value": "7.9",
+          "unit": "10^9/L",
+          "observed_time": "drawn at 0.8 h; reported at 1.7 h",
+          "status": "present",
+          "source_text": "wbc 7.9 10^9/L"
+        },
+        {
+          "id": "f18",
+          "field": "sodium",
+          "value": "134",
+          "unit": "mmol/L",
+          "observed_time": "drawn at 0.8 h; reported at 1.7 h",
+          "status": "present",
+          "source_text": "sodium 134 mmol/L"
+        },
+        {
+          "id": "f19",
+          "field": "potassium",
+          "value": "5.3",
+          "unit": "mmol/L",
+          "observed_time": "drawn at 0.8 h; reported at 1.7 h",
+          "status": "present",
+          "source_text": "potassium 5.3 mmol/L"
+        },
+        {
+          "id": "f20",
+          "field": "creatinine",
+          "value": "274",
+          "unit": "umol/L",
+          "observed_time": "drawn at 0.8 h; reported at 1.7 h",
+          "status": "present",
+          "source_text": "creatinine 274 umol/L"
+        },
+        {
+          "id": "f21",
+          "field": "glucose",
+          "value": "8.8",
+          "unit": "mmol/L",
+          "observed_time": "drawn at 0.8 h; reported at 1.7 h",
+          "status": "present",
+          "source_text": "glucose 8.8 mmol/L"
+        },
+        {
+          "id": "f22",
+          "field": "urea",
+          "value": "19.5",
+          "unit": "mmol/L",
+          "observed_time": "drawn at 0.8 h; reported at 1.7 h",
+          "status": "present",
+          "source_text": "urea 19.5 mmol/L"
+        },
+        {
+          "id": "f23",
+          "field": "ecg_rhythm",
+          "value": "Normal sinus",
+          "unit": "",
+          "observed_time": "0.9 h after arrival",
+          "status": "present",
+          "source_text": "ECG at 54 min after arrival: rhythm normal sinus, ST segment normal, T waves nonspecific abnormality, Q waves normal."
+        },
+        {
+          "id": "f24",
+          "field": "ecg_st_elevation",
+          "value": "Normal",
+          "unit": "",
+          "observed_time": "0.9 h after arrival",
+          "status": "absent",
+          "source_text": "ECG at 54 min after arrival: rhythm normal sinus, ST segment normal, T waves nonspecific abnormality, Q waves normal."
+        },
+        {
+          "id": "f25",
+          "field": "ecg_st_depression",
+          "value": "Normal",
+          "unit": "",
+          "observed_time": "0.9 h after arrival",
+          "status": "absent",
+          "source_text": "ECG at 54 min after arrival: rhythm normal sinus, ST segment normal, T waves nonspecific abnormality, Q waves normal."
+        },
+        {
+          "id": "f26",
+          "field": "ecg_t_wave_inversion",
+          "value": "Nonspecific abnormality",
+          "unit": "",
+          "observed_time": "0.9 h after arrival",
+          "status": "absent",
+          "source_text": "ECG at 54 min after arrival: rhythm normal sinus, ST segment normal, T waves nonspecific abnormality, Q waves normal."
+        },
+        {
+          "id": "f27",
+          "field": "ecg_q_waves",
+          "value": "Normal",
+          "unit": "",
+          "observed_time": "0.9 h after arrival",
+          "status": "absent",
+          "source_text": "ECG at 54 min after arrival: rhythm normal sinus, ST segment normal, T waves nonspecific abnormality, Q waves normal."
+        },
+        {
+          "id": "f28",
+          "field": "blood_pressure",
+          "value": "162",
+          "unit": "mmHg",
+          "observed_time": "0.4 h after arrival",
+          "status": "present",
+          "source_text": "systolic BP 162 mmHg"
+        },
+        {
+          "id": "f29",
+          "field": "blood_pressure",
+          "value": "88",
+          "unit": "mmHg",
+          "observed_time": "0.4 h after arrival",
+          "status": "present",
+          "source_text": "diastolic BP 88 mmHg"
+        },
+        {
+          "id": "f30",
+          "field": "heart_rate",
+          "value": "76",
+          "unit": "bpm",
+          "observed_time": "0.4 h after arrival",
+          "status": "present",
+          "source_text": "heart rate 76 bpm"
+        },
+        {
+          "id": "f31",
+          "field": "respiratory_rate",
+          "value": "18",
+          "unit": "breaths/min",
+          "observed_time": "0.4 h after arrival",
+          "status": "present",
+          "source_text": "respiratory rate 18 breaths/min"
+        },
+        {
+          "id": "f32",
+          "field": "temperature",
+          "value": "36.6",
+          "unit": "°C",
+          "observed_time": "0.4 h after arrival",
+          "status": "present",
+          "source_text": "temperature 36.6 °C"
+        }
+      ],
+      "rejected": []
+    },
+    "model_input": {
+      "age": 69.0,
+      "sex": "M",
+      "comorbidities": [
+        "Chronic kidney disease",
+        "Congestive heart failure",
+        "Diabetes",
+        "Peripheral vascular disease"
+      ],
+      "prior_ischemic_heart_disease": false,
+      "troponin_ng_l": [
+        61.0,
+        64.0
+      ],
+      "ecg": {
+        "st_elevation": false,
+        "st_depression": false,
+        "t_inverted": false,
+        "q_pathological": false
+      },
+      "symptoms": {
+        "chest_discomfort": false,
+        "radiation": false,
+        "sweating": false,
+        "cough_or_fever": false
+      },
+      "resp_rate_first": 18.0
+    },
+    "mapping_notes": [
+      "age, sex, comorbidities, troponin, ECG and respiratory rate taken from the coded tables for encounter DEMO0006",
+      "coded tables differed from the note extraction and were used for: troponin_ng_l",
+      "age was not among the extracted facts; read from the note text ('69-year-old')",
+      "comorbidities are matched by field name; check the list against the note (only the 14 table categories count, liver disease is not auto-mapped)"
+    ],
+    "input_sources": {
+      "age": "coded encounter tables",
+      "sex": "coded encounter tables",
+      "comorbidities": "coded encounter tables",
+      "troponin": "coded encounter tables",
+      "ecg": "coded encounter tables",
+      "respiratory_rate": "coded encounter tables"
+    },
+    "history": {
+      "patient_id": "DEMO0006",
+      "transport": "local",
+      "fictional": true,
+      "sex": "M",
+      "items": [
+        {
+          "id": "h-demo0006-cond-2",
+          "kind": "condition",
+          "label": "Heart failure",
+          "value": null,
+          "unit": "",
+          "text": "",
+          "date": "2022-02-15",
+          "date_meaning": "recorded since",
+          "source": "Condition/demo0006-cond-2"
+        },
+        {
+          "id": "h-demo0006-cond-5",
+          "kind": "condition",
+          "label": "Left bundle branch block",
+          "value": null,
+          "unit": "",
+          "text": "",
+          "date": "2022-02-15",
+          "date_meaning": "recorded since",
+          "source": "Condition/demo0006-cond-5"
+        },
+        {
+          "id": "h-demo0006-cond-4",
+          "kind": "condition",
+          "label": "Peripheral vascular disease",
+          "value": null,
+          "unit": "",
+          "text": "",
+          "date": "2020-10-13",
+          "date_meaning": "recorded since",
+          "source": "Condition/demo0006-cond-4"
+        },
+        {
+          "id": "h-demo0006-cond-1",
+          "kind": "condition",
+          "label": "Chronic kidney disease stage 4",
+          "value": null,
+          "unit": "",
+          "text": "",
+          "date": "2019-06-24",
+          "date_meaning": "recorded since",
+          "source": "Condition/demo0006-cond-1"
+        },
+        {
+          "id": "h-demo0006-cond-3",
+          "kind": "condition",
+          "label": "Type 2 diabetes mellitus",
+          "value": null,
+          "unit": "",
+          "text": "",
+          "date": "2008-09-01",
+          "date_meaning": "recorded since",
+          "source": "Condition/demo0006-cond-3"
+        },
+        {
+          "id": "h-demo0006-ecg-2026-08-19",
+          "kind": "ecg",
+          "label": "12-lead ECG",
+          "value": null,
+          "unit": "",
+          "text": "Normal sinus rhythm at 72 beats/min. Left bundle branch block, unchanged from 2022. Nonspecific T-wave abnormality.",
+          "date": "2026-08-19",
+          "date_meaning": "performed",
+          "source": "DiagnosticReport/demo0006-ecg-2026-08-19"
+        },
+        {
+          "id": "h-demo0006-trop-2026-08-19",
+          "kind": "lab",
+          "label": "High-sensitivity troponin I",
+          "value": 58.0,
+          "unit": "ng/L",
+          "text": "",
+          "date": "2026-08-19",
+          "date_meaning": "collected",
+          "source": "Observation/demo0006-trop-2026-08-19"
+        },
+        {
+          "id": "h-demo0006-creat-2026-08-19",
+          "kind": "lab",
+          "label": "Creatinine",
+          "value": 262.0,
+          "unit": "µmol/L",
+          "text": "",
+          "date": "2026-08-19",
+          "date_meaning": "collected",
+          "source": "Observation/demo0006-creat-2026-08-19"
+        },
+        {
+          "id": "h-demo0006-trop-2026-03-04",
+          "kind": "lab",
+          "label": "High-sensitivity troponin I",
+          "value": 55.0,
+          "unit": "ng/L",
+          "text": "",
+          "date": "2026-03-04",
+          "date_meaning": "collected",
+          "source": "Observation/demo0006-trop-2026-03-04"
+        },
+        {
+          "id": "h-demo0006-creat-2026-03-04",
+          "kind": "lab",
+          "label": "Creatinine",
+          "value": 248.0,
+          "unit": "µmol/L",
+          "text": "",
+          "date": "2026-03-04",
+          "date_meaning": "collected",
+          "source": "Observation/demo0006-creat-2026-03-04"
+        },
+        {
+          "id": "h-demo0006-enc-2026-08-19",
+          "kind": "encounter",
+          "label": "Inpatient visit",
+          "value": null,
+          "unit": "",
+          "text": "Fluid overload. Discharged home after 5 days",
+          "date": "2026-08-19",
+          "date_meaning": "visit date",
+          "source": "Encounter/demo0006-enc-2026-08-19"
+        },
+        {
+          "id": "h-demo0006-enc-2026-03-04",
+          "kind": "encounter",
+          "label": "Ambulatory visit",
+          "value": null,
+          "unit": "",
+          "text": "Kidney clinic follow-up. Returned home",
+          "date": "2026-03-04",
+          "date_meaning": "visit date",
+          "source": "Encounter/demo0006-enc-2026-03-04"
+        }
+      ],
+      "warnings": []
+    },
+    "demoScores": [
+      {
+        "at": 0,
+        "values": [],
+        "score": {
+          "model_status": "ready",
+          "model": {
+            "kind": "mock",
+            "version": "0d7e36b2845f7350eb94617e21a7fd0893854f62bc6d04bcef63f945ab4d1ad9",
+            "name": "logistic_regression",
+            "target": "myocardial_infarction",
+            "window_hours": 6.0,
+            "n_features": 20,
+            "training": {},
+            "source": "team_mock.json"
+          },
+          "probability": 0.0384,
+          "interval": null,
+          "prevalence": null,
+          "features": {
+            "age": 69.0,
+            "male": 1.0,
+            "cm_count": 4.0,
+            "cm_ckd": 1.0,
+            "cm_heart_failure": 1.0,
+            "hx_ischemic_heart_disease": 0.0,
+            "trop_measured": 0.0,
+            "trop_repeated": 0.0,
+            "trop_log_max": 0.0,
+            "trop_abs_log_change": 0.0,
+            "ecg_done": 1.0,
+            "ecg_st_elevation": 0.0,
+            "ecg_st_depression": 0.0,
+            "ecg_t_inverted": 0.0,
+            "ecg_q_pathological": 0.0,
+            "sx_chest_discomfort": 0.0,
+            "sx_radiation": 0.0,
+            "sx_sweating": 0.0,
+            "sx_cough_fever": 0.0,
+            "resp_rate_first": 18.0
+          },
+          "imputed": [],
+          "contributions": [
+            {
+              "feature": "cm_count",
+              "value": 4.0,
+              "log_odds": 0.5129
+            },
+            {
+              "feature": "trop_log_max",
+              "value": 0.0,
+              "log_odds": -0.4563
+            },
+            {
+              "feature": "cm_ckd",
+              "value": 1.0,
+              "log_odds": 0.4126
+            },
+            {
+              "feature": "trop_measured",
+              "value": 0.0,
+              "log_odds": 0.3269
+            },
+            {
+              "feature": "male",
+              "value": 1.0,
+              "log_odds": 0.2042
+            },
+            {
+              "feature": "cm_heart_failure",
+              "value": 1.0,
+              "log_odds": -0.1436
+            },
+            {
+              "feature": "hx_ischemic_heart_disease",
+              "value": 0.0,
+              "log_odds": -0.133
+            },
+            {
+              "feature": "trop_abs_log_change",
+              "value": 0.0,
+              "log_odds": -0.1025
+            },
+            {
+              "feature": "trop_repeated",
+              "value": 0.0,
+              "log_odds": 0.0788
+            },
+            {
+              "feature": "sx_chest_discomfort",
+              "value": 0.0,
+              "log_odds": -0.0758
+            },
+            {
+              "feature": "ecg_done",
+              "value": 1.0,
+              "log_odds": 0.069
+            },
+            {
+              "feature": "ecg_st_depression",
+              "value": 0.0,
+              "log_odds": -0.0675
+            },
+            {
+              "feature": "ecg_t_inverted",
+              "value": 0.0,
+              "log_odds": -0.0614
+            },
+            {
+              "feature": "ecg_st_elevation",
+              "value": 0.0,
+              "log_odds": -0.058
+            },
+            {
+              "feature": "sx_cough_fever",
+              "value": 0.0,
+              "log_odds": 0.0458
+            },
+            {
+              "feature": "ecg_q_pathological",
+              "value": 0.0,
+              "log_odds": -0.0445
+            },
+            {
+              "feature": "sx_sweating",
+              "value": 0.0,
+              "log_odds": -0.0278
+            },
+            {
+              "feature": "resp_rate_first",
+              "value": 18.0,
+              "log_odds": -0.0196
+            },
+            {
+              "feature": "sx_radiation",
+              "value": 0.0,
+              "log_odds": -0.0147
+            },
+            {
+              "feature": "age",
+              "value": 69.0,
+              "log_odds": -0.0068
+            }
+          ],
+          "warnings": [
+            "Illustrative prediction · development mock model."
+          ]
+        }
+      },
+      {
+        "at": 1.7,
+        "values": [
+          61.0
+        ],
+        "score": {
+          "model_status": "ready",
+          "model": {
+            "kind": "mock",
+            "version": "0d7e36b2845f7350eb94617e21a7fd0893854f62bc6d04bcef63f945ab4d1ad9",
+            "name": "logistic_regression",
+            "target": "myocardial_infarction",
+            "window_hours": 6.0,
+            "n_features": 20,
+            "training": {},
+            "source": "team_mock.json"
+          },
+          "probability": 0.0827,
+          "interval": null,
+          "prevalence": null,
+          "features": {
+            "age": 69.0,
+            "male": 1.0,
+            "cm_count": 4.0,
+            "cm_ckd": 1.0,
+            "cm_heart_failure": 1.0,
+            "hx_ischemic_heart_disease": 0.0,
+            "trop_measured": 1.0,
+            "trop_repeated": 0.0,
+            "trop_log_max": 1.7853298350107671,
+            "trop_abs_log_change": 0.0,
+            "ecg_done": 1.0,
+            "ecg_st_elevation": 0.0,
+            "ecg_st_depression": 0.0,
+            "ecg_t_inverted": 0.0,
+            "ecg_q_pathological": 0.0,
+            "sx_chest_discomfort": 0.0,
+            "sx_radiation": 0.0,
+            "sx_sweating": 0.0,
+            "sx_cough_fever": 0.0,
+            "resp_rate_first": 18.0
+          },
+          "imputed": [],
+          "contributions": [
+            {
+              "feature": "trop_log_max",
+              "value": 1.7853298350107671,
+              "log_odds": 1.255
+            },
+            {
+              "feature": "trop_measured",
+              "value": 1.0,
+              "log_odds": -0.5712
+            },
+            {
+              "feature": "cm_count",
+              "value": 4.0,
+              "log_odds": 0.5129
+            },
+            {
+              "feature": "cm_ckd",
+              "value": 1.0,
+              "log_odds": 0.4126
+            },
+            {
+              "feature": "male",
+              "value": 1.0,
+              "log_odds": 0.2042
+            },
+            {
+              "feature": "cm_heart_failure",
+              "value": 1.0,
+              "log_odds": -0.1436
+            },
+            {
+              "feature": "hx_ischemic_heart_disease",
+              "value": 0.0,
+              "log_odds": -0.133
+            },
+            {
+              "feature": "trop_abs_log_change",
+              "value": 0.0,
+              "log_odds": -0.1025
+            },
+            {
+              "feature": "trop_repeated",
+              "value": 0.0,
+              "log_odds": 0.0788
+            },
+            {
+              "feature": "sx_chest_discomfort",
+              "value": 0.0,
+              "log_odds": -0.0758
+            },
+            {
+              "feature": "ecg_done",
+              "value": 1.0,
+              "log_odds": 0.069
+            },
+            {
+              "feature": "ecg_st_depression",
+              "value": 0.0,
+              "log_odds": -0.0675
+            },
+            {
+              "feature": "ecg_t_inverted",
+              "value": 0.0,
+              "log_odds": -0.0614
+            },
+            {
+              "feature": "ecg_st_elevation",
+              "value": 0.0,
+              "log_odds": -0.058
+            },
+            {
+              "feature": "sx_cough_fever",
+              "value": 0.0,
+              "log_odds": 0.0458
+            },
+            {
+              "feature": "ecg_q_pathological",
+              "value": 0.0,
+              "log_odds": -0.0445
+            },
+            {
+              "feature": "sx_sweating",
+              "value": 0.0,
+              "log_odds": -0.0278
+            },
+            {
+              "feature": "resp_rate_first",
+              "value": 18.0,
+              "log_odds": -0.0196
+            },
+            {
+              "feature": "sx_radiation",
+              "value": 0.0,
+              "log_odds": -0.0147
+            },
+            {
+              "feature": "age",
+              "value": 69.0,
+              "log_odds": -0.0068
+            }
+          ],
+          "warnings": [
+            "Illustrative prediction · development mock model."
+          ]
+        }
+      },
+      {
+        "at": 4.7,
+        "values": [
+          61.0,
+          64.0
+        ],
+        "score": {
+          "model_status": "ready",
+          "model": {
+            "kind": "mock",
+            "version": "0d7e36b2845f7350eb94617e21a7fd0893854f62bc6d04bcef63f945ab4d1ad9",
+            "name": "logistic_regression",
+            "target": "myocardial_infarction",
+            "window_hours": 6.0,
+            "n_features": 20,
+            "training": {},
+            "source": "team_mock.json"
+          },
+          "probability": 0.0615,
+          "interval": null,
+          "prevalence": null,
+          "features": {
+            "age": 69.0,
+            "male": 1.0,
+            "cm_count": 4.0,
+            "cm_ckd": 1.0,
+            "cm_heart_failure": 1.0,
+            "hx_ischemic_heart_disease": 0.0,
+            "trop_measured": 1.0,
+            "trop_repeated": 1.0,
+            "trop_log_max": 1.806179973983887,
+            "trop_abs_log_change": 0.020850138973119936,
+            "ecg_done": 1.0,
+            "ecg_st_elevation": 0.0,
+            "ecg_st_depression": 0.0,
+            "ecg_t_inverted": 0.0,
+            "ecg_q_pathological": 0.0,
+            "sx_chest_discomfort": 0.0,
+            "sx_radiation": 0.0,
+            "sx_sweating": 0.0,
+            "sx_cough_fever": 0.0,
+            "resp_rate_first": 18.0
+          },
+          "imputed": [],
+          "contributions": [
+            {
+              "feature": "trop_log_max",
+              "value": 1.806179973983887,
+              "log_odds": 1.275
+            },
+            {
+              "feature": "trop_measured",
+              "value": 1.0,
+              "log_odds": -0.5712
+            },
+            {
+              "feature": "cm_count",
+              "value": 4.0,
+              "log_odds": 0.5129
+            },
+            {
+              "feature": "cm_ckd",
+              "value": 1.0,
+              "log_odds": 0.4126
+            },
+            {
+              "feature": "trop_repeated",
+              "value": 1.0,
+              "log_odds": -0.3172
+            },
+            {
+              "feature": "male",
+              "value": 1.0,
+              "log_odds": 0.2042
+            },
+            {
+              "feature": "cm_heart_failure",
+              "value": 1.0,
+              "log_odds": -0.1436
+            },
+            {
+              "feature": "hx_ischemic_heart_disease",
+              "value": 0.0,
+              "log_odds": -0.133
+            },
+            {
+              "feature": "sx_chest_discomfort",
+              "value": 0.0,
+              "log_odds": -0.0758
+            },
+            {
+              "feature": "ecg_done",
+              "value": 1.0,
+              "log_odds": 0.069
+            },
+            {
+              "feature": "ecg_st_depression",
+              "value": 0.0,
+              "log_odds": -0.0675
+            },
+            {
+              "feature": "ecg_t_inverted",
+              "value": 0.0,
+              "log_odds": -0.0614
+            },
+            {
+              "feature": "ecg_st_elevation",
+              "value": 0.0,
+              "log_odds": -0.058
+            },
+            {
+              "feature": "trop_abs_log_change",
+              "value": 0.020850138973119936,
+              "log_odds": -0.0463
+            },
+            {
+              "feature": "sx_cough_fever",
+              "value": 0.0,
+              "log_odds": 0.0458
+            },
+            {
+              "feature": "ecg_q_pathological",
+              "value": 0.0,
+              "log_odds": -0.0445
+            },
+            {
+              "feature": "sx_sweating",
+              "value": 0.0,
+              "log_odds": -0.0278
+            },
+            {
+              "feature": "resp_rate_first",
+              "value": 18.0,
+              "log_odds": -0.0196
+            },
+            {
+              "feature": "sx_radiation",
+              "value": 0.0,
+              "log_odds": -0.0147
+            },
+            {
+              "feature": "age",
+              "value": 69.0,
+              "log_odds": -0.0068
+            }
+          ],
+          "warnings": [
+            "Illustrative prediction · development mock model."
+          ]
+        }
+      }
+    ]
+  },
+  "demo0009": {
+    "note_sha256": "32265e7c8c12ea9a1f14385c00feac8bb2e76e7b6280788f4d5d632f95c163b0",
+    "extraction": {
+      "facts": [
+        {
+          "id": "f1",
+          "field": "age",
+          "value": "66",
+          "unit": "",
+          "observed_time": null,
+          "status": "present",
+          "source_text": "66-year-old"
+        },
+        {
+          "id": "f2",
+          "field": "sex",
+          "value": "woman",
+          "unit": "",
+          "observed_time": null,
+          "status": "present",
+          "source_text": "woman"
+        },
+        {
+          "id": "f3",
+          "field": "chief_complaint",
+          "value": "chest heaviness",
+          "unit": "",
+          "observed_time": "yesterday evening",
+          "status": "present",
+          "source_text": "chest heaviness"
+        },
+        {
+          "id": "f4",
+          "field": "dyspnea",
+          "value": "short of breath walking across the room",
+          "unit": "",
+          "observed_time": "today",
+          "status": "present",
+          "source_text": "short of breath walking across the room"
+        },
+        {
+          "id": "f5",
+          "field": "diaphoresis",
+          "value": "sweating",
+          "unit": "",
+          "observed_time": "yesterday evening",
+          "status": "present",
+          "source_text": "sweating"
+        },
+        {
+          "id": "f6",
+          "field": "fever",
+          "value": "",
+          "unit": "",
+          "observed_time": null,
+          "status": "absent",
+          "source_text": "No fever"
+        },
+        {
+          "id": "f7",
+          "field": "diabetes",
+          "value": "type 2 diabetes",
+          "unit": "",
+          "observed_time": null,
+          "status": "present",
+          "source_text": "type 2 diabetes"
+        },
+        {
+          "id": "f8",
+          "field": "ckd",
+          "value": "stage 3 chronic kidney disease",
+          "unit": "",
+          "observed_time": null,
+          "status": "present",
+          "source_text": "stage 3 chronic kidney disease"
+        },
+        {
+          "id": "f9",
+          "field": "prior_mi",
+          "value": "",
+          "unit": "",
+          "observed_time": null,
+          "status": "absent",
+          "source_text": "No previous heart attack."
+        },
+        {
+          "id": "f10",
+          "field": "troponin_i",
+          "value": "1850",
+          "unit": "ng/L",
+          "observed_time": "drawn at 0.5 h; reported at 1.4 h",
+          "status": "present",
+          "source_text": "Initial high-sensitivity troponin I drawn at 0.5 h after arrival: 1850 ng/L."
+        },
+        {
+          "id": "f11",
+          "field": "troponin_i",
+          "value": "1320",
+          "unit": "ng/L",
+          "observed_time": "drawn at 3.6 h; reported at 4.5 h",
+          "status": "present",
+          "source_text": "Repeat high-sensitivity troponin I drawn at 3.6 h after arrival: 1320 ng/L."
+        },
+        {
+          "id": "f12",
+          "field": "hemoglobin",
+          "value": "115",
+          "unit": "g/L",
+          "observed_time": "drawn at 0.5 h; reported at 1.4 h",
+          "status": "present",
+          "source_text": "haemoglobin 115 g/L"
+        },
+        {
+          "id": "f13",
+          "field": "wbc",
+          "value": "11.3",
+          "unit": "10^9/L",
+          "observed_time": "drawn at 0.5 h; reported at 1.4 h",
+          "status": "present",
+          "source_text": "wbc 11.3 10^9/L"
+        },
+        {
+          "id": "f14",
+          "field": "sodium",
+          "value": "136",
+          "unit": "mmol/L",
+          "observed_time": "drawn at 0.5 h; reported at 1.4 h",
+          "status": "present",
+          "source_text": "sodium 136 mmol/L"
+        },
+        {
+          "id": "f15",
+          "field": "potassium",
+          "value": "4.6",
+          "unit": "mmol/L",
+          "observed_time": "drawn at 0.5 h; reported at 1.4 h",
+          "status": "present",
+          "source_text": "potassium 4.6 mmol/L"
+        },
+        {
+          "id": "f16",
+          "field": "creatinine",
+          "value": "142",
+          "unit": "umol/L",
+          "observed_time": "drawn at 0.5 h; reported at 1.4 h",
+          "status": "present",
+          "source_text": "creatinine 142 umol/L"
+        },
+        {
+          "id": "f17",
+          "field": "glucose",
+          "value": "11.0",
+          "unit": "mmol/L",
+          "observed_time": "drawn at 0.5 h; reported at 1.4 h",
+          "status": "present",
+          "source_text": "glucose 11.0 mmol/L"
+        },
+        {
+          "id": "f18",
+          "field": "urea",
+          "value": "10.4",
+          "unit": "mmol/L",
+          "observed_time": "drawn at 0.5 h; reported at 1.4 h",
+          "status": "present",
+          "source_text": "urea 10.4 mmol/L"
+        },
+        {
+          "id": "f19",
+          "field": "ecg_rhythm",
+          "value": "Normal sinus",
+          "unit": "",
+          "observed_time": "0.3 h after arrival",
+          "status": "present",
+          "source_text": "ECG at 18 min after arrival: rhythm normal sinus, ST segment normal, T waves inverted, Q waves pathological, inferior leads."
+        },
+        {
+          "id": "f20",
+          "field": "ecg_st_elevation",
+          "value": "Normal",
+          "unit": "",
+          "observed_time": "0.3 h after arrival",
+          "status": "absent",
+          "source_text": "ECG at 18 min after arrival: rhythm normal sinus, ST segment normal, T waves inverted, Q waves pathological, inferior leads."
+        },
+        {
+          "id": "f21",
+          "field": "ecg_st_depression",
+          "value": "Normal",
+          "unit": "",
+          "observed_time": "0.3 h after arrival",
+          "status": "absent",
+          "source_text": "ECG at 18 min after arrival: rhythm normal sinus, ST segment normal, T waves inverted, Q waves pathological, inferior leads."
+        },
+        {
+          "id": "f22",
+          "field": "ecg_t_wave_inversion",
+          "value": "Inverted",
+          "unit": "",
+          "observed_time": "0.3 h after arrival",
+          "status": "present",
+          "source_text": "ECG at 18 min after arrival: rhythm normal sinus, ST segment normal, T waves inverted, Q waves pathological, inferior leads."
+        },
+        {
+          "id": "f23",
+          "field": "ecg_q_waves",
+          "value": "Pathological",
+          "unit": "",
+          "observed_time": "0.3 h after arrival",
+          "status": "present",
+          "source_text": "ECG at 18 min after arrival: rhythm normal sinus, ST segment normal, T waves inverted, Q waves pathological, inferior leads."
+        },
+        {
+          "id": "f24",
+          "field": "blood_pressure",
+          "value": "108",
+          "unit": "mmHg",
+          "observed_time": "0.2 h after arrival",
+          "status": "present",
+          "source_text": "systolic BP 108 mmHg"
+        },
+        {
+          "id": "f25",
+          "field": "blood_pressure",
+          "value": "66",
+          "unit": "mmHg",
+          "observed_time": "0.2 h after arrival",
+          "status": "present",
+          "source_text": "diastolic BP 66 mmHg"
+        },
+        {
+          "id": "f26",
+          "field": "heart_rate",
+          "value": "96",
+          "unit": "bpm",
+          "observed_time": "0.2 h after arrival",
+          "status": "present",
+          "source_text": "heart rate 96 bpm"
+        },
+        {
+          "id": "f27",
+          "field": "respiratory_rate",
+          "value": "22",
+          "unit": "breaths/min",
+          "observed_time": "0.2 h after arrival",
+          "status": "present",
+          "source_text": "respiratory rate 22 breaths/min"
+        },
+        {
+          "id": "f28",
+          "field": "temperature",
+          "value": "36.9",
+          "unit": "°C",
+          "observed_time": "0.2 h after arrival",
+          "status": "present",
+          "source_text": "temperature 36.9 °C"
+        }
+      ],
+      "rejected": []
+    },
+    "model_input": {
+      "age": 66.0,
+      "sex": "F",
+      "comorbidities": [
+        "Diabetes",
+        "Chronic kidney disease"
+      ],
+      "prior_ischemic_heart_disease": false,
+      "troponin_ng_l": [
+        1850.0,
+        1320.0
+      ],
+      "ecg": {
+        "st_elevation": false,
+        "st_depression": false,
+        "t_inverted": true,
+        "q_pathological": true
+      },
+      "symptoms": {
+        "chest_discomfort": true,
+        "radiation": false,
+        "sweating": true,
+        "cough_or_fever": false
+      },
+      "resp_rate_first": 22.0
+    },
+    "mapping_notes": [
+      "age, sex, comorbidities, troponin, ECG and respiratory rate taken from the coded tables for encounter DEMO0009",
+      "coded tables differed from the note extraction and were used for: troponin_ng_l",
+      "symptoms added from the admission reasons table: chest_discomfort",
+      "Q waves mapped to q_pathological: confirm they are pathological",
+      "comorbidities are matched by field name; check the list against the note (only the 14 table categories count, liver disease is not auto-mapped)"
+    ],
+    "input_sources": {
+      "age": "coded encounter tables",
+      "sex": "coded encounter tables",
+      "comorbidities": "coded encounter tables",
+      "troponin": "coded encounter tables",
+      "ecg": "coded encounter tables",
+      "respiratory_rate": "coded encounter tables"
+    },
+    "history": {
+      "patient_id": "DEMO0009",
+      "transport": "local",
+      "fictional": true,
+      "sex": "F",
+      "items": [
+        {
+          "id": "h-demo0009-cond-2",
+          "kind": "condition",
+          "label": "Chronic kidney disease stage 3b",
+          "value": null,
+          "unit": "",
+          "text": "",
+          "date": "2022-11-07",
+          "date_meaning": "recorded since",
+          "source": "Condition/demo0009-cond-2"
+        },
+        {
+          "id": "h-demo0009-cond-3",
+          "kind": "condition",
+          "label": "Hypertension",
+          "value": null,
+          "unit": "",
+          "text": "",
+          "date": "2011-06-13",
+          "date_meaning": "recorded since",
+          "source": "Condition/demo0009-cond-3"
+        },
+        {
+          "id": "h-demo0009-cond-1",
+          "kind": "condition",
+          "label": "Type 2 diabetes mellitus",
+          "value": null,
+          "unit": "",
+          "text": "",
+          "date": "2010-01-25",
+          "date_meaning": "recorded since",
+          "source": "Condition/demo0009-cond-1"
+        },
+        {
+          "id": "h-demo0009-ecg-2026-04-16",
+          "kind": "ecg",
+          "label": "12-lead ECG",
+          "value": null,
+          "unit": "",
+          "text": "Normal sinus rhythm at 76 beats/min. No T-wave inversion. No pathological Q waves. No ST-segment elevation or depression.",
+          "date": "2026-04-16",
+          "date_meaning": "performed",
+          "source": "DiagnosticReport/demo0009-ecg-2026-04-16"
+        },
+        {
+          "id": "h-demo0009-creat-2026-09-02",
+          "kind": "lab",
+          "label": "Creatinine",
+          "value": 136.0,
+          "unit": "µmol/L",
+          "text": "",
+          "date": "2026-09-02",
+          "date_meaning": "collected",
+          "source": "Observation/demo0009-creat-2026-09-02"
+        },
+        {
+          "id": "h-demo0009-trop-2026-04-16",
+          "kind": "lab",
+          "label": "High-sensitivity troponin I",
+          "value": 9.0,
+          "unit": "ng/L",
+          "text": "",
+          "date": "2026-04-16",
+          "date_meaning": "collected",
+          "source": "Observation/demo0009-trop-2026-04-16"
+        },
+        {
+          "id": "h-demo0009-creat-2026-04-16",
+          "kind": "lab",
+          "label": "Creatinine",
+          "value": 131.0,
+          "unit": "µmol/L",
+          "text": "",
+          "date": "2026-04-16",
+          "date_meaning": "collected",
+          "source": "Observation/demo0009-creat-2026-04-16"
+        },
+        {
+          "id": "h-demo0009-enc-2026-04-16",
+          "kind": "encounter",
+          "label": "Emergency visit",
+          "value": null,
+          "unit": "",
+          "text": "Dizziness. Discharged home",
+          "date": "2026-04-16",
+          "date_meaning": "visit date",
+          "source": "Encounter/demo0009-enc-2026-04-16"
+        }
+      ],
+      "warnings": []
+    },
+    "demoScores": [
+      {
+        "at": 0,
+        "values": [],
+        "score": {
+          "model_status": "ready",
+          "model": {
+            "kind": "mock",
+            "version": "0d7e36b2845f7350eb94617e21a7fd0893854f62bc6d04bcef63f945ab4d1ad9",
+            "name": "logistic_regression",
+            "target": "myocardial_infarction",
+            "window_hours": 6.0,
+            "n_features": 20,
+            "training": {},
+            "source": "team_mock.json"
+          },
+          "probability": 0.2095,
+          "interval": null,
+          "prevalence": null,
+          "features": {
+            "age": 66.0,
+            "male": 0.0,
+            "cm_count": 2.0,
+            "cm_ckd": 1.0,
+            "cm_heart_failure": 0.0,
+            "hx_ischemic_heart_disease": 0.0,
+            "trop_measured": 0.0,
+            "trop_repeated": 0.0,
+            "trop_log_max": 0.0,
+            "trop_abs_log_change": 0.0,
+            "ecg_done": 1.0,
+            "ecg_st_elevation": 0.0,
+            "ecg_st_depression": 0.0,
+            "ecg_t_inverted": 1.0,
+            "ecg_q_pathological": 1.0,
+            "sx_chest_discomfort": 1.0,
+            "sx_radiation": 0.0,
+            "sx_sweating": 1.0,
+            "sx_cough_fever": 0.0,
+            "resp_rate_first": 22.0
+          },
+          "imputed": [],
+          "contributions": [
+            {
+              "feature": "sx_chest_discomfort",
+              "value": 1.0,
+              "log_odds": 0.6197
+            },
+            {
+              "feature": "ecg_q_pathological",
+              "value": 1.0,
+              "log_odds": 0.6102
+            },
+            {
+              "feature": "sx_sweating",
+              "value": 1.0,
+              "log_odds": 0.5646
+            },
+            {
+              "feature": "trop_log_max",
+              "value": 0.0,
+              "log_odds": -0.4563
+            },
+            {
+              "feature": "ecg_t_inverted",
+              "value": 1.0,
+              "log_odds": 0.434
+            },
+            {
+              "feature": "cm_ckd",
+              "value": 1.0,
+              "log_odds": 0.4126
+            },
+            {
+              "feature": "trop_measured",
+              "value": 0.0,
+              "log_odds": 0.3269
+            },
+            {
+              "feature": "male",
+              "value": 0.0,
+              "log_odds": -0.2018
+            },
+            {
+              "feature": "hx_ischemic_heart_disease",
+              "value": 0.0,
+              "log_odds": -0.133
+            },
+            {
+              "feature": "cm_count",
+              "value": 2.0,
+              "log_odds": 0.1178
+            },
+            {
+              "feature": "trop_abs_log_change",
+              "value": 0.0,
+              "log_odds": -0.1025
+            },
+            {
+              "feature": "resp_rate_first",
+              "value": 22.0,
+              "log_odds": 0.1012
+            },
+            {
+              "feature": "trop_repeated",
+              "value": 0.0,
+              "log_odds": 0.0788
+            },
+            {
+              "feature": "ecg_done",
+              "value": 1.0,
+              "log_odds": 0.069
+            },
+            {
+              "feature": "ecg_st_depression",
+              "value": 0.0,
+              "log_odds": -0.0675
+            },
+            {
+              "feature": "ecg_st_elevation",
+              "value": 0.0,
+              "log_odds": -0.058
+            },
+            {
+              "feature": "sx_cough_fever",
+              "value": 0.0,
+              "log_odds": 0.0458
+            },
+            {
+              "feature": "age",
+              "value": 66.0,
+              "log_odds": -0.0415
+            },
+            {
+              "feature": "cm_heart_failure",
+              "value": 0.0,
+              "log_odds": 0.0249
+            },
+            {
+              "feature": "sx_radiation",
+              "value": 0.0,
+              "log_odds": -0.0147
+            }
+          ],
+          "warnings": [
+            "Illustrative prediction · development mock model."
+          ]
+        }
+      },
+      {
+        "at": 1.4,
+        "values": [
+          1850.0
+        ],
+        "score": {
+          "model_status": "ready",
+          "model": {
+            "kind": "mock",
+            "version": "0d7e36b2845f7350eb94617e21a7fd0893854f62bc6d04bcef63f945ab4d1ad9",
+            "name": "logistic_regression",
+            "target": "myocardial_infarction",
+            "window_hours": 6.0,
+            "n_features": 20,
+            "training": {},
+            "source": "team_mock.json"
+          },
+          "probability": 0.7122,
+          "interval": null,
+          "prevalence": null,
+          "features": {
+            "age": 66.0,
+            "male": 0.0,
+            "cm_count": 2.0,
+            "cm_ckd": 1.0,
+            "cm_heart_failure": 0.0,
+            "hx_ischemic_heart_disease": 0.0,
+            "trop_measured": 1.0,
+            "trop_repeated": 0.0,
+            "trop_log_max": 3.2671717284030137,
+            "trop_abs_log_change": 0.0,
+            "ecg_done": 1.0,
+            "ecg_st_elevation": 0.0,
+            "ecg_st_depression": 0.0,
+            "ecg_t_inverted": 1.0,
+            "ecg_q_pathological": 1.0,
+            "sx_chest_discomfort": 1.0,
+            "sx_radiation": 0.0,
+            "sx_sweating": 1.0,
+            "sx_cough_fever": 0.0,
+            "resp_rate_first": 22.0
+          },
+          "imputed": [],
+          "contributions": [
+            {
+              "feature": "trop_log_max",
+              "value": 3.2671717284030137,
+              "log_odds": 2.6754
+            },
+            {
+              "feature": "sx_chest_discomfort",
+              "value": 1.0,
+              "log_odds": 0.6197
+            },
+            {
+              "feature": "ecg_q_pathological",
+              "value": 1.0,
+              "log_odds": 0.6102
+            },
+            {
+              "feature": "trop_measured",
+              "value": 1.0,
+              "log_odds": -0.5712
+            },
+            {
+              "feature": "sx_sweating",
+              "value": 1.0,
+              "log_odds": 0.5646
+            },
+            {
+              "feature": "ecg_t_inverted",
+              "value": 1.0,
+              "log_odds": 0.434
+            },
+            {
+              "feature": "cm_ckd",
+              "value": 1.0,
+              "log_odds": 0.4126
+            },
+            {
+              "feature": "male",
+              "value": 0.0,
+              "log_odds": -0.2018
+            },
+            {
+              "feature": "hx_ischemic_heart_disease",
+              "value": 0.0,
+              "log_odds": -0.133
+            },
+            {
+              "feature": "cm_count",
+              "value": 2.0,
+              "log_odds": 0.1178
+            },
+            {
+              "feature": "trop_abs_log_change",
+              "value": 0.0,
+              "log_odds": -0.1025
+            },
+            {
+              "feature": "resp_rate_first",
+              "value": 22.0,
+              "log_odds": 0.1012
+            },
+            {
+              "feature": "trop_repeated",
+              "value": 0.0,
+              "log_odds": 0.0788
+            },
+            {
+              "feature": "ecg_done",
+              "value": 1.0,
+              "log_odds": 0.069
+            },
+            {
+              "feature": "ecg_st_depression",
+              "value": 0.0,
+              "log_odds": -0.0675
+            },
+            {
+              "feature": "ecg_st_elevation",
+              "value": 0.0,
+              "log_odds": -0.058
+            },
+            {
+              "feature": "sx_cough_fever",
+              "value": 0.0,
+              "log_odds": 0.0458
+            },
+            {
+              "feature": "age",
+              "value": 66.0,
+              "log_odds": -0.0415
+            },
+            {
+              "feature": "cm_heart_failure",
+              "value": 0.0,
+              "log_odds": 0.0249
+            },
+            {
+              "feature": "sx_radiation",
+              "value": 0.0,
+              "log_odds": -0.0147
+            }
+          ],
+          "warnings": [
+            "Illustrative prediction · development mock model."
+          ]
+        }
+      },
+      {
+        "at": 4.5,
+        "values": [
+          1850.0,
+          1320.0
+        ],
+        "score": {
+          "model_status": "ready",
+          "model": {
+            "kind": "mock",
+            "version": "0d7e36b2845f7350eb94617e21a7fd0893854f62bc6d04bcef63f945ab4d1ad9",
+            "name": "logistic_regression",
+            "target": "myocardial_infarction",
+            "window_hours": 6.0,
+            "n_features": 20,
+            "training": {},
+            "source": "team_mock.json"
+          },
+          "probability": 0.712,
+          "interval": null,
+          "prevalence": null,
+          "features": {
+            "age": 66.0,
+            "male": 0.0,
+            "cm_count": 2.0,
+            "cm_ckd": 1.0,
+            "cm_heart_failure": 0.0,
+            "hx_ischemic_heart_disease": 0.0,
+            "trop_measured": 1.0,
+            "trop_repeated": 1.0,
+            "trop_log_max": 3.2671717284030137,
+            "trop_abs_log_change": 0.1465977971971637,
+            "ecg_done": 1.0,
+            "ecg_st_elevation": 0.0,
+            "ecg_st_depression": 0.0,
+            "ecg_t_inverted": 1.0,
+            "ecg_q_pathological": 1.0,
+            "sx_chest_discomfort": 1.0,
+            "sx_radiation": 0.0,
+            "sx_sweating": 1.0,
+            "sx_cough_fever": 0.0,
+            "resp_rate_first": 22.0
+          },
+          "imputed": [],
+          "contributions": [
+            {
+              "feature": "trop_log_max",
+              "value": 3.2671717284030137,
+              "log_odds": 2.6754
+            },
+            {
+              "feature": "sx_chest_discomfort",
+              "value": 1.0,
+              "log_odds": 0.6197
+            },
+            {
+              "feature": "ecg_q_pathological",
+              "value": 1.0,
+              "log_odds": 0.6102
+            },
+            {
+              "feature": "trop_measured",
+              "value": 1.0,
+              "log_odds": -0.5712
+            },
+            {
+              "feature": "sx_sweating",
+              "value": 1.0,
+              "log_odds": 0.5646
+            },
+            {
+              "feature": "ecg_t_inverted",
+              "value": 1.0,
+              "log_odds": 0.434
+            },
+            {
+              "feature": "cm_ckd",
+              "value": 1.0,
+              "log_odds": 0.4126
+            },
+            {
+              "feature": "trop_repeated",
+              "value": 1.0,
+              "log_odds": -0.3172
+            },
+            {
+              "feature": "trop_abs_log_change",
+              "value": 0.1465977971971637,
+              "log_odds": 0.2929
+            },
+            {
+              "feature": "male",
+              "value": 0.0,
+              "log_odds": -0.2018
+            },
+            {
+              "feature": "hx_ischemic_heart_disease",
+              "value": 0.0,
+              "log_odds": -0.133
+            },
+            {
+              "feature": "cm_count",
+              "value": 2.0,
+              "log_odds": 0.1178
+            },
+            {
+              "feature": "resp_rate_first",
+              "value": 22.0,
+              "log_odds": 0.1012
+            },
+            {
+              "feature": "ecg_done",
+              "value": 1.0,
+              "log_odds": 0.069
+            },
+            {
+              "feature": "ecg_st_depression",
+              "value": 0.0,
+              "log_odds": -0.0675
+            },
+            {
+              "feature": "ecg_st_elevation",
+              "value": 0.0,
+              "log_odds": -0.058
+            },
+            {
+              "feature": "sx_cough_fever",
+              "value": 0.0,
+              "log_odds": 0.0458
+            },
+            {
+              "feature": "age",
+              "value": 66.0,
+              "log_odds": -0.0415
+            },
+            {
+              "feature": "cm_heart_failure",
+              "value": 0.0,
+              "log_odds": 0.0249
+            },
+            {
+              "feature": "sx_radiation",
+              "value": 0.0,
+              "log_odds": -0.0147
+            }
+          ],
+          "warnings": [
+            "Illustrative prediction · development mock model."
+          ]
+        }
+      }
+    ]
+  },
+  "demo0012": {
+    "note_sha256": "1198652a89586da93c1cbaa76c2b8b5c11b1ded7c21eea9065dd4e4640efb5e9",
+    "extraction": {
+      "facts": [
+        {
+          "id": "f1",
+          "field": "sex",
+          "value": "man",
+          "unit": "",
+          "observed_time": null,
+          "status": "present",
+          "source_text": "man"
+        },
+        {
+          "id": "f2",
+          "field": "chief_complaint",
+          "value": "five days of increasing breathlessness, now unable to lie flat, and swelling of both ankles.",
+          "unit": "",
+          "observed_time": null,
+          "status": "present",
+          "source_text": "five days of increasing breathlessness, now unable to lie flat, and swelling of both ankles."
+        },
+        {
+          "id": "f3",
+          "field": "dyspnea",
+          "value": "increasing breathlessness",
+          "unit": "",
+          "observed_time": null,
+          "status": "present",
+          "source_text": "increasing breathlessness"
+        },
+        {
+          "id": "f4",
+          "field": "chest_pain",
+          "value": "",
+          "unit": "",
+          "observed_time": null,
+          "status": "absent",
+          "source_text": "No chest pain"
+        },
+        {
+          "id": "f5",
+          "field": "diaphoresis",
+          "value": "",
+          "unit": "",
+          "observed_time": null,
+          "status": "absent",
+          "source_text": "no sweating"
+        },
+        {
+          "id": "f6",
+          "field": "fever",
+          "value": "",
+          "unit": "",
+          "observed_time": null,
+          "status": "absent",
+          "source_text": "No fever"
+        },
+        {
+          "id": "f7",
+          "field": "home_medication",
+          "value": "water tablets",
+          "unit": "",
+          "observed_time": "last week",
+          "status": "present",
+          "source_text": "water tablets"
+        },
+        {
+          "id": "f8",
+          "field": "heart_failure",
+          "value": "heart failure",
+          "unit": "",
+          "observed_time": null,
+          "status": "present",
+          "source_text": "heart failure"
+        },
+        {
+          "id": "f9",
+          "field": "ckd",
+          "value": "stage 3 chronic kidney disease",
+          "unit": "",
+          "observed_time": null,
+          "status": "present",
+          "source_text": "stage 3 chronic kidney disease"
+        },
+        {
+          "id": "f10",
+          "field": "coronary_artery_disease",
+          "value": "no blockages",
+          "unit": "",
+          "observed_time": "two years ago",
+          "status": "absent",
+          "source_text": "no blockages"
+        },
+        {
+          "id": "f11",
+          "field": "troponin_i",
+          "value": "38",
+          "unit": "ng/L",
+          "observed_time": "drawn at 0.6 h; reported at 1.5 h",
+          "status": "present",
+          "source_text": "Initial high-sensitivity troponin I drawn at 0.6 h after arrival: 38 ng/L."
+        },
+        {
+          "id": "f12",
+          "field": "troponin_i",
+          "value": "41",
+          "unit": "ng/L",
+          "observed_time": "drawn at 3.5 h; reported at 4.4 h",
+          "status": "present",
+          "source_text": "Repeat high-sensitivity troponin I drawn at 3.5 h after arrival: 41 ng/L."
+        },
+        {
+          "id": "f13",
+          "field": "hemoglobin",
+          "value": "128",
+          "unit": "g/L",
+          "observed_time": "drawn at 0.6 h; reported at 1.5 h",
+          "status": "present",
+          "source_text": "haemoglobin 128 g/L"
+        },
+        {
+          "id": "f14",
+          "field": "wbc",
+          "value": "8.3",
+          "unit": "10^9/L",
+          "observed_time": "drawn at 0.6 h; reported at 1.5 h",
+          "status": "present",
+          "source_text": "wbc 8.3 10^9/L"
+        },
+        {
+          "id": "f15",
+          "field": "sodium",
+          "value": "133",
+          "unit": "mmol/L",
+          "observed_time": "drawn at 0.6 h; reported at 1.5 h",
+          "status": "present",
+          "source_text": "sodium 133 mmol/L"
+        },
+        {
+          "id": "f16",
+          "field": "potassium",
+          "value": "4.9",
+          "unit": "mmol/L",
+          "observed_time": "drawn at 0.6 h; reported at 1.5 h",
+          "status": "present",
+          "source_text": "potassium 4.9 mmol/L"
+        },
+        {
+          "id": "f17",
+          "field": "creatinine",
+          "value": "131",
+          "unit": "umol/L",
+          "observed_time": "drawn at 0.6 h; reported at 1.5 h",
+          "status": "present",
+          "source_text": "creatinine 131 umol/L"
+        },
+        {
+          "id": "f18",
+          "field": "glucose",
+          "value": "6.9",
+          "unit": "mmol/L",
+          "observed_time": "drawn at 0.6 h; reported at 1.5 h",
+          "status": "present",
+          "source_text": "glucose 6.9 mmol/L"
+        },
+        {
+          "id": "f19",
+          "field": "urea",
+          "value": "12.0",
+          "unit": "mmol/L",
+          "observed_time": "drawn at 0.6 h; reported at 1.5 h",
+          "status": "present",
+          "source_text": "urea 12.0 mmol/L"
+        },
+        {
+          "id": "f20",
+          "field": "ecg_rhythm",
+          "value": "Atrial fibrillation",
+          "unit": "",
+          "observed_time": "0.4 h after arrival",
+          "status": "present",
+          "source_text": "ECG at 24 min after arrival: rhythm atrial fibrillation, ST segment normal, T waves nonspecific abnormality, Q waves normal."
+        },
+        {
+          "id": "f21",
+          "field": "ecg_st_elevation",
+          "value": "Normal",
+          "unit": "",
+          "observed_time": "0.4 h after arrival",
+          "status": "absent",
+          "source_text": "ECG at 24 min after arrival: rhythm atrial fibrillation, ST segment normal, T waves nonspecific abnormality, Q waves normal."
+        },
+        {
+          "id": "f22",
+          "field": "ecg_st_depression",
+          "value": "Normal",
+          "unit": "",
+          "observed_time": "0.4 h after arrival",
+          "status": "absent",
+          "source_text": "ECG at 24 min after arrival: rhythm atrial fibrillation, ST segment normal, T waves nonspecific abnormality, Q waves normal."
+        },
+        {
+          "id": "f23",
+          "field": "ecg_t_wave_inversion",
+          "value": "Nonspecific abnormality",
+          "unit": "",
+          "observed_time": "0.4 h after arrival",
+          "status": "absent",
+          "source_text": "ECG at 24 min after arrival: rhythm atrial fibrillation, ST segment normal, T waves nonspecific abnormality, Q waves normal."
+        },
+        {
+          "id": "f24",
+          "field": "ecg_q_waves",
+          "value": "Normal",
+          "unit": "",
+          "observed_time": "0.4 h after arrival",
+          "status": "absent",
+          "source_text": "ECG at 24 min after arrival: rhythm atrial fibrillation, ST segment normal, T waves nonspecific abnormality, Q waves normal."
+        },
+        {
+          "id": "f25",
+          "field": "blood_pressure",
+          "value": "142",
+          "unit": "mmHg",
+          "observed_time": "0.2 h after arrival",
+          "status": "present",
+          "source_text": "systolic BP 142 mmHg"
+        },
+        {
+          "id": "f26",
+          "field": "blood_pressure",
+          "value": "90",
+          "unit": "mmHg",
+          "observed_time": "0.2 h after arrival",
+          "status": "present",
+          "source_text": "diastolic BP 90 mmHg"
+        },
+        {
+          "id": "f27",
+          "field": "heart_rate",
+          "value": "118",
+          "unit": "bpm",
+          "observed_time": "0.2 h after arrival",
+          "status": "present",
+          "source_text": "heart rate 118 bpm"
+        },
+        {
+          "id": "f28",
+          "field": "respiratory_rate",
+          "value": "26",
+          "unit": "breaths/min",
+          "observed_time": "0.2 h after arrival",
+          "status": "present",
+          "source_text": "respiratory rate 26 breaths/min"
+        },
+        {
+          "id": "f29",
+          "field": "temperature",
+          "value": "36.6",
+          "unit": "°C",
+          "observed_time": "0.2 h after arrival",
+          "status": "present",
+          "source_text": "temperature 36.6 °C"
+        }
+      ],
+      "rejected": []
+    },
+    "model_input": {
+      "age": 62.0,
+      "sex": "M",
+      "comorbidities": [
+        "Congestive heart failure",
+        "Chronic kidney disease"
+      ],
+      "prior_ischemic_heart_disease": false,
+      "troponin_ng_l": [
+        38.0,
+        41.0
+      ],
+      "ecg": {
+        "st_elevation": false,
+        "st_depression": false,
+        "t_inverted": false,
+        "q_pathological": false
+      },
+      "symptoms": {
+        "chest_discomfort": false,
+        "radiation": false,
+        "sweating": false,
+        "cough_or_fever": false
+      },
+      "resp_rate_first": 26.0
+    },
+    "mapping_notes": [
+      "age, sex, comorbidities, troponin, ECG and respiratory rate taken from the coded tables for encounter DEMO0012",
+      "coded tables differed from the note extraction and were used for: troponin_ng_l",
+      "age was not among the extracted facts; read from the note text ('62-year-old')",
+      "comorbidities are matched by field name; check the list against the note (only the 14 table categories count, liver disease is not auto-mapped)"
+    ],
+    "input_sources": {
+      "age": "coded encounter tables",
+      "sex": "coded encounter tables",
+      "comorbidities": "coded encounter tables",
+      "troponin": "coded encounter tables",
+      "ecg": "coded encounter tables",
+      "respiratory_rate": "coded encounter tables"
+    },
+    "history": {
+      "patient_id": "DEMO0012",
+      "transport": "local",
+      "fictional": true,
+      "sex": "M",
+      "items": [
+        {
+          "id": "h-demo0012-cond-3",
+          "kind": "condition",
+          "label": "Atrial fibrillation",
+          "value": null,
+          "unit": "",
+          "text": "",
+          "date": "2024-10-28",
+          "date_meaning": "recorded since",
+          "source": "Condition/demo0012-cond-3"
+        },
+        {
+          "id": "h-demo0012-cond-2",
+          "kind": "condition",
+          "label": "Chronic kidney disease stage 3a",
+          "value": null,
+          "unit": "",
+          "text": "",
+          "date": "2023-12-01",
+          "date_meaning": "recorded since",
+          "source": "Condition/demo0012-cond-2"
+        },
+        {
+          "id": "h-demo0012-cond-1",
+          "kind": "condition",
+          "label": "Heart failure with reduced ejection fraction",
+          "value": null,
+          "unit": "",
+          "text": "",
+          "date": "2023-09-11",
+          "date_meaning": "recorded since",
+          "source": "Condition/demo0012-cond-1"
+        },
+        {
+          "id": "h-demo0012-ecg-2026-06-17",
+          "kind": "ecg",
+          "label": "12-lead ECG",
+          "value": null,
+          "unit": "",
+          "text": "Atrial fibrillation with ventricular rate 96 beats/min. Nonspecific T-wave abnormality. No ST-segment elevation or depression. No pathological Q waves.",
+          "date": "2026-06-17",
+          "date_meaning": "performed",
+          "source": "DiagnosticReport/demo0012-ecg-2026-06-17"
+        },
+        {
+          "id": "h-demo0012-report-2024-11-19",
+          "kind": "report",
+          "label": "Coronary angiogram",
+          "value": null,
+          "unit": "",
+          "text": "No obstructive coronary artery disease.",
+          "date": "2024-11-19",
+          "date_meaning": "performed",
+          "source": "DiagnosticReport/demo0012-report-2024-11-19"
+        },
+        {
+          "id": "h-demo0012-trop-2026-06-17",
+          "kind": "lab",
+          "label": "High-sensitivity troponin I",
+          "value": 35.0,
+          "unit": "ng/L",
+          "text": "",
+          "date": "2026-06-17",
+          "date_meaning": "collected",
+          "source": "Observation/demo0012-trop-2026-06-17"
+        },
+        {
+          "id": "h-demo0012-creat-2026-06-17",
+          "kind": "lab",
+          "label": "Creatinine",
+          "value": 124.0,
+          "unit": "µmol/L",
+          "text": "",
+          "date": "2026-06-17",
+          "date_meaning": "collected",
+          "source": "Observation/demo0012-creat-2026-06-17"
+        },
+        {
+          "id": "h-demo0012-enc-2026-06-17",
+          "kind": "encounter",
+          "label": "Inpatient visit",
+          "value": null,
+          "unit": "",
+          "text": "Heart failure with fluid overload. Discharged home after 6 days",
+          "date": "2026-06-17",
+          "date_meaning": "visit date",
+          "source": "Encounter/demo0012-enc-2026-06-17"
+        }
+      ],
+      "warnings": []
+    },
+    "demoScores": [
+      {
+        "at": 0,
+        "values": [],
+        "score": {
+          "model_status": "ready",
+          "model": {
+            "kind": "mock",
+            "version": "0d7e36b2845f7350eb94617e21a7fd0893854f62bc6d04bcef63f945ab4d1ad9",
+            "name": "logistic_regression",
+            "target": "myocardial_infarction",
+            "window_hours": 6.0,
+            "n_features": 20,
+            "training": {},
+            "source": "team_mock.json"
+          },
+          "probability": 0.0307,
+          "interval": null,
+          "prevalence": null,
+          "features": {
+            "age": 62.0,
+            "male": 1.0,
+            "cm_count": 2.0,
+            "cm_ckd": 1.0,
+            "cm_heart_failure": 1.0,
+            "hx_ischemic_heart_disease": 0.0,
+            "trop_measured": 0.0,
+            "trop_repeated": 0.0,
+            "trop_log_max": 0.0,
+            "trop_abs_log_change": 0.0,
+            "ecg_done": 1.0,
+            "ecg_st_elevation": 0.0,
+            "ecg_st_depression": 0.0,
+            "ecg_t_inverted": 0.0,
+            "ecg_q_pathological": 0.0,
+            "sx_chest_discomfort": 0.0,
+            "sx_radiation": 0.0,
+            "sx_sweating": 0.0,
+            "sx_cough_fever": 0.0,
+            "resp_rate_first": 26.0
+          },
+          "imputed": [],
+          "contributions": [
+            {
+              "feature": "trop_log_max",
+              "value": 0.0,
+              "log_odds": -0.4563
+            },
+            {
+              "feature": "cm_ckd",
+              "value": 1.0,
+              "log_odds": 0.4126
+            },
+            {
+              "feature": "trop_measured",
+              "value": 0.0,
+              "log_odds": 0.3269
+            },
+            {
+              "feature": "resp_rate_first",
+              "value": 26.0,
+              "log_odds": 0.2219
+            },
+            {
+              "feature": "male",
+              "value": 1.0,
+              "log_odds": 0.2042
+            },
+            {
+              "feature": "cm_heart_failure",
+              "value": 1.0,
+              "log_odds": -0.1436
+            },
+            {
+              "feature": "hx_ischemic_heart_disease",
+              "value": 0.0,
+              "log_odds": -0.133
+            },
+            {
+              "feature": "cm_count",
+              "value": 2.0,
+              "log_odds": 0.1178
+            },
+            {
+              "feature": "trop_abs_log_change",
+              "value": 0.0,
+              "log_odds": -0.1025
+            },
+            {
+              "feature": "age",
+              "value": 62.0,
+              "log_odds": -0.0879
+            },
+            {
+              "feature": "trop_repeated",
+              "value": 0.0,
+              "log_odds": 0.0788
+            },
+            {
+              "feature": "sx_chest_discomfort",
+              "value": 0.0,
+              "log_odds": -0.0758
+            },
+            {
+              "feature": "ecg_done",
+              "value": 1.0,
+              "log_odds": 0.069
+            },
+            {
+              "feature": "ecg_st_depression",
+              "value": 0.0,
+              "log_odds": -0.0675
+            },
+            {
+              "feature": "ecg_t_inverted",
+              "value": 0.0,
+              "log_odds": -0.0614
+            },
+            {
+              "feature": "ecg_st_elevation",
+              "value": 0.0,
+              "log_odds": -0.058
+            },
+            {
+              "feature": "sx_cough_fever",
+              "value": 0.0,
+              "log_odds": 0.0458
+            },
+            {
+              "feature": "ecg_q_pathological",
+              "value": 0.0,
+              "log_odds": -0.0445
+            },
+            {
+              "feature": "sx_sweating",
+              "value": 0.0,
+              "log_odds": -0.0278
+            },
+            {
+              "feature": "sx_radiation",
+              "value": 0.0,
+              "log_odds": -0.0147
+            }
+          ],
+          "warnings": [
+            "Illustrative prediction · development mock model."
+          ]
+        }
+      },
+      {
+        "at": 1.5,
+        "values": [
+          38.0
+        ],
+        "score": {
+          "model_status": "ready",
+          "model": {
+            "kind": "mock",
+            "version": "0d7e36b2845f7350eb94617e21a7fd0893854f62bc6d04bcef63f945ab4d1ad9",
+            "name": "logistic_regression",
+            "target": "myocardial_infarction",
+            "window_hours": 6.0,
+            "n_features": 20,
+            "training": {},
+            "source": "team_mock.json"
+          },
+          "probability": 0.0553,
+          "interval": null,
+          "prevalence": null,
+          "features": {
+            "age": 62.0,
+            "male": 1.0,
+            "cm_count": 2.0,
+            "cm_ckd": 1.0,
+            "cm_heart_failure": 1.0,
+            "hx_ischemic_heart_disease": 0.0,
+            "trop_measured": 1.0,
+            "trop_repeated": 0.0,
+            "trop_log_max": 1.5797835966168101,
+            "trop_abs_log_change": 0.0,
+            "ecg_done": 1.0,
+            "ecg_st_elevation": 0.0,
+            "ecg_st_depression": 0.0,
+            "ecg_t_inverted": 0.0,
+            "ecg_q_pathological": 0.0,
+            "sx_chest_discomfort": 0.0,
+            "sx_radiation": 0.0,
+            "sx_sweating": 0.0,
+            "sx_cough_fever": 0.0,
+            "resp_rate_first": 26.0
+          },
+          "imputed": [],
+          "contributions": [
+            {
+              "feature": "trop_log_max",
+              "value": 1.5797835966168101,
+              "log_odds": 1.058
+            },
+            {
+              "feature": "trop_measured",
+              "value": 1.0,
+              "log_odds": -0.5712
+            },
+            {
+              "feature": "cm_ckd",
+              "value": 1.0,
+              "log_odds": 0.4126
+            },
+            {
+              "feature": "resp_rate_first",
+              "value": 26.0,
+              "log_odds": 0.2219
+            },
+            {
+              "feature": "male",
+              "value": 1.0,
+              "log_odds": 0.2042
+            },
+            {
+              "feature": "cm_heart_failure",
+              "value": 1.0,
+              "log_odds": -0.1436
+            },
+            {
+              "feature": "hx_ischemic_heart_disease",
+              "value": 0.0,
+              "log_odds": -0.133
+            },
+            {
+              "feature": "cm_count",
+              "value": 2.0,
+              "log_odds": 0.1178
+            },
+            {
+              "feature": "trop_abs_log_change",
+              "value": 0.0,
+              "log_odds": -0.1025
+            },
+            {
+              "feature": "age",
+              "value": 62.0,
+              "log_odds": -0.0879
+            },
+            {
+              "feature": "trop_repeated",
+              "value": 0.0,
+              "log_odds": 0.0788
+            },
+            {
+              "feature": "sx_chest_discomfort",
+              "value": 0.0,
+              "log_odds": -0.0758
+            },
+            {
+              "feature": "ecg_done",
+              "value": 1.0,
+              "log_odds": 0.069
+            },
+            {
+              "feature": "ecg_st_depression",
+              "value": 0.0,
+              "log_odds": -0.0675
+            },
+            {
+              "feature": "ecg_t_inverted",
+              "value": 0.0,
+              "log_odds": -0.0614
+            },
+            {
+              "feature": "ecg_st_elevation",
+              "value": 0.0,
+              "log_odds": -0.058
+            },
+            {
+              "feature": "sx_cough_fever",
+              "value": 0.0,
+              "log_odds": 0.0458
+            },
+            {
+              "feature": "ecg_q_pathological",
+              "value": 0.0,
+              "log_odds": -0.0445
+            },
+            {
+              "feature": "sx_sweating",
+              "value": 0.0,
+              "log_odds": -0.0278
+            },
+            {
+              "feature": "sx_radiation",
+              "value": 0.0,
+              "log_odds": -0.0147
+            }
+          ],
+          "warnings": [
+            "Illustrative prediction · development mock model."
+          ]
+        }
+      },
+      {
+        "at": 4.4,
+        "values": [
+          38.0,
+          41.0
+        ],
+        "score": {
+          "model_status": "ready",
+          "model": {
+            "kind": "mock",
+            "version": "0d7e36b2845f7350eb94617e21a7fd0893854f62bc6d04bcef63f945ab4d1ad9",
+            "name": "logistic_regression",
+            "target": "myocardial_infarction",
+            "window_hours": 6.0,
+            "n_features": 20,
+            "training": {},
+            "source": "team_mock.json"
+          },
+          "probability": 0.0426,
+          "interval": null,
+          "prevalence": null,
+          "features": {
+            "age": 62.0,
+            "male": 1.0,
+            "cm_count": 2.0,
+            "cm_ckd": 1.0,
+            "cm_heart_failure": 1.0,
+            "hx_ischemic_heart_disease": 0.0,
+            "trop_measured": 1.0,
+            "trop_repeated": 1.0,
+            "trop_log_max": 1.6127838567197355,
+            "trop_abs_log_change": 0.03300026010292534,
+            "ecg_done": 1.0,
+            "ecg_st_elevation": 0.0,
+            "ecg_st_depression": 0.0,
+            "ecg_t_inverted": 0.0,
+            "ecg_q_pathological": 0.0,
+            "sx_chest_discomfort": 0.0,
+            "sx_radiation": 0.0,
+            "sx_sweating": 0.0,
+            "sx_cough_fever": 0.0,
+            "resp_rate_first": 26.0
+          },
+          "imputed": [],
+          "contributions": [
+            {
+              "feature": "trop_log_max",
+              "value": 1.6127838567197355,
+              "log_odds": 1.0896
+            },
+            {
+              "feature": "trop_measured",
+              "value": 1.0,
+              "log_odds": -0.5712
+            },
+            {
+              "feature": "cm_ckd",
+              "value": 1.0,
+              "log_odds": 0.4126
+            },
+            {
+              "feature": "trop_repeated",
+              "value": 1.0,
+              "log_odds": -0.3172
+            },
+            {
+              "feature": "resp_rate_first",
+              "value": 26.0,
+              "log_odds": 0.2219
+            },
+            {
+              "feature": "male",
+              "value": 1.0,
+              "log_odds": 0.2042
+            },
+            {
+              "feature": "cm_heart_failure",
+              "value": 1.0,
+              "log_odds": -0.1436
+            },
+            {
+              "feature": "hx_ischemic_heart_disease",
+              "value": 0.0,
+              "log_odds": -0.133
+            },
+            {
+              "feature": "cm_count",
+              "value": 2.0,
+              "log_odds": 0.1178
+            },
+            {
+              "feature": "age",
+              "value": 62.0,
+              "log_odds": -0.0879
+            },
+            {
+              "feature": "sx_chest_discomfort",
+              "value": 0.0,
+              "log_odds": -0.0758
+            },
+            {
+              "feature": "ecg_done",
+              "value": 1.0,
+              "log_odds": 0.069
+            },
+            {
+              "feature": "ecg_st_depression",
+              "value": 0.0,
+              "log_odds": -0.0675
+            },
+            {
+              "feature": "ecg_t_inverted",
+              "value": 0.0,
+              "log_odds": -0.0614
+            },
+            {
+              "feature": "ecg_st_elevation",
+              "value": 0.0,
+              "log_odds": -0.058
+            },
+            {
+              "feature": "sx_cough_fever",
+              "value": 0.0,
+              "log_odds": 0.0458
+            },
+            {
+              "feature": "ecg_q_pathological",
+              "value": 0.0,
+              "log_odds": -0.0445
+            },
+            {
+              "feature": "sx_sweating",
+              "value": 0.0,
+              "log_odds": -0.0278
+            },
+            {
+              "feature": "sx_radiation",
+              "value": 0.0,
+              "log_odds": -0.0147
+            },
+            {
+              "feature": "trop_abs_log_change",
+              "value": 0.03300026010292534,
+              "log_odds": -0.0135
+            }
+          ],
+          "warnings": [
+            "Illustrative prediction · development mock model."
+          ]
+        }
+      }
+    ]
+  },
+  "okafor": {
+    "note_sha256": "250aa49676e2c6023ae579b1e006943b713fc9805c0274811a383fe8fab3c6d0",
+    "extraction": {
+      "facts": [
+        {
+          "id": "f1",
+          "field": "age",
+          "value": "61",
+          "unit": "",
+          "observed_time": null,
+          "status": "present",
+          "source_text": "61-year-old"
+        },
+        {
+          "id": "f2",
+          "field": "sex",
+          "value": "female",
+          "unit": "",
+          "observed_time": null,
+          "status": "present",
+          "source_text": "woman"
+        },
+        {
+          "id": "f3",
+          "field": "dyspnea",
+          "value": "",
+          "unit": "",
+          "observed_time": null,
+          "status": "present",
+          "source_text": "shortness of breath"
+        },
+        {
+          "id": "f4",
+          "field": "diaphoresis",
+          "value": "",
+          "unit": "",
+          "observed_time": null,
+          "status": "present",
+          "source_text": "diaphoresis"
+        },
+        {
+          "id": "f5",
+          "field": "diabetes",
+          "value": "",
+          "unit": "",
+          "observed_time": null,
+          "status": "present",
+          "source_text": "type 2 diabetes"
+        },
+        {
+          "id": "f6",
+          "field": "hypertension",
+          "value": "",
+          "unit": "",
+          "observed_time": null,
+          "status": "present",
+          "source_text": "hypertension"
+        },
+        {
+          "id": "f7",
+          "field": "smoking",
+          "value": "former",
+          "unit": "",
+          "observed_time": null,
+          "status": "present",
+          "source_text": "Former smoker"
+        },
+        {
+          "id": "f8",
+          "field": "home_medication",
+          "value": "aspirin",
+          "unit": "",
+          "observed_time": null,
+          "status": "present",
+          "source_text": "aspirin 81 mg daily"
+        },
+        {
+          "id": "f9",
+          "field": "home_medication",
+          "value": "metformin",
+          "unit": "",
+          "observed_time": null,
+          "status": "present",
+          "source_text": "metformin 500 mg twice daily"
+        },
+        {
+          "id": "f10",
+          "field": "treatment",
+          "value": "aspirin",
+          "unit": "",
+          "observed_time": null,
+          "status": "present",
+          "source_text": "aspirin 324 mg chewed"
+        },
+        {
+          "id": "f11",
+          "field": "ecg_rhythm",
+          "value": "sinus rhythm",
+          "unit": "",
+          "observed_time": null,
+          "status": "present",
+          "source_text": "sinus rhythm"
+        },
+        {
+          "id": "f12",
+          "field": "ecg_st_depression",
+          "value": "V4-V6",
+          "unit": "",
+          "observed_time": null,
+          "status": "present",
+          "source_text": "ST depression in V4-V6"
+        },
+        {
+          "id": "f13",
+          "field": "chest_pain",
+          "value": "",
+          "unit": "",
+          "observed_time": null,
+          "status": "absent",
+          "source_text": "denies chest pain"
+        },
+        {
+          "id": "f14",
+          "field": "syncope",
+          "value": "",
+          "unit": "",
+          "observed_time": null,
+          "status": "absent",
+          "source_text": "No syncope"
+        },
+        {
+          "id": "f15",
+          "field": "heart_rate",
+          "value": "104",
+          "unit": "bpm",
+          "observed_time": "arrival",
+          "status": "present",
+          "source_text": "HR 104"
+        },
+        {
+          "id": "f16",
+          "field": "blood_pressure",
+          "value": "152/88",
+          "unit": "mmHg",
+          "observed_time": "arrival",
+          "status": "present",
+          "source_text": "BP 152/88"
+        },
+        {
+          "id": "f17",
+          "field": "oxygen_saturation",
+          "value": "95",
+          "unit": "%",
+          "observed_time": "arrival",
+          "status": "present",
+          "source_text": "SpO2 95%"
+        },
+        {
+          "id": "f18",
+          "field": "troponin_i",
+          "value": "52",
+          "unit": "ng/L",
+          "observed_time": "drawn at 0 h and reported at 0.5 h",
+          "status": "present",
+          "source_text": "Initial high-sensitivity troponin I 52 ng/L, drawn at 0 h and reported at 0.5 h"
+        },
+        {
+          "id": "f19",
+          "field": "troponin_i",
+          "value": "118",
+          "unit": "ng/L",
+          "observed_time": "drawn at 3 h and reported at 3.3 h",
+          "status": "present",
+          "source_text": "repeat 118 ng/L, drawn at 3 h and reported at 3.3 h"
+        }
+      ],
+      "rejected": []
+    },
+    "model_input": {
+      "age": 61.0,
+      "sex": "F",
+      "comorbidities": [
+        "Diabetes"
+      ],
+      "prior_ischemic_heart_disease": false,
+      "troponin_ng_l": [],
+      "ecg": {
+        "st_elevation": false,
+        "st_depression": true,
+        "t_inverted": false,
+        "q_pathological": false
+      },
+      "symptoms": {
+        "chest_discomfort": false,
+        "radiation": false,
+        "sweating": true,
+        "cough_or_fever": false
+      },
+      "resp_rate_first": null
+    },
+    "mapping_notes": [
+      "comorbidities are matched by field name; check the list against the note (only the 14 table categories count, liver disease is not auto-mapped)",
+      "respiratory rate not found in the facts: the model will impute it"
+    ],
+    "input_sources": {},
+    "history": null,
+    "demoScores": [
+      {
+        "at": 0,
+        "values": [],
+        "score": {
+          "model_status": "ready",
+          "model": {
+            "kind": "mock",
+            "version": "0d7e36b2845f7350eb94617e21a7fd0893854f62bc6d04bcef63f945ab4d1ad9",
+            "name": "logistic_regression",
+            "target": "myocardial_infarction",
+            "window_hours": 6.0,
+            "n_features": 20,
+            "training": {},
+            "source": "team_mock.json"
+          },
+          "probability": 0.0373,
+          "interval": null,
+          "prevalence": null,
+          "features": {
+            "age": 61.0,
+            "male": 0.0,
+            "cm_count": 1.0,
+            "cm_ckd": 0.0,
+            "cm_heart_failure": 0.0,
+            "hx_ischemic_heart_disease": 0.0,
+            "trop_measured": 0.0,
+            "trop_repeated": 0.0,
+            "trop_log_max": 0.0,
+            "trop_abs_log_change": 0.0,
+            "ecg_done": 1.0,
+            "ecg_st_elevation": 0.0,
+            "ecg_st_depression": 1.0,
+            "ecg_t_inverted": 0.0,
+            "ecg_q_pathological": 0.0,
+            "sx_chest_discomfort": 0.0,
+            "sx_radiation": 0.0,
+            "sx_sweating": 1.0,
+            "sx_cough_fever": 0.0,
+            "resp_rate_first": 18.0
+          },
+          "imputed": [
+            "resp_rate_first"
+          ],
+          "contributions": [
+            {
+              "feature": "ecg_st_depression",
+              "value": 1.0,
+              "log_odds": 0.6904
+            },
+            {
+              "feature": "sx_sweating",
+              "value": 1.0,
+              "log_odds": 0.5646
+            },
+            {
+              "feature": "trop_log_max",
+              "value": 0.0,
+              "log_odds": -0.4563
+            },
+            {
+              "feature": "trop_measured",
+              "value": 0.0,
+              "log_odds": 0.3269
+            },
+            {
+              "feature": "male",
+              "value": 0.0,
+              "log_odds": -0.2018
+            },
+            {
+              "feature": "hx_ischemic_heart_disease",
+              "value": 0.0,
+              "log_odds": -0.133
+            },
+            {
+              "feature": "trop_abs_log_change",
+              "value": 0.0,
+              "log_odds": -0.1025
+            },
+            {
+              "feature": "age",
+              "value": 61.0,
+              "log_odds": -0.0995
+            },
+            {
+              "feature": "cm_count",
+              "value": 1.0,
+              "log_odds": -0.0798
+            },
+            {
+              "feature": "trop_repeated",
+              "value": 0.0,
+              "log_odds": 0.0788
+            },
+            {
+              "feature": "sx_chest_discomfort",
+              "value": 0.0,
+              "log_odds": -0.0758
+            },
+            {
+              "feature": "ecg_done",
+              "value": 1.0,
+              "log_odds": 0.069
+            },
+            {
+              "feature": "ecg_t_inverted",
+              "value": 0.0,
+              "log_odds": -0.0614
+            },
+            {
+              "feature": "ecg_st_elevation",
+              "value": 0.0,
+              "log_odds": -0.058
+            },
+            {
+              "feature": "cm_ckd",
+              "value": 0.0,
+              "log_odds": -0.0458
+            },
+            {
+              "feature": "sx_cough_fever",
+              "value": 0.0,
+              "log_odds": 0.0458
+            },
+            {
+              "feature": "ecg_q_pathological",
+              "value": 0.0,
+              "log_odds": -0.0445
+            },
+            {
+              "feature": "cm_heart_failure",
+              "value": 0.0,
+              "log_odds": 0.0249
+            },
+            {
+              "feature": "resp_rate_first",
+              "value": 18.0,
+              "log_odds": -0.0196
+            },
+            {
+              "feature": "sx_radiation",
+              "value": 0.0,
+              "log_odds": -0.0147
+            }
+          ],
+          "warnings": [
+            "Illustrative prediction · development mock model."
+          ]
+        }
+      },
+      {
+        "at": 0.5,
+        "values": [
+          52.0
+        ],
+        "score": {
+          "model_status": "ready",
+          "model": {
+            "kind": "mock",
+            "version": "0d7e36b2845f7350eb94617e21a7fd0893854f62bc6d04bcef63f945ab4d1ad9",
+            "name": "logistic_regression",
+            "target": "myocardial_infarction",
+            "window_hours": 6.0,
+            "n_features": 20,
+            "training": {},
+            "source": "team_mock.json"
+          },
+          "probability": 0.0756,
+          "interval": null,
+          "prevalence": null,
+          "features": {
+            "age": 61.0,
+            "male": 0.0,
+            "cm_count": 1.0,
+            "cm_ckd": 0.0,
+            "cm_heart_failure": 0.0,
+            "hx_ischemic_heart_disease": 0.0,
+            "trop_measured": 1.0,
+            "trop_repeated": 0.0,
+            "trop_log_max": 1.7160033436347992,
+            "trop_abs_log_change": 0.0,
+            "ecg_done": 1.0,
+            "ecg_st_elevation": 0.0,
+            "ecg_st_depression": 1.0,
+            "ecg_t_inverted": 0.0,
+            "ecg_q_pathological": 0.0,
+            "sx_chest_discomfort": 0.0,
+            "sx_radiation": 0.0,
+            "sx_sweating": 1.0,
+            "sx_cough_fever": 0.0,
+            "resp_rate_first": 18.0
+          },
+          "imputed": [
+            "resp_rate_first"
+          ],
+          "contributions": [
+            {
+              "feature": "trop_log_max",
+              "value": 1.7160033436347992,
+              "log_odds": 1.1886
+            },
+            {
+              "feature": "ecg_st_depression",
+              "value": 1.0,
+              "log_odds": 0.6904
+            },
+            {
+              "feature": "trop_measured",
+              "value": 1.0,
+              "log_odds": -0.5712
+            },
+            {
+              "feature": "sx_sweating",
+              "value": 1.0,
+              "log_odds": 0.5646
+            },
+            {
+              "feature": "male",
+              "value": 0.0,
+              "log_odds": -0.2018
+            },
+            {
+              "feature": "hx_ischemic_heart_disease",
+              "value": 0.0,
+              "log_odds": -0.133
+            },
+            {
+              "feature": "trop_abs_log_change",
+              "value": 0.0,
+              "log_odds": -0.1025
+            },
+            {
+              "feature": "age",
+              "value": 61.0,
+              "log_odds": -0.0995
+            },
+            {
+              "feature": "cm_count",
+              "value": 1.0,
+              "log_odds": -0.0798
+            },
+            {
+              "feature": "trop_repeated",
+              "value": 0.0,
+              "log_odds": 0.0788
+            },
+            {
+              "feature": "sx_chest_discomfort",
+              "value": 0.0,
+              "log_odds": -0.0758
+            },
+            {
+              "feature": "ecg_done",
+              "value": 1.0,
+              "log_odds": 0.069
+            },
+            {
+              "feature": "ecg_t_inverted",
+              "value": 0.0,
+              "log_odds": -0.0614
+            },
+            {
+              "feature": "ecg_st_elevation",
+              "value": 0.0,
+              "log_odds": -0.058
+            },
+            {
+              "feature": "cm_ckd",
+              "value": 0.0,
+              "log_odds": -0.0458
+            },
+            {
+              "feature": "sx_cough_fever",
+              "value": 0.0,
+              "log_odds": 0.0458
+            },
+            {
+              "feature": "ecg_q_pathological",
+              "value": 0.0,
+              "log_odds": -0.0445
+            },
+            {
+              "feature": "cm_heart_failure",
+              "value": 0.0,
+              "log_odds": 0.0249
+            },
+            {
+              "feature": "resp_rate_first",
+              "value": 18.0,
+              "log_odds": -0.0196
+            },
+            {
+              "feature": "sx_radiation",
+              "value": 0.0,
+              "log_odds": -0.0147
+            }
+          ],
+          "warnings": [
+            "Illustrative prediction · development mock model."
+          ]
+        }
+      },
+      {
+        "at": 3.3,
+        "values": [
+          52.0,
+          118.0
+        ],
+        "score": {
+          "model_status": "ready",
+          "model": {
+            "kind": "mock",
+            "version": "0d7e36b2845f7350eb94617e21a7fd0893854f62bc6d04bcef63f945ab4d1ad9",
+            "name": "logistic_regression",
+            "target": "myocardial_infarction",
+            "window_hours": 6.0,
+            "n_features": 20,
+            "training": {},
+            "source": "team_mock.json"
+          },
+          "probability": 0.1682,
+          "interval": null,
+          "prevalence": null,
+          "features": {
+            "age": 61.0,
+            "male": 0.0,
+            "cm_count": 1.0,
+            "cm_ckd": 0.0,
+            "cm_heart_failure": 0.0,
+            "hx_ischemic_heart_disease": 0.0,
+            "trop_measured": 1.0,
+            "trop_repeated": 1.0,
+            "trop_log_max": 2.0718820073061255,
+            "trop_abs_log_change": 0.35587866367132626,
+            "ecg_done": 1.0,
+            "ecg_st_elevation": 0.0,
+            "ecg_st_depression": 1.0,
+            "ecg_t_inverted": 0.0,
+            "ecg_q_pathological": 0.0,
+            "sx_chest_discomfort": 0.0,
+            "sx_radiation": 0.0,
+            "sx_sweating": 1.0,
+            "sx_cough_fever": 0.0,
+            "resp_rate_first": 18.0
+          },
+          "imputed": [
+            "resp_rate_first"
+          ],
+          "contributions": [
+            {
+              "feature": "trop_log_max",
+              "value": 2.0718820073061255,
+              "log_odds": 1.5297
+            },
+            {
+              "feature": "trop_abs_log_change",
+              "value": 0.35587866367132626,
+              "log_odds": 0.8575
+            },
+            {
+              "feature": "ecg_st_depression",
+              "value": 1.0,
+              "log_odds": 0.6904
+            },
+            {
+              "feature": "trop_measured",
+              "value": 1.0,
+              "log_odds": -0.5712
+            },
+            {
+              "feature": "sx_sweating",
+              "value": 1.0,
+              "log_odds": 0.5646
+            },
+            {
+              "feature": "trop_repeated",
+              "value": 1.0,
+              "log_odds": -0.3172
+            },
+            {
+              "feature": "male",
+              "value": 0.0,
+              "log_odds": -0.2018
+            },
+            {
+              "feature": "hx_ischemic_heart_disease",
+              "value": 0.0,
+              "log_odds": -0.133
+            },
+            {
+              "feature": "age",
+              "value": 61.0,
+              "log_odds": -0.0995
+            },
+            {
+              "feature": "cm_count",
+              "value": 1.0,
+              "log_odds": -0.0798
+            },
+            {
+              "feature": "sx_chest_discomfort",
+              "value": 0.0,
+              "log_odds": -0.0758
+            },
+            {
+              "feature": "ecg_done",
+              "value": 1.0,
+              "log_odds": 0.069
+            },
+            {
+              "feature": "ecg_t_inverted",
+              "value": 0.0,
+              "log_odds": -0.0614
+            },
+            {
+              "feature": "ecg_st_elevation",
+              "value": 0.0,
+              "log_odds": -0.058
+            },
+            {
+              "feature": "cm_ckd",
+              "value": 0.0,
+              "log_odds": -0.0458
+            },
+            {
+              "feature": "sx_cough_fever",
+              "value": 0.0,
+              "log_odds": 0.0458
+            },
+            {
+              "feature": "ecg_q_pathological",
+              "value": 0.0,
+              "log_odds": -0.0445
+            },
+            {
+              "feature": "cm_heart_failure",
+              "value": 0.0,
+              "log_odds": 0.0249
+            },
+            {
+              "feature": "resp_rate_first",
+              "value": 18.0,
+              "log_odds": -0.0196
+            },
+            {
+              "feature": "sx_radiation",
+              "value": 0.0,
+              "log_odds": -0.0147
+            }
+          ],
+          "warnings": [
+            "Illustrative prediction · development mock model."
+          ]
+        }
+      }
+    ]
+  }
+}

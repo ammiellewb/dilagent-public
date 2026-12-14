@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="dil-heart.svg">
+<link rel="stylesheet" href="brand.css">
+<title>Dil-agent · MI decision support</title>
+<style>
+  :root{
+    --ink:#101828; --ink-2:#344054; --muted:#667085; --line:#D0D5DD; --line-2:#EAECF0;
+    --bg:#F4F6F8; --surface:#FFFFFF; --brand:#0B6E79; --brand-ink:#064B53; --brand-tint:#E6F3F4;
+    --high:#B42318; --high-tint:#FEF3F2; --mid:#B54708; --mid-tint:#FFFAEB; --low:#067647; --low-tint:#ECFDF3;
+    --focus:#2E90FA; --r:10px;
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", "Noto Sans Gujarati", Arial, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.45}
+  button,input,select,textarea{font:inherit;color:inherit}
+  :focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:6px}
+  @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+
+  /* top bar */
+  .top{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:16px;padding:10px 20px}
+  .logo{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--brand-ink);letter-spacing:.2px}
+  .logo svg{width:22px;height:22px}
+  .demo{font-size:12px;font-weight:600;color:var(--mid);background:var(--mid-tint);border:1px solid #FEDF89;border-radius:999px;padding:2px 10px}
+  .seg{margin-left:auto;display:flex;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px}
+  .seg button{border:0;background:transparent;padding:6px 16px;border-radius:999px;cursor:pointer;font-weight:600;color:var(--ink-2);min-height:36px}
+  .seg button[aria-pressed="true"]{background:var(--brand);color:#fff}
+  .who{font-size:13px;color:var(--muted)}
+
+  /* patient banner */
+  .banner{background:var(--surface);border-bottom:1px solid var(--line);padding:12px 20px;display:flex;flex-wrap:wrap;gap:8px 28px;align-items:baseline}
+  .banner h1{font-size:18px;margin:0}
+  .kv{font-size:13px;color:var(--muted)} .kv b{color:var(--ink);font-weight:600}
+  .allergy{font-size:13px;font-weight:600;color:var(--low)}
+
+  main{padding:16px 20px 40px;max-width:1440px;margin:0 auto}
+  .tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:16px}
+  .tabs button{border:0;background:none;padding:10px 14px;cursor:pointer;font-weight:600;color:var(--muted);border-bottom:3px solid transparent;min-height:44px}
+  .tabs button[aria-selected="true"]{color:var(--brand-ink);border-bottom-color:var(--brand)}
+  .count{display:inline-block;min-width:20px;padding:0 6px;margin-left:6px;border-radius:999px;background:var(--high);color:#fff;font-size:12px;text-align:center}
+
+  .grid{display:grid;grid-template-columns:minmax(300px,1fr) minmax(360px,1.35fr) minmax(300px,1fr);gap:16px;align-items:start}
+  @media (max-width:1180px){.grid{grid-template-columns:1fr 1fr}.grid > .col3{grid-column:1 / -1}}
+  @media (max-width:760px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+  .card + .card{margin-top:16px}
+  .card h2{font-size:13px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin:0 0 12px;font-weight:700;display:flex;align-items:center;gap:8px}
+  .card h2 .r{margin-left:auto;text-transform:none;letter-spacing:0;font-weight:500}
+
+  /* risk */
+  .risk-top{display:flex;align-items:flex-end;gap:14px}
+  .prob{font-size:52px;font-weight:750;line-height:1;font-variant-numeric:tabular-nums}
+  .band{display:inline-flex;align-items:center;gap:4px;font-weight:700;border-radius:8px;padding:4px 10px;font-size:14px}
+  .band.high{color:var(--high);background:var(--high-tint);border:1px solid #FECDCA}
+  .band.mid{color:var(--mid);background:var(--mid-tint);border:1px solid #FEDF89}
+  .band.low{color:var(--low);background:var(--low-tint);border:1px solid #ABEFC6}
+  .range{font-size:13px;color:var(--muted);margin-top:6px}
+  .scale{position:relative;height:12px;border-radius:6px;margin:22px 0 6px;background:linear-gradient(90deg,var(--low-tint) 0 3%,var(--mid-tint) 3% 40%,var(--high-tint) 40% 100%);border:1px solid var(--line)}
+  .ci{position:absolute;top:2px;height:6px;background:var(--ink-2);opacity:.35;border-radius:3px}
+  .pin{position:absolute;top:-6px;width:3px;height:22px;background:var(--ink);border-radius:2px;transform:translateX(-1px)}
+  .tick{position:absolute;top:14px;font-size:11px;color:var(--muted);transform:translateX(-50%);white-space:nowrap}
+  .scale-legend{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:18px}
+  .meta{font-size:12px;color:var(--muted);margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
+  .whatif-tag{display:none;font-size:12px;font-weight:600;color:var(--brand-ink);background:var(--brand-tint);border-radius:6px;padding:2px 8px;margin-left:8px}
+
+  /* drivers */
+  .drv{display:grid;grid-template-columns:1fr 92px;gap:2px 10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line-2)}
+  .drv:last-child{border-bottom:0}
+  .drv .name{font-weight:600}
+  .drv .val{grid-column:1 / 2;font-size:13px;color:var(--muted)}
+  .bar{grid-row:1 / span 2;grid-column:2;height:8px;background:var(--line-2);border-radius:4px;position:relative;overflow:hidden}
+  .bar i{position:absolute;left:0;top:0;bottom:0;border-radius:4px}
+  .up i{background:var(--high)} .down i{background:var(--low)}
+  .dir{font-size:12px;font-weight:600} .up .dir{color:var(--high)} .down .dir{color:var(--low)}
+  .missing{font-size:13px;color:var(--ink-2);background:var(--bg);border-radius:8px;padding:10px 12px;margin-top:10px}
+
+  /* suggestions */
+  .disclaim{font-size:13px;color:var(--ink-2);background:var(--brand-tint);border-left:4px solid var(--brand);padding:8px 12px;border-radius:6px;margin-bottom:12px}
+  .sug{display:grid;grid-template-columns:24px 1fr auto;gap:10px;padding:12px 0;border-bottom:1px solid var(--line-2)}
+  .sug:last-child{border-bottom:0}
+  .sug input{width:20px;height:20px;margin-top:2px;accent-color:var(--brand)}
+  .sug .t{font-weight:600}
+  .sug .why{font-size:13px;color:var(--muted);margin-top:2px}
+  .pri{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;border-radius:6px;padding:2px 8px;height:fit-content}
+  .pri.now{color:var(--high);background:var(--high-tint)} .pri.soon{color:var(--mid);background:var(--mid-tint)} .pri.check{color:var(--brand-ink);background:var(--brand-tint)}
+  .cite{display:inline-block;font-size:11px;font-weight:600;font-family:var(--mono);color:var(--brand-ink);background:var(--brand-tint);border:1px solid #B3DDE1;border-radius:5px;padding:0 6px;margin:4px 4px 0 0;cursor:help}
+  .safety{border:1px solid #FECDCA;background:var(--high-tint);border-radius:8px;padding:10px 12px;margin-top:12px}
+  .safety b{color:var(--high)}
+
+  /* ask */
+  .ask{display:flex;gap:8px;margin-top:12px}
+  .ask input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px}
+  .btn{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:9px 14px;font-weight:600;cursor:pointer;min-height:44px}
+  .btn.primary{background:var(--brand);color:#fff;border-color:var(--brand)}
+  .btn.danger{background:var(--high);color:#fff;border-color:var(--high)}
+  .answer{margin-top:12px;font-size:14px;background:var(--bg);border-radius:8px;padding:12px;display:none}
+  details.reason{margin-top:8px;font-size:13px;color:var(--muted)}
+  details.reason summary{cursor:pointer;font-weight:600}
+
+  /* evidence */
+  .fact{display:grid;grid-template-columns:1fr auto;gap:2px 8px;padding:8px 0;border-bottom:1px solid var(--line-2)}
+  .fact:last-child{border-bottom:0}
+  .fact .k{font-size:13px;color:var(--muted)} .fact .v{font-weight:650;font-variant-numeric:tabular-nums}
+  .fact q{grid-column:1 / -1;font-size:12px;color:var(--ink-2);background:#FFFBEA;border-radius:4px;padding:2px 6px;quotes:"“" "”"}
+  .fact.new{animation:flash 1.6s ease}
+  @keyframes flash{0%{background:var(--brand-tint)}100%{background:transparent}}
+  .slider{width:100%;accent-color:var(--brand);min-height:32px}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+
+  /* scribe */
+  .rec{display:inline-flex;align-items:center;gap:8px}
+  .dot{width:10px;height:10px;border-radius:50%;background:var(--muted)}
+  .dot.on{background:var(--high);animation:pulse 1.2s infinite}
+  @keyframes pulse{50%{opacity:.3}}
+  .transcript{height:300px;overflow:auto;border:1px solid var(--line-2);border-radius:8px;padding:10px;background:var(--bg)}
+  .line{margin:0 0 10px} .line .sp{font-size:12px;font-weight:700;color:var(--muted);display:block}
+  .line .tr{font-size:12px;color:var(--brand-ink);display:block;margin-top:2px}
+  .detect{font-size:12px;font-weight:600;background:var(--brand-tint);color:var(--brand-ink);border-radius:6px;padding:4px 8px;display:inline-block;margin-top:4px}
+  .soap dt{font-weight:700;margin-top:8px} .soap dd{margin:2px 0 0;color:var(--ink-2)}
+
+  /* updates brief */
+  .entry{display:grid;grid-template-columns:88px 1fr auto;gap:10px;padding:10px 0;border-bottom:1px solid var(--line-2)}
+  .entry .d{font-size:13px;color:var(--muted)}
+  .flag{font-size:11px;font-weight:700;color:#fff;background:var(--high);border-radius:6px;padding:2px 8px;height:fit-content}
+
+  .toast{position:fixed;right:20px;bottom:20px;background:var(--ink);color:#fff;padding:12px 16px;border-radius:10px;box-shadow:0 8px 24px rgba(16,24,40,.2);display:none;z-index:50;max-width:360px}
+
+  /* ---------------- patient view ---------------- */
+  .patient{max-width:760px;margin:0 auto;font-size:18px}
+  .patient .card{padding:22px;border-radius:14px}
+  .patient h2{font-size:22px;text-transform:none;letter-spacing:0;color:var(--ink);margin:0 0 10px}
+  .p-head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:16px}
+  .p-head h1{font-size:28px;margin:0;flex:1 1 auto}
+  .p-head select, .p-head .seg{font-size:16px}
+  .p-head select{border:1px solid var(--line);border-radius:10px;padding:8px 12px;min-height:48px;background:var(--surface)}
+  .p-lede{font-size:19px;color:var(--ink-2)}
+  .p-list{padding-left:0;list-style:none;margin:0}
+  .p-list li{display:grid;grid-template-columns:40px 1fr;gap:10px;padding:12px 0;border-bottom:1px solid var(--line-2)}
+  .p-list li:last-child{border-bottom:0}
+  .ico{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--brand-tint);color:var(--brand-ink);font-weight:700}
+  .p-list small{display:block;color:var(--muted);font-size:16px}
+  .term{border-bottom:2px dotted var(--brand);cursor:help}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+  .chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 14px;cursor:pointer;font-size:16px;min-height:44px}
+  .chat{display:flex;flex-direction:column;gap:10px;margin:12px 0}
+  .msg{max-width:85%;padding:12px 14px;border-radius:14px;font-size:17px}
+  .msg.me{align-self:flex-end;background:var(--brand);color:#fff;border-bottom-right-radius:4px}
+  .msg.ai{align-self:flex-start;background:var(--bg);border-bottom-left-radius:4px}
+  .msg .src{display:block;font-size:13px;color:var(--muted);margin-top:6px}
+  .composer{display:flex;gap:8px}
+  .composer input, .composer textarea{flex:1;border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:52px;font-size:17px}
+  .mic{width:52px;min-height:52px;border-radius:12px;border:1px solid var(--line);background:var(--surface);cursor:pointer;display:grid;place-items:center}
+  .mic.on{background:var(--high-tint);border-color:var(--high)}
+  .alert{display:none;border:2px solid var(--high);background:var(--high-tint);border-radius:14px;padding:16px 18px;margin-bottom:16px}
+  .alert strong{display:block;font-size:22px;color:var(--high);margin-bottom:6px}
+  .p-foot{font-size:15px;color:var(--muted);text-align:center;margin-top:20px}
+  .res a{color:var(--brand-ink);font-weight:600}
+  .saved{display:none;font-size:15px;color:var(--low);font-weight:600;margin-top:8px}
+
+  /* icons */
+  .i{display:inline-block;width:18px;height:18px;flex:none;vertical-align:-3px}
+  .i svg{width:100%;height:100%;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block}
+  .hi{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:7px;background:var(--brand-tint);color:var(--brand-ink)}
+  .hi .i{width:16px;height:16px}
+  .hi.red{background:var(--high-tint);color:var(--high)}
+  .tabs button{display:inline-flex;align-items:center;gap:8px}
+  .kv .i{width:15px;height:15px;color:var(--muted);margin-right:4px}
+  .allergy{display:inline-flex;align-items:center;gap:5px}
+  .drv{grid-template-columns:30px 1fr 92px!important}
+  .drv .di{grid-row:1 / span 2;width:30px;height:30px;border-radius:8px;display:grid;place-items:center}
+  .drv.up .di{background:var(--high-tint);color:var(--high)} .drv.down .di{background:var(--low-tint);color:var(--low)}
+  .drv .val{grid-column:2 / 3!important}
+  .drv .bar{grid-column:3!important}
+  .drv .dir .i{width:13px;height:13px;vertical-align:-2px}
+  .sug{grid-template-columns:24px 32px 1fr auto!important}
+  .sug .si{width:32px;height:32px;border-radius:8px;background:var(--bg);color:var(--ink-2);display:grid;place-items:center}
+  .pri{display:inline-flex;align-items:center;gap:4px}
+  .pri .i{width:13px;height:13px}
+  .cite{display:inline-flex!important;align-items:center;gap:4px}
+  .cite .i{width:12px;height:12px}
+  .fact{grid-template-columns:28px auto 1fr!important}
+  .fact .k{white-space:nowrap;align-self:center} .fact .v{text-align:right}
+  .fact .fi{grid-row:1 / span 2;width:28px;height:28px;border-radius:7px;background:var(--bg);color:var(--ink-2);display:grid;place-items:center;align-self:start}
+  .fact q{grid-column:2 / -1!important}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+  .safety b{display:inline-flex;align-items:center;gap:6px}
+  .entry{grid-template-columns:28px 80px 1fr auto!important}
+  .entry .ei{color:var(--muted)}
+  .flag{display:inline-flex;align-items:center;gap:4px}
+  .flag .i{width:12px;height:12px}
+  .patient h2{display:flex;align-items:center;gap:12px}
+  .patient h2 .hi{width:40px;height:40px;border-radius:12px}
+  .patient h2 .hi .i{width:22px;height:22px}
+  .ico .i{width:20px;height:20px}
+  .alert strong{display:flex;align-items:center;gap:10px}
+  .alert strong .i{width:26px;height:26px}
+  .seg button{display:inline-flex;align-items:center;gap:6px}
+  .p-head label{display:inline-flex;align-items:center;gap:6px}
+
+  /* chart tab */
+  .tbl{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+  .tbl th{text-align:left;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;padding:6px 8px;border-bottom:1px solid var(--line)}
+  .tbl td{padding:7px 8px;border-bottom:1px solid var(--line-2);vertical-align:top}
+  .tbl tr:last-child td{border-bottom:0}
+  .tbl td.num{text-align:right;font-weight:650;white-space:nowrap}
+  .tbl td.ref{color:var(--muted);font-size:12px;white-space:nowrap}
+  .tbl tr.abn td{background:#FFFBFA}
+  .fl{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:20px;border-radius:5px;font-size:11px;font-weight:800}
+  .fl.h{color:var(--high);background:var(--high-tint);border:1px solid #FECDCA}
+  .fl.l{color:#175CD3;background:#EFF8FF;border:1px solid #B2DDFF}
+  .tag{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px;white-space:nowrap}
+  .tag .i{width:12px;height:12px}
+  .tag.model{color:var(--brand-ink);background:var(--brand-tint)}
+  .tag.ctx{color:var(--ink-2);background:var(--bg);border:1px solid var(--line)}
+  .tag.warn{color:var(--mid);background:var(--mid-tint)}
+  .pmh{list-style:none;padding:0;margin:0}
+  .pmh li{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid var(--line-2)}
+  .pmh li:last-child{border-bottom:0}
+  .sub{font-size:12px;color:var(--muted)}
+  .kvrow{display:grid;grid-template-columns:120px 1fr;gap:6px 12px;font-size:14px}
+  .kvrow dt{color:var(--muted)} .kvrow dd{margin:0;font-weight:600}
+  .note-src{max-height:640px;overflow:auto;font-size:14px;line-height:1.6;background:var(--bg);border-radius:8px;padding:12px 14px;white-space:pre-wrap}
+  .note-src h4{margin:12px 0 2px;font-size:13px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+  mark.ext{background:#D1F0F2;color:inherit;border-radius:3px;padding:0 2px;box-shadow:inset 0 -2px 0 var(--brand)}
+  mark.neg{background:#FEF0C7;color:inherit;border-radius:3px;padding:0 2px;box-shadow:inset 0 -2px 0 #F79009}
+  .legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--muted);margin-bottom:10px}
+  .spark{width:100%;height:120px}
+
+  /* ===== visual refresh ===== */
+  :root{--bg:#F3F5F8;--line:#E3E7ED;--line-2:#EEF1F4;--r:14px;
+        --shadow:0 1px 2px rgba(16,24,40,.04),0 2px 8px rgba(16,24,40,.05)}
+  body{background:var(--bg)}
+  .top{padding:10px 24px;box-shadow:0 1px 0 var(--line);border-bottom:0}
+  .logo{font-size:17px}
+  .card{border:1px solid var(--line);box-shadow:var(--shadow);padding:18px}
+  .card h2{font-size:14px;text-transform:none;letter-spacing:0;color:var(--ink);font-weight:650;margin-bottom:14px}
+  .card h2 .r{color:var(--muted);font-size:12px;font-weight:500}
+  main{padding:20px 24px 48px}
+  /* tabs as a segmented bar */
+  .tabs{display:inline-flex;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:4px;margin-bottom:18px;box-shadow:var(--shadow)}
+  .tabs button{border-bottom:0;border-radius:9px;min-height:38px;padding:6px 14px;color:var(--ink-2)}
+  .tabs button[aria-selected="true"]{background:var(--brand-tint);color:var(--brand-ink)}
+  /* patient banner */
+  .banner{display:flex;align-items:center;gap:16px;padding:14px 24px;background:linear-gradient(180deg,#FFFFFF, #FAFBFC)}
+  .avatar{width:48px;height:48px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:700;font-size:17px;flex:none}
+  .bn-main{flex:1;min-width:0}
+  .bn-name{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .bn-name h1{font-size:20px;margin:0}
+  .bn-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+  .chip2{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:600;color:var(--ink-2);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+  .chip2 .i{width:14px;height:14px;color:var(--muted)}
+  .chip2.warn{color:var(--mid);background:var(--mid-tint);border-color:#FEDF89} .chip2.warn .i{color:var(--mid)}
+  .chip2.ok{color:var(--low);background:var(--low-tint);border-color:#ABEFC6} .chip2.ok .i{color:var(--low)}
+  .bn-right{text-align:right;font-size:13px;line-height:1.3} .bn-right .sub{display:block}
+  /* risk card accent */
+  #riskCard [hidden]{display:none!important}
+  #riskCard{border-left:5px solid var(--line);position:relative}
+  #riskCard[data-band="high"]{border-left-color:var(--high)}
+  #riskCard[data-band="mid"]{border-left-color:#F79009}
+  #riskCard[data-band="low"]{border-left-color:#12B76A}
+  .prob{font-size:56px;letter-spacing:-1px}
+  .scale{height:14px;border-radius:7px}
+  /* icon array */
+  .people{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;margin-top:16px;max-width:360px}
+  .people svg{width:100%;aspect-ratio:1;fill:#D0D5DD;display:block}
+  .people svg.on{fill:var(--high)}
+  .people-cap{font-size:13px;color:var(--ink-2);margin:8px 0 0}
+  .people-cap b{color:var(--high)}
+  /* care timeline */
+  .tl-card{margin-bottom:16px}
+  .tl{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(128px,1fr);gap:0;overflow-x:auto;padding:4px 2px 8px}
+  .step{position:relative;padding:0 10px 0 0;cursor:pointer;border-radius:10px}
+  .step:focus-visible{outline:3px solid var(--focus)}
+  .step::before{content:"";position:absolute;top:15px;left:30px;right:0;height:3px;background:var(--brand)}
+  .step.pending::before,.step.next::before{background:repeating-linear-gradient(90deg,#D0D5DD 0 6px,transparent 6px 10px)}
+  .step:last-child::before{display:none}
+  .node{position:relative;z-index:1;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--brand);color:#fff;border:3px solid var(--surface);box-shadow:0 0 0 1px var(--brand)}
+  .node .i{width:15px;height:15px}
+  .step.pending .node{background:var(--mid-tint);color:var(--mid);box-shadow:0 0 0 1px #F79009}
+  .step.now .node{background:var(--surface);color:var(--brand);box-shadow:0 0 0 3px var(--brand)}
+  .step.next .node{background:var(--surface);color:var(--muted);box-shadow:0 0 0 1px var(--line);border-style:dashed}
+  .step .tm{font-size:12px;font-weight:700;color:var(--muted);margin-top:8px;font-variant-numeric:tabular-nums}
+  .step .tt{font-weight:650;font-size:14px;margin-top:2px}
+  .step .td{font-size:12.5px;color:var(--muted);margin-top:2px;line-height:1.35}
+  .step.pending .tm{color:var(--mid)} .step.now .tm{color:var(--brand-ink)}
+  .step:hover .tt{color:var(--brand-ink);text-decoration:underline}
+  .window{display:flex;align-items:center;gap:12px;margin-top:12px;font-size:13px;color:var(--ink-2)}
+  .window .wbar{flex:1;height:8px;border-radius:4px;background:var(--line-2);overflow:hidden;max-width:420px}
+  .window .wbar i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),#2BA3AE)}
+  .tl-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+  @media (max-width:900px){.tl-sum{grid-template-columns:1fr}}
+  .sum{border-radius:10px;padding:10px 12px;font-size:13.5px;background:var(--bg)}
+  .sum h3{margin:0 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.5px;display:flex;align-items:center;gap:6px}
+  .sum h3 .i{width:14px;height:14px}
+  .sum.done h3{color:var(--brand-ink)} .sum.pend h3{color:var(--mid)} .sum.sugg h3{color:var(--ink-2)}
+  .sum.pend{background:var(--mid-tint)}
+  /* click to source */
+  [data-src]{cursor:pointer}
+  .fact[data-src]:hover, .drv[data-src]:hover{background:var(--bg)}
+  .fact[data-src], .drv[data-src]{border-radius:8px;transition:background .15s}
+  .srclink{font-size:11px;font-weight:600;color:var(--brand-ink);opacity:0;transition:opacity .15s;margin-left:6px;white-space:nowrap}
+  .fact:hover .srclink,.drv:hover .srclink,.fact:focus-visible .srclink,.drv:focus-visible .srclink{opacity:1}
+  mark.pulse{animation:markPulse 2s ease}
+  @keyframes markPulse{0%,60%{box-shadow:0 0 0 4px rgba(46,144,250,.55),inset 0 -2px 0 var(--brand);background:#B2DDFF}100%{}}
+  /* patient view polish */
+  .p-hero{background:linear-gradient(160deg,#E6F3F4 0%,#FFFFFF 70%);border-color:#B3DDE1}
+  .patient .card{box-shadow:var(--shadow)}
+  .patient .card h2{font-size:22px;font-weight:700;margin-bottom:12px}
+
+  /* compact timeline */
+  .tl-card{padding:14px 16px}
+  .tl-card h2{margin-bottom:10px}
+  .tl{grid-auto-columns:minmax(112px,1fr);padding:2px 2px 4px}
+  .step{padding-right:8px}
+  .step::before{top:11px;left:24px;height:2px}
+  .node{width:24px;height:24px;border-width:2px}
+  .node .i{width:12px;height:12px}
+  .step.now .node{box-shadow:0 0 0 2px var(--brand)}
+  .step .tm{font-size:11px;margin-top:6px}
+  .step .tt{font-size:13px;margin-top:1px}
+  .step .td{font-size:11.5px;line-height:1.3}
+  .window{margin-top:8px;font-size:12px;gap:10px}
+  .window .wbar{height:6px}
+  .tl-sum{margin-top:10px;gap:8px}
+  .sum{padding:7px 10px;font-size:12.5px;line-height:1.35}
+  .sum h3{font-size:11px;margin-bottom:2px}
+
+  /* ===== physician view: clinical density ===== */
+  #physician{font-size:14px}
+  #physician .card{padding:14px 16px;border-radius:10px;box-shadow:none}
+  #physician .card + .card{margin-top:12px}
+  #physician .grid{gap:12px}
+  #physician .card h2{font-size:13px;font-weight:700;margin-bottom:10px;color:var(--ink-2)}
+  #physician .hi{width:22px;height:22px;border-radius:6px;background:transparent;color:var(--muted)}
+  #physician .hi .i{width:16px;height:16px}
+  #physician main{padding:14px 20px 40px}
+  #physician .tabs{box-shadow:none;margin-bottom:12px}
+  #physician .banner{padding:10px 20px;background:var(--surface)}
+  #physician .avatar{width:40px;height:40px;font-size:15px}
+  #physician .bn-name h1{font-size:18px}
+  #physician .chip2{font-size:12px;padding:2px 8px}
+  .prob{font-size:44px;letter-spacing:-.5px}
+  .risk-top{gap:12px}
+  #physician .drv{padding:6px 0}
+  #physician .sug{padding:10px 0}
+  #physician .sug .t{font-size:14px}
+  #physician .fact{padding:6px 0}
+  #physician .disclaim{font-size:12.5px;padding:6px 10px}
+  /* probability tooltip */
+  .prob-wrap{position:relative;display:inline-flex;align-items:flex-start;gap:4px;cursor:help;border-radius:8px}
+  .prob-info{width:16px;height:16px;color:var(--muted);margin-top:6px}
+  .tip{position:absolute;left:0;top:calc(100% + 8px);z-index:30;width:280px;background:var(--ink);color:#fff;font-size:13px;line-height:1.45;padding:10px 12px;border-radius:8px;box-shadow:0 8px 24px rgba(16,24,40,.25);opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .12s,transform .12s}
+  .tip::before{content:"";position:absolute;top:-5px;left:22px;width:10px;height:10px;background:var(--ink);transform:rotate(45deg)}
+  .tip span{color:#D0D5DD;font-size:12px}
+  .prob-wrap:hover .tip,.prob-wrap:focus-visible .tip,.prob-wrap:focus .tip{opacity:1;visibility:visible;transform:none}
+
+  /* Dil-agent brand */
+  .logo{gap:10px}
+  .logo .dil-heart{width:30px;height:30px}
+  .wm{font-size:21px;font-weight:800;letter-spacing:-.6px;color:var(--ink);line-height:1}
+  .p-meta{font-size:15px;color:var(--muted);margin:-8px 0 16px}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.3-8.8-8.8C1.8 7.8 4 4.5 7.3 4.5c1.9 0 3.1.9 4.7 2.8 1.6-1.9 2.8-2.8 4.7-2.8 3.3 0 5.5 3.3 4.1 6.7C19 15.7 12 20 12 20z"/></symbol>
+<symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 12h4l2-5 4 10 2.5-6 1.5 1h6"/></symbol>
+<symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5.2 9.1A2 2 0 0 0 6.5 21h11a2 2 0 0 0 1.7-2.9L14 9V3M7.5 15h9"/></symbol>
+<symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3s6 6.4 6 11a6 6 0 0 1-12 0c0-4.6 6-11 6-11z"/></symbol>
+<symbol id="i-steth" viewBox="0 0 24 24"><path d="M6 3v5a4 4 0 0 0 8 0V3M10 12v2.5a5 5 0 0 0 10 0V13"/><circle cx="20" cy="11" r="2"/></symbol>
+<symbol id="i-clip" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><rect x="9" y="2" width="6" height="4" rx="1"/><path d="M9 13l2 2 4-4"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><circle cx="10" cy="8" r="4"/><path d="M3 21a7 7 0 0 1 13.5-2.6M19 14v6M16 17h6"/></symbol>
+<symbol id="i-pill" viewBox="0 0 24 24"><path d="M10.6 3.6a5 5 0 0 1 7.1 7.1l-7 7a5 5 0 0 1-7.1-7.1z"/><path d="M7.1 7.1l7.1 7.1"/></symbol>
+<symbol id="i-echo" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M6 11h3l1.5-3 2 6 1.5-3H18"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9L2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2 2 2 0 0 0 2 2h14"/></symbol>
+<symbol id="i-chip" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="10" y="10" width="4" height="4"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></symbol>
+<symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+<symbol id="i-msg" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.7 7.1L4 20.5l1.4-5A8 8 0 1 1 21 12z"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 15l.7 1.8 1.8.7-1.8.7L19 20l-.7-1.8-1.8-.7 1.8-.7z"/></symbol>
+<symbol id="i-gauge" viewBox="0 0 24 24"><path d="M3.5 17a9 9 0 1 1 17 0"/><path d="M12 16l4.5-5.5"/><circle cx="12" cy="16" r="1.2"/></symbol>
+<symbol id="i-bars" viewBox="0 0 24 24"><path d="M4 6h10M4 12h16M4 18h7"/></symbol>
+<symbol id="i-bed" viewBox="0 0 24 24"><path d="M3 18V6M3 13h18v5M21 13a3 3 0 0 0-3-3h-7v3"/><circle cx="7" cy="10" r="2"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+<symbol id="i-inbox" viewBox="0 0 24 24"><path d="M3 13l3-8h12l3 8v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 13h5l1 3h6l1-3h5"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18"/></symbol>
+<symbol id="i-hosp" viewBox="0 0 24 24"><path d="M4 21V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v16M2 21h20M12 7v6M9 10h6M10 21v-4h4v4"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 9v12h14V9M10 21v-6h4v6"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></symbol>
+<symbol id="i-wind" viewBox="0 0 24 24"><path d="M3 8h11a3 3 0 1 0-3-3M3 12h16a3 3 0 1 1-3 3M3 16h7"/></symbol>
+<symbol id="i-thermo" viewBox="0 0 24 24"><path d="M14 14.8V5a2 2 0 0 0-4 0v9.8a4 4 0 1 0 4 0z"/></symbol>
+<symbol id="i-route" viewBox="0 0 24 24"><path d="M3 6l2 2 3-3M3 13l2 2 3-3M11 7h10M11 14h10M11 20h10"/></symbol>
+<symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.7M12 17h.01"/></symbol>
+<symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+<symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></symbol>
+<symbol id="i-pfill" viewBox="0 0 24 24"><circle cx="12" cy="6.5" r="4.5"/><path d="M3.5 22c0-5 3.8-9 8.5-9s8.5 4 8.5 9z"/></symbol>
+<symbol id="i-sign" viewBox="0 0 24 24"><path d="M4 20h16M6 16l9-9 3 3-9 9H6z"/></symbol>
+</defs></svg>
+
+<header class="top">
+  <div class="logo" role="img" aria-label="Dil-agent">
+    <img class="dil-heart" src="dil-heart.svg" width="32" height="32" alt="">
+    <span class="wm">Dil-agent</span>
+  </div>
+  <div class="seg" role="group" aria-label="Choose view">
+    <button id="vPhys" aria-pressed="true"><span class="i" data-i="steth"></span>Physician</button>
+    <button id="vPat" aria-pressed="false"><span class="i" data-i="user"></span>Patient</button>
+  </div>
+  <span class="who" id="who">Dr. A. Rao · Emergency</span>
+</header>
+
+<!-- ======================= PHYSICIAN VIEW ======================= -->
+<div id="physician">
+  <section class="banner" aria-label="Patient">
+    <div class="avatar" aria-hidden="true">RS</div>
+    <div class="bn-main">
+      <div class="bn-name"><h1>Shah, R.</h1><span class="kv">64 y · Male · MRN <b>0412-8836</b></span></div>
+      <div class="bn-chips">
+        <span class="chip2"><span class="i" data-i="bed"></span>ED · Bed 12</span>
+        <span class="chip2"><span class="i" data-i="clock"></span>Arrived 3 h 10 min ago</span>
+        <span class="chip2"><span class="i" data-i="wind"></span>Shortness of breath, diaphoresis</span>
+        <span class="chip2 warn"><span class="i" data-i="drop"></span>Type 2 diabetes</span>
+        <span class="chip2 warn"><span class="i" data-i="flask"></span>CKD G3b · eGFR 34</span>
+        <span class="chip2 ok"><span class="i" data-i="shield"></span>No known drug allergies</span>
+      </div>
+    </div>
+    <div class="bn-right"><span class="sub">Attending</span><b>Dr. A. Rao</b></div>
+  </section>
+
+  <main>
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-tab="t-overview"><span class="i" data-i="grid"></span>Overview</button>
+      <button role="tab" aria-selected="false" data-tab="t-chart"><span class="i" data-i="clip"></span>Patient chart</button>
+      <button role="tab" aria-selected="false" data-tab="t-scribe"><span class="i" data-i="mic"></span>Visit notes · Scribe</button>
+      <button role="tab" aria-selected="false" data-tab="t-since"><span class="i" data-i="inbox"></span>Since last visit <span class="count" aria-label="1 urgent">1</span></button>
+    </div>
+
+    <!-- Overview -->
+    <div id="t-overview" role="tabpanel">
+      <section class="card tl-card" aria-labelledby="tlH">
+        <h2 id="tlH"><span class="hi"><span class="i" data-i="route"></span></span>Care so far <span class="r">tap a step to see it in the note</span></h2>
+        <div class="tl" id="timeline" role="list"></div>
+        <div class="window"><span><span class="i" data-i="clock"></span> <b>3 h 10 min</b> of the 6 h observation window</span><span class="wbar"><i style="width:53%"></i></span></div>
+        <div class="tl-sum" id="tlSum"></div>
+      </section>
+      <div class="grid">
+        <!-- column 1: risk -->
+        <div>
+          <section class="card" id="riskCard" aria-labelledby="riskH">
+            <h2 id="riskH"><span class="hi"><span class="i" data-i="gauge"></span></span>Probability of acute MI <span class="whatif-tag" id="whatifTag">What-if</span> <span class="tag warn" id="srcTag" title="">Connecting…</span></h2>
+            <div class="risk-top">
+              <div class="prob-wrap" tabindex="0" aria-describedby="probTip"><div class="prob" id="prob">—</div><span class="i prob-info" data-i="info"></span><div class="tip" role="tooltip" id="probTip"></div></div>
+              <div>
+                <div class="band high" id="band"><span aria-hidden="true"></span><span id="bandText">Checking model</span></div>
+                <div class="range" id="range"></div>
+              </div>
+            </div>
+            <div class="scale" aria-hidden="true">
+              <div class="ci" id="ci"></div>
+              <div class="pin" id="pin"></div>
+              <span class="tick" style="left:0;transform:none">rule-out 3%</span>
+              <span class="tick" style="left:40%">rule-in 40%</span>
+            </div>
+            <div class="scale-legend"><span>0%</span><span>100%</span></div>
+            <div class="meta">Uses data from the first 6 h after presentation. Logistic model trained on GEMINI-Vital. Validation AUROC <b id="mAuroc">—</b> · Brier <b id="mBrier">—</b>. Thresholds set on validation: rule-out keeps ≥98% sensitivity, rule-in ≥95% specificity.</div>
+          </section>
+
+          <section class="card" aria-labelledby="drvH">
+            <h2 id="drvH"><span class="hi"><span class="i" data-i="bars"></span></span>Why this estimate <span class="r">vs. average ED patient</span></h2>
+            <div id="drivers"></div>
+            <div class="missing"><b>Not in chart, so filled with typical values:</b> income quintile. <br><b>Would most change the estimate:</b> <span id="mostChange">repeat hs-troponin (pending)</span></div>
+          </section>
+        </div>
+
+        <!-- column 2: copilot -->
+        <div>
+          <section class="card" aria-labelledby="sugH">
+            <h2 id="sugH"><span class="hi"><span class="i" data-i="clip"></span></span>Suggested next steps <span class="r"><button class="btn" id="copyPlan" style="min-height:32px;padding:4px 10px"><span class="i" data-i="copy"></span>Copy to note</button></span></h2>
+            <div class="disclaim"><span class="i" data-i="info"></span> Decision support only. Each suggestion links to its source; please verify before acting. You decide.</div>
+
+            <div class="sug">
+              <input type="checkbox" id="s1" aria-labelledby="s1t"><span class="si" aria-hidden="true"><span class="i" data-i="flask"></span></span>
+              <div><div class="t" id="s1t">Repeat hs-troponin and 12-lead ECG</div>
+                <div class="why">Rising or falling troponin together with ischemic ECG changes supports acute MI. No prior ECG on file to compare.</div>
+                <span class="cite" title="Model output: top driver is troponin"><span class="i" data-i="chip"></span>Model</span><span class="cite" title="CCS Classification of Acute MI (CCS-AMI)"><span class="i" data-i="book"></span>CCS-AMI</span></div>
+              <span class="pri now"><span class="i" data-i="clock"></span>Now</span>
+            </div>
+            <div class="sug">
+              <input type="checkbox" id="s2" aria-labelledby="s2t"><span class="si" aria-hidden="true"><span class="i" data-i="doc"></span></span>
+              <div><div class="t" id="s2t">Cardiology consult: possible NSTEMI pathway</div>
+                <div class="why">No ST elevation; T-wave inversion with Q waves. Atypical presentation (no chest pain, diabetes).</div>
+                <span class="cite" title="2019 CCS/CAIC STEMI focused update (excludes STEMI pathway)"><span class="i" data-i="book"></span>CCS/CAIC 2019</span><span class="cite" title="Model output"><span class="i" data-i="chip"></span>Model</span></div>
+              <span class="pri now"><span class="i" data-i="clock"></span>Now</span>
+            </div>
+            <div class="sug">
+              <input type="checkbox" id="s3" aria-labelledby="s3t"><span class="si" aria-hidden="true"><span class="i" data-i="pill"></span></span>
+              <div><div class="t" id="s3t">Review antiplatelet therapy (already on ASA 81 mg)</div>
+                <div class="why">Consider guideline-directed antiplatelet therapy if MI confirmed; weigh bleeding risk.</div>
+                <span class="cite" title="CCS/CAIC 2023 focused update on antiplatelet therapy"><span class="i" data-i="book"></span>CCS/CAIC 2023</span></div>
+              <span class="pri soon"><span class="i" data-i="cal"></span>Soon</span>
+            </div>
+            <div class="sug">
+              <input type="checkbox" id="s4" aria-labelledby="s4t"><span class="si" aria-hidden="true"><span class="i" data-i="echo"></span></span>
+              <div><div class="t" id="s4t">Echocardiogram</div>
+                <div class="why">Elevated NT-proBNP and mild pulmonary congestion; assess wall motion and function.</div>
+                <span class="cite" title="Chart: NT-proBNP 1,240 ng/L; chest X-ray"><span class="i" data-i="file"></span>Chart</span></div>
+              <span class="pri soon"><span class="i" data-i="cal"></span>Soon</span>
+            </div>
+
+            <div class="safety" role="note">
+              <b><span class="i" data-i="alert"></span>Safety checks</b>
+              <ul style="margin:6px 0 0;padding-left:18px;font-size:14px">
+                <li>eGFR 34: review metformin and contrast precautions before angiography. <span class="cite" title="Chart: eGFR 34 mL/min/1.73 m²"><span class="i" data-i="file"></span>Chart</span></li>
+                <li>Check renal dosing for any anticoagulant started. <span class="cite" title="CCS/CAIC 2023"><span class="i" data-i="book"></span>CCS/CAIC 2023</span></li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="card" aria-labelledby="askH">
+            <h2 id="askH"><span class="hi"><span class="i" data-i="spark"></span></span>Ask the copilot</h2>
+            <div class="chips" style="font-size:14px">
+              <button class="chip" style="font-size:14px;min-height:36px;padding:4px 12px" data-q="Why is risk high without chest pain?">Why high without chest pain?</button>
+              <button class="chip" style="font-size:14px;min-height:36px;padding:4px 12px" data-q="What if repeat troponin is flat?">What if troponin is flat?</button>
+            </div>
+            <div class="ask">
+              <input id="askIn" placeholder="Ask about this patient, e.g. “What would lower this estimate?”" aria-label="Question for the copilot">
+              <button class="btn primary" id="askBtn"><span class="i" data-i="send"></span>Ask</button>
+            </div>
+            <div class="answer" id="answer" aria-live="polite"></div>
+          </section>
+        </div>
+
+        <!-- column 3: evidence + what-if -->
+        <div class="col3">
+          <section class="card" aria-labelledby="evH">
+            <h2 id="evH"><span class="hi"><span class="i" data-i="file"></span></span>From the chart <span class="r">extracted with quotes</span></h2>
+            <div class="fact" id="factTrop" data-src="src-trop0" tabindex="0" role="button" title="Show in admission note"><span class="fi" aria-hidden="true"><span class="i" data-i="drop"></span></span><span class="k">hs-Troponin I<span class="srclink">View in note →</span></span><span class="v" id="tropVal">185 ng/L (0 h)</span><q id="tropQ">High-sensitivity troponin I 185 ng/L</q></div>
+            <div class="fact" data-src="src-ecg" tabindex="0" role="button" title="Show in admission note"><span class="fi" aria-hidden="true"><span class="i" data-i="wave"></span></span><span class="k">ECG<span class="srclink">View in note →</span></span><span class="v">Sinus · T inv · Q waves · no STE</span><q>T-wave inversions and pathological Q waves. No ST-segment elevation.</q></div>
+            <div class="fact" data-src="src-creat" tabindex="0" role="button" title="Show in admission note"><span class="fi" aria-hidden="true"><span class="i" data-i="flask"></span></span><span class="k">Creatinine / eGFR<span class="srclink">View in note →</span></span><span class="v">186 µmol/L · 34</span><q>Estimated GFR 34 mL/min/1.73 m²</q></div>
+            <div class="fact" data-src="src-bnp" tabindex="0" role="button" title="Show in admission note"><span class="fi" aria-hidden="true"><span class="i" data-i="flask"></span></span><span class="k">NT-proBNP<span class="srclink">View in note →</span></span><span class="v">1,240 ng/L</span><q>NT-proBNP 1,240 ng/L</q></div>
+            <div class="fact" data-src="src-vitals" tabindex="0" role="button" title="Show in admission note"><span class="fi" aria-hidden="true"><span class="i" data-i="heart"></span></span><span class="k">Vitals<span class="srclink">View in note →</span></span><span class="v">BP 148/92 · HR 98 · SpO₂ 94%</span><q>Heart rate 98 beats/min</q></div>
+            <div class="fact" data-src="src-pmh" tabindex="0" role="button" title="Show in admission note"><span class="fi" aria-hidden="true"><span class="i" data-i="clip"></span></span><span class="k">History<span class="srclink">View in note →</span></span><span class="v">T2DM · CKD G3b · HTN · PAD</span><q>Type 2 diabetes mellitus, diagnosed 15 years ago</q></div>
+            <div class="fact" data-src="src-sym" tabindex="0" role="button" title="Show in admission note"><span class="fi" aria-hidden="true"><span class="i" data-i="wind"></span></span><span class="k">Symptoms<span class="srclink">View in note →</span></span><span class="v">Dyspnea, diaphoresis, nausea</span><q>denies chest pain or pressure</q></div>
+          </section>
+
+          <section class="card" aria-labelledby="wiH">
+            <h2 id="wiH"><span class="hi"><span class="i" data-i="sliders"></span></span>What if… <span class="r"><button class="btn" id="resetWI" style="min-height:32px;padding:4px 10px"><span class="i" data-i="reset"></span>Reset</button></span></h2>
+            <div class="row"><label for="wi">Peak hs-troponin I</label><b id="wiVal">185 ng/L</b></div>
+            <input type="range" class="slider" id="wi" min="2" max="1000" step="1" value="185" aria-describedby="wiHelp">
+            <div id="wiHelp" style="font-size:12px;color:var(--muted)">Re-scores with the exported model locally. Nothing is saved to the chart.</div>
+          </section>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- Patient chart -->
+    <div id="t-chart" role="tabpanel" hidden>
+      <div class="legend">
+        <span><span class="tag model" title="Used by the prediction model"><span class="i" data-i="chip"></span>Model input</span> = used by the prediction model</span>
+        <span><span class="tag ctx" title="Shown for context and guideline checks; not a model input"><span class="i" data-i="book"></span>Context</span> = shown for context and guideline checks</span>
+        <span><span class="fl h">H</span> <span class="fl l">L</span> outside reference range</span>
+        <span>* troponin cut-off is assay-specific</span>
+      </div>
+      <div class="grid">
+        <div>
+          <section class="card">
+            <h2><span class="hi"><span class="i" data-i="user"></span></span>Patient</h2>
+            <dl class="kvrow">
+              <dt>Name</dt><dd>Shah, R.</dd>
+              <dt>Age / sex</dt><dd>64 · Male <span class="tag model" title="Used by the prediction model"><span class="i" data-i="chip"></span>Model input</span></dd>
+              <dt>Presented</dt><dd>Shortness of breath, diaphoresis · 3 h ago</dd>
+              <dt>Location</dt><dd>ED · Bed 12</dd>
+              <dt>Allergies</dt><dd style="color:var(--low)">No known drug allergies</dd>
+              <dt>Weight / BMI</dt><dd>94 kg · 32.5 kg/m² <span class="tag ctx" title="Shown for context and guideline checks; not a model input"><span class="i" data-i="book"></span>Context</span></dd>
+            </dl>
+          </section>
+          <section class="card">
+            <h2><span class="hi"><span class="i" data-i="clip"></span></span>Past medical history</h2>
+            <ul class="pmh"><li><span>Type 2 diabetes mellitus (15 y)</span><span class="tag model" title="Used by the prediction model"><span class="i" data-i="chip"></span>Model input</span></li><li><span>Chronic kidney disease, G3b</span><span class="tag model" title="Used by the prediction model"><span class="i" data-i="chip"></span>Model input</span></li><li><span>Hypertension</span><span class="tag model" title="Used by the prediction model"><span class="i" data-i="chip"></span>Model input</span></li><li><span>Dyslipidemia</span><span class="tag model" title="Used by the prediction model"><span class="i" data-i="chip"></span>Model input</span></li><li><span>Peripheral arterial disease</span><span class="tag model" title="Used by the prediction model"><span class="i" data-i="chip"></span>Model input</span></li><li><span>Obesity</span><span class="tag model" title="Used by the prediction model"><span class="i" data-i="chip"></span>Model input</span></li><li><span>Obstructive sleep apnea (CPAP)</span><span class="tag model" title="Used by the prediction model"><span class="i" data-i="chip"></span>Model input</span></li><li><span>GERD</span><span class="tag model" title="Used by the prediction model"><span class="i" data-i="chip"></span>Model input</span></li></ul>
+          </section>
+          <section class="card">
+            <h2><span class="hi"><span class="i" data-i="pill"></span></span>Home medications <span class="r"><span class="tag ctx" title="Shown for context and guideline checks; not a model input"><span class="i" data-i="book"></span>Context</span></span></h2>
+            <table class="tbl"><tbody><tr><td><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>Perindopril 4 mg PO daily</b></div><div class="sub">ACE inhibitor</div></td></tr><tr><td><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>Amlodipine 10 mg PO daily</b></div><div class="sub">Calcium channel blocker</div></td></tr><tr><td><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>Bisoprolol 5 mg PO daily</b></div><div class="sub">Beta blocker</div></td></tr><tr><td><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>Indapamide 1.25 mg PO daily</b></div><div class="sub">Diuretic</div></td></tr><tr><td><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>Metformin 500 mg PO BID</b><span class="tag warn"><span class="i" data-i="alert"></span>eGFR 34: review before contrast</span></div><div class="sub">Diabetes</div></td></tr><tr><td><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>Empagliflozin 10 mg PO daily</b></div><div class="sub">Diabetes (SGLT2i)</div></td></tr><tr><td><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>Semaglutide 1 mg SC weekly</b></div><div class="sub">Diabetes (GLP-1 RA)</div></td></tr><tr><td><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>Insulin glargine 24 units SC nightly</b></div><div class="sub">Diabetes (basal insulin)</div></td></tr><tr><td><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>Atorvastatin 40 mg PO nightly</b></div><div class="sub">Statin</div></td></tr><tr><td><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>Acetylsalicylic acid 81 mg PO daily</b><span class="tag ctx"><span class="i" data-i="pill"></span>already on ASA</span></div><div class="sub">Antiplatelet</div></td></tr><tr><td><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>Pantoprazole 40 mg PO daily</b></div><div class="sub">PPI</div></td></tr></tbody></table>
+          </section>
+          <section class="card">
+            <h2><span class="hi"><span class="i" data-i="home"></span></span>Social &amp; family history <span class="r"><span class="tag ctx" title="Shown for context and guideline checks; not a model input"><span class="i" data-i="book"></span>Context</span></span></h2>
+            <dl class="kvrow">
+              <dt>Smoking</dt><dd>Former, 30 pack-years, quit 5 y ago</dd>
+              <dt>Alcohol</dt><dd>Occasional</dd>
+              <dt>Living</dt><dd>With wife, independent</dd>
+              <dt>Family</dt><dd style="color:var(--high)">Father: MI at 58</dd>
+            </dl>
+          </section>
+        </div>
+
+        <div>
+          <section class="card">
+            <h2><span class="hi"><span class="i" data-i="drop"></span></span>Troponin trend <span class="r"><span class="tag model" title="Used by the prediction model"><span class="i" data-i="chip"></span>Model input</span></span></h2>
+            <svg class="spark" viewBox="0 0 320 120" role="img" aria-label="hs-troponin I rose from 185 ng/L at 0 hours to 342 ng/L at 3 hours; cut-off 26 ng/L">
+              <line x1="30" y1="104" x2="310" y2="104" stroke="#EAECF0"/>
+              <line x1="30" y1="96" x2="310" y2="96" stroke="#12B76A" stroke-dasharray="4 4"/>
+              <text x="306" y="92" text-anchor="end" font-size="10" fill="#067647">cut-off 26</text>
+              <polyline points="60,62 280,18" fill="none" stroke="#B42318" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="60" cy="62" r="5" fill="#B42318"/><circle cx="280" cy="18" r="5" fill="#B42318"/>
+              <text x="60" y="80" text-anchor="middle" font-size="12" font-weight="700" fill="#101828">185</text>
+              <text x="280" y="38" text-anchor="middle" font-size="12" font-weight="700" fill="#101828">342</text>
+              <text x="60" y="118" text-anchor="middle" font-size="11" fill="#667085">0 h</text>
+              <text x="280" y="118" text-anchor="middle" font-size="11" fill="#667085">3 h</text>
+            </svg>
+            <div class="sub">Change +157 ng/L (×1.85) in 3 h. Both values above the cut-off.</div>
+          </section>
+          <section class="card">
+            <h2><span class="hi"><span class="i" data-i="heart"></span></span>Vitals <span class="r"><span class="tag model" title="Used by the prediction model"><span class="i" data-i="chip"></span>Model input</span></span></h2>
+            <table class="tbl"><thead><tr><th>Measure</th><th style="text-align:right">Value</th><th>Unit</th><th>Ref</th><th></th><th>Time</th></tr></thead><tbody><tr class="abn"><td>Blood pressure</td><td class="num">148/92</td><td class="ref">mmHg</td><td class="ref">&lt;140/90</td><td><span class="fl h" aria-label="high">H</span></td><td class="ref">0 h</td></tr><tr class=""><td>Heart rate</td><td class="num">98</td><td class="ref">bpm</td><td class="ref">60–100</td><td></td><td class="ref">0 h</td></tr><tr class="abn"><td>Respiratory rate</td><td class="num">24</td><td class="ref">/min</td><td class="ref">12–20</td><td><span class="fl h" aria-label="high">H</span></td><td class="ref">0 h</td></tr><tr class=""><td>Temperature</td><td class="num">36.5</td><td class="ref">°C</td><td class="ref">36.1–37.8</td><td></td><td class="ref">0 h</td></tr><tr class="abn"><td>SpO₂ (room air)</td><td class="num">94</td><td class="ref">%</td><td class="ref">≥95</td><td><span class="fl l" aria-label="low">L</span></td><td class="ref">0 h</td></tr></tbody></table>
+          </section>
+          <section class="card">
+            <h2><span class="hi"><span class="i" data-i="flask"></span></span>Labs <span class="r"><span class="tag model" title="Used by the prediction model"><span class="i" data-i="chip"></span>Model input</span></span></h2>
+            <table class="tbl"><thead><tr><th>Test</th><th style="text-align:right">Value</th><th>Unit</th><th>Ref</th><th></th><th>Time</th></tr></thead><tbody><tr class="abn"><td>hs-Troponin I</td><td class="num">185</td><td class="ref">ng/L</td><td class="ref">&lt;26*</td><td><span class="fl h" aria-label="high">H</span></td><td class="ref">0 h</td></tr><tr class="abn"><td>hs-Troponin I (repeat)</td><td class="num">342</td><td class="ref">ng/L</td><td class="ref">&lt;26*</td><td><span class="fl h" aria-label="high">H</span></td><td class="ref">3 h</td></tr><tr class="abn"><td>NT-proBNP</td><td class="num">1,240</td><td class="ref">ng/L</td><td class="ref">&lt;125</td><td><span class="fl h" aria-label="high">H</span></td><td class="ref">0 h</td></tr><tr class="abn"><td>Creatinine</td><td class="num">186</td><td class="ref">µmol/L</td><td class="ref">60–110</td><td><span class="fl h" aria-label="high">H</span></td><td class="ref">0 h</td></tr><tr class="abn"><td>eGFR</td><td class="num">34</td><td class="ref">mL/min/1.73m²</td><td class="ref">&gt;60</td><td><span class="fl l" aria-label="low">L</span></td><td class="ref">0 h</td></tr><tr class="abn"><td>Urea</td><td class="num">13.8</td><td class="ref">mmol/L</td><td class="ref">2.5–7.1</td><td><span class="fl h" aria-label="high">H</span></td><td class="ref">0 h</td></tr><tr class="abn"><td>Glucose (random)</td><td class="num">12.4</td><td class="ref">mmol/L</td><td class="ref">&lt;11.1</td><td><span class="fl h" aria-label="high">H</span></td><td class="ref">0 h</td></tr><tr class="abn"><td>Hemoglobin</td><td class="num">118</td><td class="ref">g/L</td><td class="ref">135–175</td><td><span class="fl l" aria-label="low">L</span></td><td class="ref">0 h</td></tr><tr class="abn"><td>AST</td><td class="num">46</td><td class="ref">U/L</td><td class="ref">&lt;40</td><td><span class="fl h" aria-label="high">H</span></td><td class="ref">0 h</td></tr><tr class=""><td>WBC</td><td class="num">10.8</td><td class="ref">×10⁹/L</td><td class="ref">4.0–11.0</td><td></td><td class="ref">0 h</td></tr><tr class=""><td>Platelets</td><td class="num">264</td><td class="ref">×10⁹/L</td><td class="ref">150–400</td><td></td><td class="ref">0 h</td></tr><tr class=""><td>Sodium</td><td class="num">136</td><td class="ref">mmol/L</td><td class="ref">135–145</td><td></td><td class="ref">0 h</td></tr><tr class=""><td>Potassium</td><td class="num">4.8</td><td class="ref">mmol/L</td><td class="ref">3.5–5.0</td><td></td><td class="ref">0 h</td></tr><tr class=""><td>Chloride</td><td class="num">103</td><td class="ref">mmol/L</td><td class="ref">98–107</td><td></td><td class="ref">0 h</td></tr><tr class=""><td>Bicarbonate</td><td class="num">22</td><td class="ref">mmol/L</td><td class="ref">22–29</td><td></td><td class="ref">0 h</td></tr><tr class=""><td>Magnesium</td><td class="num">0.82</td><td class="ref">mmol/L</td><td class="ref">0.70–1.00</td><td></td><td class="ref">0 h</td></tr><tr class=""><td>Calcium</td><td class="num">2.28</td><td class="ref">mmol/L</td><td class="ref">2.10–2.55</td><td></td><td class="ref">0 h</td></tr><tr class=""><td>Albumin</td><td class="num">38</td><td class="ref">g/L</td><td class="ref">35–50</td><td></td><td class="ref">0 h</td></tr><tr class=""><td>ALT</td><td class="num">32</td><td class="ref">U/L</td><td class="ref">&lt;40</td><td></td><td class="ref">0 h</td></tr><tr class=""><td>Lactate</td><td class="num">1.8</td><td class="ref">mmol/L</td><td class="ref">0.5–2.2</td><td></td><td class="ref">0 h</td></tr></tbody></table>
+          </section>
+          <section class="card">
+            <h2><span class="hi"><span class="i" data-i="wave"></span></span>ECG &amp; imaging</h2>
+            <dl class="kvrow">
+              <dt>ECG <span class="tag model" title="Used by the prediction model"><span class="i" data-i="chip"></span>Model input</span></dt><dd>Sinus rhythm 96 bpm · T-wave inversion · pathological Q waves · no ST elevation · no prior ECG</dd>
+              <dt>Chest X-ray <span class="tag ctx" title="Shown for context and guideline checks; not a model input"><span class="i" data-i="book"></span>Context</span></dt><dd>Mild pulmonary vascular congestion; no consolidation or effusion</dd>
+            </dl>
+          </section>
+        </div>
+
+        <div class="col3">
+          <section class="card">
+            <h2><span class="hi"><span class="i" data-i="file"></span></span>Admission note <span class="r"><button class="btn" id="extractBtn" style="min-height:32px;padding:4px 10px"><span class="i" data-i="chip"></span>Extract with Cohere</button></span></h2>
+            <div class="legend"><span><mark class="ext">teal</mark> extracted for the model</span><span><mark class="neg">amber</mark> negated finding</span></div>
+            <div id="extractOut" style="display:none;font-size:13px;color:var(--ink-2);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin-bottom:10px"></div>
+            <div class="note-src" id="noteSrc"><h4>History of presenting illness</h4>Mr. Shah is a 64-year-old man presenting with acute onset of <mark id="src-arrive" class="ext">shortness of breath</mark> and <mark class="ext">profuse sweating</mark> that began approximately 3 hours prior to presentation while <mark class="ext">walking to his car</mark>. He reports associated <mark class="ext">nausea</mark> and <mark class="ext">lightheadedness</mark> but <mark id="src-sym" class="neg">denies chest pain or pressure</mark>. Over the preceding week, he has experienced increasing <mark class="ext">fatigue</mark> and <mark class="ext">exertional dyspnea</mark>.
+
+He <mark class="neg">denies fever, cough, orthopnea, leg swelling</mark>, or recent infectious symptoms. He has <mark class="neg">no known history of myocardial infarction or coronary revascularization</mark>.
+<h4>Past medical history</h4><mark id="src-pmh" class="ext">Type 2 diabetes mellitus</mark>, diagnosed 15 years ago · <mark class="ext">Chronic kidney disease, stage G3b</mark> (baseline creatinine 160–180 µmol/L) · <mark class="ext">Hypertension</mark> · <mark class="ext">Dyslipidemia</mark> · <mark class="ext">Peripheral arterial disease</mark> · <mark class="ext">Obesity</mark> · <mark class="ext">Obstructive sleep apnea</mark> on CPAP · <mark class="ext">Gastroesophageal reflux disease</mark>
+<h4>Social and family history</h4>Former smoker, 30 pack-years, quit 5 years ago. Occasional alcohol. Father died of myocardial infarction at age 58.
+<h4>Vitals</h4><mark id="src-bp" class="ext">BP 148/92</mark> · <mark id="src-vitals" class="ext">HR 98</mark> · <mark class="ext">RR 24</mark> · <mark id="src-temp" class="ext">T 36.5 °C</mark> · <mark class="ext">SpO₂ 94% RA</mark> · Weight 94 kg · BMI 32.5
+<h4>Labs</h4><mark id="src-trop0" class="ext">High-sensitivity troponin I 185 ng/L</mark> · <mark id="src-bnp" class="ext">NT-proBNP 1,240 ng/L</mark> · <mark id="src-creat" class="ext">Creatinine 186 µmol/L</mark> · <mark class="ext">eGFR 34</mark> · <mark class="ext">Glucose 12.4 mmol/L</mark> · <mark class="ext">Hemoglobin 118 g/L</mark> · …
+<h4>Other investigations</h4>ECG: <mark class="ext">Normal sinus rhythm</mark> at 96 beats/min. <mark id="src-ecg" class="ext">T-wave inversions and pathological Q waves</mark>. <mark class="ext">No ST-segment elevation</mark>. No previous ECG available for comparison.
+<mark id="src-cxr" class="ext">Chest X-ray: Mild pulmonary vascular congestion.</mark> No focal consolidation or pleural effusion.
+<mark id="src-trop3" class="ext">Repeat high-sensitivity troponin I at 3 hours: 342 ng/L.</mark></div>
+          </section>
+        </div>
+      </div>
+    </div>
+    <!-- Scribe -->
+    <div id="t-scribe" role="tabpanel" hidden>
+      <div class="grid" style="grid-template-columns:1.2fr 1fr">
+        <section class="card">
+          <h2><span class="hi"><span class="i" data-i="mic"></span></span>Live transcript <span class="r rec"><span class="dot" id="recDot"></span><span id="recState">Not recording</span></span></h2>
+          <div class="row" style="margin-bottom:10px;flex-wrap:wrap">
+            <label style="font-size:14px">Patient language
+              <select id="scribeLang" style="border:1px solid var(--line);border-radius:8px;padding:6px 10px;margin-left:6px">
+                <option>English</option><option>Hindi → English</option><option>Gujarati → English</option>
+              </select></label>
+            <button class="btn primary" id="recBtn">● Start scribe</button>
+          </div>
+          <div class="transcript" id="transcript" aria-live="polite"><p class="line" style="color:var(--muted)">Press start to simulate an encounter. Audio → transcription → translation → extraction.</p></div>
+          <p style="font-size:12px;color:var(--muted);margin:8px 0 0">Patient consent for recording confirmed at start of visit.</p>
+        </section>
+        <section class="card">
+          <h2><span class="hi"><span class="i" data-i="pen"></span></span>Draft note (SOAP)</h2>
+          <dl class="soap" id="soap">
+            <dt>S</dt><dd>3 h acute dyspnea and diaphoresis while walking; nausea, lightheaded. Denies chest pain. 1 wk exertional fatigue.</dd>
+            <dt>O</dt><dd>BP 148/92, HR 98, RR 24, SpO₂ 94% RA. Bibasilar crackles. hs-TnI 185 ng/L. ECG: T inversion, Q waves, no STE.</dd>
+            <dt>A</dt><dd>Possible NSTEMI, atypical presentation (diabetes). Model probability shown in Overview.</dd>
+            <dt>P</dt><dd>Repeat troponin and ECG; cardiology consult; echo.</dd>
+          </dl>
+          <button class="btn" style="margin-top:12px"><span class="i" data-i="sign"></span>Sign &amp; file note</button>
+        </section>
+      </div>
+    </div>
+
+    <!-- Since last visit -->
+    <div id="t-since" role="tabpanel" hidden>
+      <div class="grid" style="grid-template-columns:1fr 1.2fr">
+        <section class="card">
+          <h2><span class="hi"><span class="i" data-i="file"></span></span>Summary for physician <span class="r">from patient's own updates</span></h2>
+          <p style="margin-top:0"><b style="color:var(--high)">Urgent:</b> chest tightness on walking reported Jan 14; patient was told to seek care immediately. <span class="cite"><span class="i" data-i="msg"></span>u3</span></p>
+          <p>Missed aspirin for 3 days after running out. <span class="cite"><span class="i" data-i="msg"></span>u2</span></p>
+          <p>More tired on walks in the first week after discharge, improving. <span class="cite"><span class="i" data-i="msg"></span>u1</span></p>
+          <p style="font-size:13px;color:var(--muted)">Every line cites the patient's entry. Generated before the visit; review the entries.</p>
+        </section>
+        <section class="card">
+          <h2><span class="hi"><span class="i" data-i="msg"></span></span>Patient updates</h2>
+          <div class="entry"><span class="ei"><span class="i" data-i="msg"></span></span><span class="d">Jan 14</span><div>“I get a tight feeling in my chest when I walk to the car.” <span class="cite"><span class="i" data-i="msg"></span>u3</span></div><span class="flag"><span class="i" data-i="alert"></span>Urgent</span></div>
+          <div class="entry"><span class="ei"><span class="i" data-i="msg"></span></span><span class="d">Jan 9</span><div>“Ran out of my aspirin, didn't take it Monday to Wednesday.” <span class="cite"><span class="i" data-i="msg"></span>u2</span></div><span></span></div>
+          <div class="entry"><span class="ei"><span class="i" data-i="msg"></span></span><span class="d">Jan 3</span><div>“Feeling more tired than usual on my walks.” <span class="cite"><span class="i" data-i="msg"></span>u1</span></div><span></span></div>
+          <div id="newEntries"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ======================= PATIENT VIEW ======================= -->
+<div id="patient" hidden>
+  <main class="patient">
+    <div class="p-head">
+      <h1 id="pTitle">Your care summary</h1>
+      <label class="kv" style="font-size:16px"><span class="i" data-i="globe"></span>Language
+        <select id="lang" aria-label="Language">
+          <option value="en">English</option>
+          <option value="hi">हिन्दी (Hindi)</option>
+          <option value="gu">ગુજરાતી (Gujarati)</option>
+        </select>
+      </label>
+      <div class="seg" role="group" aria-label="Where are you?">
+        <button id="inHosp" aria-pressed="true"><span class="i" data-i="hosp"></span>In hospital</button>
+        <button id="atHome" aria-pressed="false"><span class="i" data-i="home"></span>At home</button>
+      </div>
+    </div>
+    <p class="p-meta">Updated 3 h 10 min after arrival · from your chart, shared with your care team</p>
+    <p id="langNote" style="display:none;font-size:15px;color:var(--muted);margin-top:-6px">Translated automatically. Your care team can go over anything that reads differently.</p>
+
+    <div class="alert" id="alert" role="alert">
+      <strong><span class="i" data-i="alert"></span><span id="alertTitle">Use your call button now</span></strong>
+      <span id="alertBody">Tell your nurse about this right away rather than waiting for a reply here.</span>
+    </div>
+
+    <section class="card p-hero">
+      <h2><span class="hi"><span class="i" data-i="info"></span></span>What's happening</h2>
+      <p class="p-lede" style="margin:0">Your team is checking whether this could be a heart attack. You came in with shortness of breath and sweating but no chest pain. Your blood tests and ECG show changes that need a closer look, so you're being monitored and more tests are underway.</p>
+    </section>
+
+    <section class="card">
+      <h2><span class="hi"><span class="i" data-i="flask"></span></span>Your key results</h2>
+      <ul class="p-list">
+        <li><span class="ico" aria-hidden="true"><span class="i" data-i="drop"></span></span><div>Troponin rose from 185 to 342 ng/L over 3 hours<small>Troponin is a protein released when heart muscle is under strain or damaged. The usual upper limit is around 26 ng/L. A rise between two measurements is one of the main things doctors look for.</small></div></li>
+        <li><span class="ico" aria-hidden="true"><span class="i" data-i="wave"></span></span><div>Your ECG shows T-wave inversions and Q waves<small>These patterns can point to reduced blood flow to the heart, now or in the past. There's no earlier ECG to compare with, so it will be repeated.</small></div></li>
+        <li><span class="ico" aria-hidden="true"><span class="i" data-i="drop"></span></span><div>Diabetes can change how heart problems feel<small>Chest pain is the most common symptom, but people with diabetes often have other ones instead, such as shortness of breath, sweating, nausea or fatigue.</small></div></li>
+        <li><span class="ico" aria-hidden="true"><span class="i" data-i="flask"></span></span><div>Kidney function: eGFR 34<small>Lower than typical. Your team takes this into account when choosing tests that use contrast dye and when dosing medications.</small></div></li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2><span class="hi"><span class="i" data-i="route"></span></span>What happens next</h2>
+      <ul class="p-list">
+        <li><span class="ico" aria-hidden="true"><span class="i" data-i="flask"></span></span><div>Repeat blood tests and ECG<small>To see how your troponin and ECG change over time.</small></div></li>
+        <li><span class="ico" aria-hidden="true"><span class="i" data-i="doc"></span></span><div>A cardiologist may see you<small>Heart specialists review results like yours and recommend next steps.</small></div></li>
+        <li><span class="ico" aria-hidden="true"><span class="i" data-i="echo"></span></span><div>Echocardiogram<small>An ultrasound that shows how your heart muscle and valves are working.</small></div></li>
+        <li><span class="ico" aria-hidden="true"><span class="i" data-i="pill"></span></span><div>A review of your medications<small>Your team will check whether any of your current medications should change.</small></div></li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2><span class="hi"><span class="i" data-i="help"></span></span>Questions</h2>
+      <div class="chips">
+        <button class="chip" data-pq="What is troponin?">What is troponin?</button>
+        <button class="chip" data-pq="Why didn't I have chest pain?">Why no chest pain?</button>
+        <button class="chip" data-pq="What does my ECG show?">What does my ECG show?</button>
+        <button class="chip" data-pq="What should I ask my doctor?">Questions for my doctor</button>
+      </div>
+      <div class="chat" id="pChat" aria-live="polite"></div>
+      <div class="composer">
+        <input id="pIn" placeholder="Ask about your results or care" aria-label="Your question">
+        <button class="btn primary" id="pSend" style="min-height:52px"><span class="i" data-i="send"></span>Send</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span class="hi"><span class="i" data-i="msg"></span></span>Update your care team</h2>
+      <p style="margin-top:0;font-size:16px;color:var(--muted)">Changes in how you feel, new symptoms or questions. This goes into your chart for your team.</p>
+      <div class="composer">
+        <textarea id="upd" rows="2" placeholder="e.g. Breathing is easier, but I'm still very tired" aria-label="Update for your care team"></textarea>
+        <button class="mic" id="mic" aria-label="Dictate instead of typing" title="Dictate instead of typing"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" stroke="currentColor" stroke-width="2"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      </div>
+      <button class="btn primary" id="updSend" style="margin-top:10px;min-height:52px;width:100%"><span class="i" data-i="send"></span>Send to my care team</button>
+      <div class="saved" id="saved">Added to your chart.</div>
+    </section>
+
+    <section class="card res">
+      <h2><span class="hi"><span class="i" data-i="bulb"></span></span>While you're here</h2>
+      <ul class="p-list">
+        <li><span class="ico" aria-hidden="true"><span class="i" data-i="bell"></span></span><div>Tell your nurse right away if anything changes<small>Chest pressure or pain, more trouble breathing, or feeling faint.</small></div></li>
+        <li><span class="ico" aria-hidden="true"><span class="i" data-i="moon"></span></span><div>Use your CPAP when you sleep<small>Untreated sleep apnea puts extra strain on the heart.</small></div></li>
+        <li><span class="ico" aria-hidden="true"><span class="i" data-i="book"></span></span><div>More information<small><a href="https://www.heartandstroke.ca" target="_blank" rel="noopener">Heart &amp; Stroke Foundation</a></small></div></li>
+      </ul>
+    </section>
+
+    <p class="p-foot">This summary is drawn from your chart. Your doctors and nurses make the decisions about your care.</p>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(() => {
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const ic = n => `<span class="i"><svg aria-hidden="true"><use href="#i-${n}"/></svg></span>`;
+  const hydrate = (root=document) => root.querySelectorAll("[data-i]").forEach(el => { el.innerHTML = `<svg aria-hidden="true"><use href="#i-${el.dataset.i}"/></svg>`; el.removeAttribute("data-i"); });
+  hydrate();
+  const RULE_OUT = 0.03, RULE_IN = 0.40;
+
+  // ---- backend connection ----
+  // Served by the backend (http://localhost:8000/) the API is same-origin; opened as a file it defaults to
+  // localhost:8000. Override with ?api=http://host:port
+  const API = (new URLSearchParams(location.search).get("api") || (location.protocol.startsWith("http") ? location.origin : "http://localhost:8000")).replace(/\/$/, "");
+  async function api(path, body){
+    const r = await fetch(API + path, body === undefined ? {} : {method:"POST", headers:{"content-type":"application/json"}, body: JSON.stringify(body)});
+    if (!r.ok) throw new Error((await r.json().catch(() => ({}))).detail || `HTTP ${r.status}`);
+    return r.json();
+  }
+
+  // base = the /predict body without troponin (ClinicalInput in backend/schemas.py). Replaced by /extract.
+  const state = { trop0: 185, trop3: null, whatIf: null, base: {
+    age: 64, sex: "M",
+    comorbidities: ["Diabetes", "Chronic kidney disease", "Peripheral vascular disease"],
+    prior_ischemic_heart_disease: false,
+    ecg: {st_elevation: false, st_depression: false, t_inverted: true, q_pathological: true},
+    symptoms: {chest_discomfort: false, radiation: false, sweating: true, cough_or_fever: false},
+    resp_rate_first: 24 } };
+  function caseInput(){
+    const repeat = state.whatIf ?? state.trop3;
+    const troponin = state.trop0 == null ? [] : state.trop3 == null ? [state.whatIf ?? state.trop0] : [state.trop0, repeat];
+    return {...state.base, troponin_ng_l: troponin};
+  }
+
+  // live.status: "connecting" | "ready" (real model) | "pending" (backend up, no model file) | "offline"
+  const live = { status: "connecting", key: null, resp: null, timer: null, seq: 0 };
+  function requestPrediction(input, key){
+    clearTimeout(live.timer);
+    live.timer = setTimeout(async () => {
+      const seq = ++live.seq;
+      try {
+        const resp = await api("/predict", input);
+        if (seq !== live.seq) return;
+        live.status = resp.model_status; live.resp = resp; live.key = key;
+      } catch (e) {
+        if (seq !== live.seq) return;
+        live.status = "offline"; live.resp = null; live.key = key;
+      }
+      render();
+    }, 120);
+  }
+
+  const FEATURE = {   // model feature -> how to show it and where it comes from in the note
+    trop_log_max: ["drop", "Peak hs-troponin I", "trop"], trop_abs_log_change: ["drop", "Troponin change", "trop"],
+    trop_measured: ["drop", "Troponin measured", "trop"], trop_repeated: ["drop", "Troponin repeated", "trop"],
+    trop_log_first: ["drop", "First hs-troponin I", "trop"],
+    ecg_done: ["wave", "ECG done", "src-ecg"], ecg_st_elevation: ["wave", "ECG: ST elevation", "src-ecg"],
+    ecg_st_depression: ["wave", "ECG: ST depression", "src-ecg"], ecg_t_inverted: ["wave", "ECG: T-wave inversion", "src-ecg"],
+    ecg_q_pathological: ["wave", "ECG: pathological Q waves", "src-ecg"],
+    cm_count: ["clip", "Number of recorded conditions", "src-pmh"], cm_ckd: ["clip", "Chronic kidney disease", "src-pmh"],
+    cm_diabetes: ["clip", "Diabetes", "src-pmh"], cm_heart_failure: ["clip", "Heart failure", "src-pmh"],
+    hx_ischemic_heart_disease: ["clip", "Prior ischemic heart disease", "src-pmh"],
+    sx_chest_discomfort: ["wind", "Chest discomfort", "src-sym"], sx_radiation: ["wind", "Pain radiation", "src-sym"],
+    sx_sweating: ["wind", "Sweating", "src-arrive"], sx_cough_fever: ["wind", "Cough or fever", "src-sym"],
+    resp_rate_first: ["heart", "Respiratory rate", "src-bp"], age: ["user", "Age", "src-arrive"], male: ["user", "Sex", "src-arrive"],
+  };
+  const YESNO = /^(trop_measured|trop_repeated|ecg_|cm_ckd|cm_diabetes|cm_heart_failure|hx_|sx_)/;
+  function liveDrivers(resp){
+    const max = Math.max(...resp.contributions.map(c => Math.abs(c.log_odds)), 0.01);
+    return resp.contributions.slice(0, 6).map(c => {
+      const [icon, name, src] = FEATURE[c.feature] || ["chip", c.feature, null];
+      const val = c.feature.startsWith("trop_log") ? `${Math.round(10 ** c.value)} ng/L`
+        : c.feature === "trop_abs_log_change" ? `×${(10 ** c.value).toFixed(2)} between results`
+        : c.feature === "male" ? (c.value ? "male" : "female")
+        : YESNO.test(c.feature) ? (c.value ? "yes" : "no") : String(c.value);
+      return {src: src === "trop" ? (state.trop3 ? "src-trop3" : "src-trop0") : src, icon, name,
+              val: val + (resp.imputed.includes(c.feature) ? " (typical value used)" : ""), w: Math.abs(c.log_odds) / max * 0.9, up: c.log_odds >= 0};
+    });
+  }
+
+  function render(){
+    const input = caseInput(), key = JSON.stringify(input);
+    if (live.key !== key) requestPrediction(input, key);            // re-renders when the answer arrives
+    const real = live.key === key && live.status === "ready" ? live.resp : null;
+    const pct = x => Math.round(x*100);
+    const mock = real?.model?.kind === "mock";
+    const tag = $("#srcTag");
+    tag.textContent = mock ? "Illustrative prediction" : real ? "Live model" : "Prediction unavailable";
+    tag.className = "tag " + (real && !mock ? "model" : "warn");
+    $("#riskCard .meta").hidden = !real || mock;
+    $("#riskCard .scale").hidden = !real || mock;
+    $("#band").hidden = !real || mock;
+    if (!real) {
+      $("#prob").textContent = "—";
+      $("#range").textContent = "Prediction unavailable";
+      $("#drivers").replaceChildren();
+      $("#probTip").textContent = "";
+      renderTimeline("Prediction unavailable");
+      return;
+    }
+    const r = {p:real.probability, lo:real.interval?.low ?? real.probability, hi:real.interval?.high ?? real.probability};
+    $("#mAuroc").textContent = real.model.training.oof_auroc ?? "—";
+    $("#mBrier").textContent = real.model.training.oof_brier ?? "—";
+    $("#prob").textContent = pct(r.p) + "%";
+    $("#range").textContent = mock ? "Development model" : (real.prevalence ? `Average ED patient: ${(real.prevalence*100).toFixed(1)}%` : "Model estimate");
+    $("#pin").style.left = (r.p*100) + "%";
+    $("#ci").style.left = (r.lo*100) + "%"; $("#ci").style.width = ((r.hi-r.lo)*100) + "%";
+    const band = $("#band");
+    band.className = "band " + (r.p >= RULE_IN ? "high" : r.p < RULE_OUT ? "low" : "mid");
+    band.firstElementChild.innerHTML = ic(r.p >= RULE_IN ? "up" : r.p < RULE_OUT ? "down" : "alert");
+    $("#bandText").textContent = r.p >= RULE_IN ? "High · rule-in zone" : r.p < RULE_OUT ? "Low · rule-out zone" : "Intermediate · observe";
+    $("#whatifTag").style.display = state.whatIf == null ? "none" : "inline-block";
+    $("#drivers").innerHTML = liveDrivers(real).map(d => `
+
+      <div class="drv ${d.up?'up':'down'}" ${d.src ? `data-src="${d.src}"` : ""} tabindex="0" role="button" title="Show in admission note">
+        <span class="di" aria-hidden="true">${ic(d.icon)}</span>
+        <span class="name">${d.name}<span class="srclink">View in note →</span></span>
+        <span class="bar" role="img" aria-label="${d.up?'raises':'lowers'} risk, strength ${d.w.toFixed(2)}"><i style="width:${Math.min(100, d.w*110)}%"></i></span>
+        <span class="val"><span class="dir">${d.up?ic('up')+' raises':ic('down')+' lowers'}</span> · ${d.val}</span>
+      </div>`).join("");
+    $("#mostChange").textContent = state.trop3 ? "nothing pending; estimate is stable" : "repeat hs-troponin (pending)";
+    $("#riskCard").dataset.band = mock ? "" : r.p >= RULE_IN ? "high" : r.p < RULE_OUT ? "low" : "mid";
+    const n = Math.round(r.p * 100);
+    $("#probTip").textContent = mock ? "Illustrative prediction from the development model." : `Estimate from ${real.model.source}.`;
+    renderTimeline(`${mock ? "Illustrative prediction" : "MI probability"} · ${n}%`);
+  }
+
+  // ---- care timeline: what has been done, what is pending, what is suggested ----
+  function renderTimeline(p){
+    const steps = [
+      {st:"done", tm:"0:00", tt:"Arrived in ED", td:"Short of breath, sweating; no chest pain", icon:"hosp", src:"src-arrive"},
+      {st:"done", tm:"0:15", tt:"Triage vitals", td:"BP 148/92 · RR 24 · SpO₂ 94%", icon:"heart", src:"src-bp"},
+      {st:"done", tm:"0:25", tt:"12-lead ECG", td:"T inversion, Q waves, no STE", icon:"wave", src:"src-ecg"},
+      {st:"done", tm:"0:30", tt:"Bloodwork", td:"hs-TnI 185 · NT-proBNP 1,240 · eGFR 34", icon:"flask", src:"src-trop0"},
+      {st:"done", tm:"1:05", tt:"Chest X-ray", td:"Mild pulmonary congestion", icon:"file", src:"src-cxr"},
+      state.trop3
+        ? {st:"done", tm:"3:00", tt:"Repeat troponin", td:`${state.trop3} ng/L · rising (+${state.trop3-185})`, icon:"drop", src:"src-trop3"}
+        : {st:"pending", tm:"3:00", tt:"Repeat troponin", td:"Drawn, result pending", icon:"clock", src:"src-trop3"},
+      {st:"now", tm:"3:10", tt:"Dil-agent estimate", td:p, icon:"gauge", src:null},
+      {st:"next", tm:"Next", tt:"Suggested", td:"Repeat ECG · cardiology consult · echo", icon:"clip", src:null},
+    ];
+    $("#timeline").innerHTML = steps.map(x => `
+      <div class="step ${x.st}" role="listitem" ${x.src ? `data-src="${x.src}" tabindex="0"` : ""}>
+        <div class="node" aria-hidden="true">${ic(x.st === "done" ? "check" : x.icon)}</div>
+        <div class="tm">${x.tm}${x.st === "pending" ? " · pending" : ""}</div>
+        <div class="tt">${x.tt}</div><div class="td">${x.td}</div>
+      </div>`).join("");
+    const done = steps.filter(x => x.st === "done").map(x => x.tt);
+    const pend = steps.filter(x => x.st === "pending").map(x => x.tt);
+    $("#tlSum").innerHTML = `
+      <div class="sum done"><h3>${ic("check")}Done (${done.length})</h3>${done.join(", ")}</div>
+      <div class="sum ${pend.length ? "pend" : ""}"><h3>${ic("clock")}Pending (${pend.length})</h3>${pend.join(", ") || "nothing pending"}</div>
+      <div class="sum sugg"><h3>${ic("clip")}Suggested next</h3>repeat ECG, cardiology consult, echocardiogram, antiplatelet review</div>`;
+  }
+
+  // ---- click to source: jump from any fact, driver or timeline step to its highlight in the note ----
+  function goSource(id){
+    const el = document.getElementById(id); if (!el) return;
+    document.querySelector('[data-tab="t-chart"]').click();
+    requestAnimationFrame(() => {
+      el.scrollIntoView({behavior:"smooth", block:"center"});
+      el.classList.remove("pulse"); void el.offsetWidth; el.classList.add("pulse");
+    });
+  }
+  document.addEventListener("click", e => { const t = e.target.closest("[data-src]"); if (t) goSource(t.dataset.src); });
+  document.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.matches("[data-src]")) { e.preventDefault(); goSource(e.target.dataset.src); } });
+
+  function toast(msg){ const t=$("#toast"); t.textContent=msg; t.style.display="block"; clearTimeout(toast.h); toast.h=setTimeout(()=>t.style.display="none",3800); }
+
+  // ---- view + tabs ----
+  function setView(v){
+    $("#physician").hidden = v!=="phys"; $("#patient").hidden = v!=="pat";
+    $("#vPhys").setAttribute("aria-pressed", v==="phys"); $("#vPat").setAttribute("aria-pressed", v==="pat");
+    $("#who").textContent = v==="phys" ? "Dr. A. Rao · Emergency" : "Patient tablet · Bed 12";
+  }
+  $("#vPhys").onclick = () => setView("phys"); $("#vPat").onclick = () => setView("pat");
+  $$(".tabs button").forEach(b => b.onclick = () => {
+    $$(".tabs button").forEach(x => x.setAttribute("aria-selected", x===b));
+    $$("[role=tabpanel]").forEach(p => p.hidden = p.id !== b.dataset.tab);
+  });
+
+  // ---- what-if ----
+  $("#wi").oninput = e => { state.whatIf = +e.target.value; $("#wiVal").textContent = e.target.value + " ng/L"; render(); };
+  $("#resetWI").onclick = () => { state.whatIf = null; const v = Math.max(state.trop0, state.trop3 ?? 0); $("#wi").value = v; $("#wiVal").textContent = v + " ng/L"; render(); };
+
+  // ---- extract the note with Cohere, then score what it found ----
+  $("#extractBtn").onclick = async () => {
+    const btn = $("#extractBtn"), out = $("#extractOut"), label = btn.innerHTML;
+    btn.disabled = true; btn.textContent = "Extracting… (about 30 s)";
+    try {
+      const d = await api("/extract", {note_text: $("#noteSrc").textContent});
+      const {troponin_ng_l: trop, ...base} = d.model_input;
+      state.base = base; state.trop0 = trop[0] ?? null; state.trop3 = trop.length > 1 ? trop[trop.length - 1] : null; state.whatIf = null;
+      if (trop.length){ const v = Math.max(...trop); $("#wi").value = v; $("#wiVal").textContent = v + " ng/L"; }
+      const esc = t => String(t).replace(/</g, "&lt;");
+      out.style.display = "block";
+      out.innerHTML = `<b>${d.extraction.facts.length} facts extracted</b>, ${d.extraction.rejected.length} rejected by the quote check. Model inputs now come from the note: troponin ${trop.join(" → ") || "not measured"} ng/L; ${base.comorbidities.length} counted conditions (${esc(base.comorbidities.join(", ")) || "none"}).`
+        + (d.mapping_notes.length ? `<br><b>To confirm:</b> ${d.mapping_notes.map(esc).join(" · ")}` : "");
+      render(); toast("Note extracted. The estimate now uses the extracted facts.");
+    } catch (e) {
+      out.style.display = "block"; out.textContent = `Extraction failed: ${e.message}. Is the backend running at ${API}?`;
+    }
+    btn.disabled = false; btn.innerHTML = label;
+  };
+
+  // ---- copilot ask (canned) ----
+  const answers = {
+    chest: `Chest pain is absent, but the estimate is driven mainly by the troponin level and the ECG changes, not by symptoms. Diabetes is associated with atypical presentations, and dyspnea with diaphoresis is a recognized anginal equivalent. <span class="cite"><span class="i" data-i="chip"></span>Model</span><span class="cite"><span class="i" data-i="book"></span>CCS-AMI</span>
+            <details class="reason"><summary>Show reasoning</summary>Top drivers: troponin, ECG T inversion + Q waves, diabetes/CKD. The chest-pain keyword was negated in the note, so it did not raise the score.</details>`,
+    flat: `If the repeat value were near the first (e.g. 190 ng/L), the estimate would drop by a few points; it stays high because of the absolute level and the ECG. A flat but elevated troponin in CKD can reflect chronic injury; interpret it with the ECG and clinical picture. <span class="cite"><span class="i" data-i="chip"></span>Model · what-if</span><span class="cite"><span class="i" data-i="book"></span>CCS-AMI</span>`,
+    other:`Lowering factors would be a flat or falling troponin and a normal repeat ECG. Pending results that would most change the estimate: repeat hs-troponin. <span class="cite"><span class="i" data-i="chip"></span>Model</span>`
+  };
+  function ask(q){
+    const a = $("#answer"); a.style.display="block";
+    a.innerHTML = `<b>Q:</b> ${q}<br><br>` + (/chest/i.test(q) ? answers.chest : /flat/i.test(q) ? answers.flat : answers.other);
+  }
+  $("#askBtn").onclick = () => $("#askIn").value.trim() && ask($("#askIn").value.trim());
+  $("#askIn").onkeydown = e => e.key==="Enter" && $("#askBtn").click();
+  $$("[data-q]").forEach(b => b.onclick = () => ask(b.dataset.q));
+  $("#copyPlan").onclick = () => toast("Selected suggestions copied to the note draft.");
+
+  // ---- scribe simulation ----
+  const script = [
+    ["Physician","How are you feeling right now, Mr. Shah?"],
+    ["Patient","Still a bit short of breath. The sweating has calmed down.", "अभी भी थोड़ी साँस फूल रही है।"],
+    ["Physician","Any pressure or pain in your chest, arm, or jaw?"],
+    ["Patient","No pain. Just feel very tired."],
+    ["Nurse","Doctor, the repeat troponin came back at 342.", null, true],
+    ["Physician","Thanks. Let's get a repeat ECG and page cardiology."]
+  ];
+  let recTimer=null;
+  $("#recBtn").onclick = () => {
+    if (recTimer){ clearInterval(recTimer); recTimer=null; $("#recDot").classList.remove("on"); $("#recState").textContent="Stopped"; $("#recBtn").textContent="● Start scribe"; return; }
+    const box=$("#transcript"); box.innerHTML=""; let i=0;
+    const translated = $("#scribeLang").value !== "English";
+    $("#recDot").classList.add("on"); $("#recState").textContent="Recording"; $("#recBtn").textContent="■ Stop";
+    recTimer=setInterval(()=>{
+      if(i>=script.length){ $("#recBtn").click(); return; }
+      const [sp, text, orig, trop] = script[i++];
+      const p=document.createElement("p"); p.className="line";
+      p.innerHTML = `<span class="sp">${sp}</span>${translated && orig ? `<span style="color:var(--muted)">${orig}</span><span class="tr">→ ${text}</span>` : text}`;
+      if(trop){
+        p.innerHTML += `<br><span class="detect">${ic("check")} Detected: hs-troponin I 342 ng/L at 3 h · added to chart · risk updated</span>`;
+        state.trop3 = 342; $("#factTrop").dataset.src = "src-trop3";
+        $("#tropVal").textContent = "185 → 342 ng/L (0 h → 3 h)";
+        $("#tropQ").textContent = "the repeat troponin came back at 342";
+        $("#factTrop").classList.remove("new"); void $("#factTrop").offsetWidth; $("#factTrop").classList.add("new");
+        $("#wi").value=342; $("#wiVal").textContent="342 ng/L"; state.whatIf=null; render();
+        toast("New result from the scribe: troponin 342 ng/L. Probability updated.");
+      }
+      box.appendChild(p); box.scrollTop=box.scrollHeight;
+    }, 1500);
+  };
+
+  // ---- patient view ----
+  const titles = { en:"Your care summary", hi:"आपकी देखभाल का सारांश", gu:"તમારી સંભાળનો સારાંશ" };
+  $("#lang").onchange = e => { $("#pTitle").textContent = titles[e.target.value]; $("#langNote").style.display = e.target.value==="en" ? "none" : "block"; document.documentElement.lang = e.target.value; };
+
+  let atHome=false;
+  function setPlace(home){
+    atHome=home; $("#inHosp").setAttribute("aria-pressed", !home); $("#atHome").setAttribute("aria-pressed", home);
+    $("#alertTitle").textContent = home ? "Call 911 now" : "Use your call button now";
+    $("#alertBody").textContent = home ? "These can be signs of a heart attack. Call 911 or have someone call for you, and don't drive yourself." : "Tell your nurse about this right away rather than waiting for a reply here.";
+  }
+  $("#inHosp").onclick=()=>setPlace(false); $("#atHome").onclick=()=>setPlace(true);
+
+  const pAnswers = {
+    "What is troponin?":"Troponin is a protein inside heart muscle cells. When heart muscle is under strain or injured, some of it enters the blood. Yours went from 185 to 342 ng/L over 3 hours; the usual upper limit is around 26 ng/L. Doctors look at both the level and how quickly it changes.",
+    "Why didn't I have chest pain?":"Chest pain is the most common heart attack symptom, but it isn't always present. People with diabetes are more likely to have other symptoms instead, such as shortness of breath, sweating, nausea or fatigue, which matches what you had.",
+    "What does my ECG show?":"Your ECG shows T-wave inversions and Q waves, without ST elevation. These patterns can reflect reduced blood flow to part of the heart, either recent or older. Because there's no earlier ECG to compare with, your team will repeat it and read it alongside your blood tests.",
+    "What should I ask my doctor?":"Questions people often find useful: What do my troponin and ECG results mean in my case? Which tests are next, and how will they change the plan? Do any of my medications need to change, given my kidney function? What should I watch for once I'm home?"
+  };
+  function pAsk(q){
+    const c=$("#pChat");
+    c.insertAdjacentHTML("beforeend", `<div class="msg me">${q}</div>`);
+    const a = pAnswers[q] || "Your chart doesn't have enough information for me to answer that well. I've added it to your questions for your care team.";
+    c.insertAdjacentHTML("beforeend", `<div class="msg ai">${a}<span class="src">${ic("book")} Heart &amp; Stroke Foundation · your chart</span></div>`);
+  }
+  $$("[data-pq]").forEach(b=>b.onclick=()=>pAsk(b.dataset.pq));
+  $("#pSend").onclick=()=>{ const v=$("#pIn").value.trim(); if(v){ pAsk(v); $("#pIn").value=""; } };
+  $("#pIn").onkeydown=e=>e.key==="Enter"&&$("#pSend").click();
+
+  // red-flag check runs in code first, before any LLM call
+  const RED = /chest (pain|pressure|tight)|tight(ness)? in my chest|can'?t breathe|hard to breathe|faint|passed out|collapse|arm pain|jaw pain/i;
+  $("#updSend").onclick=()=>{
+    const v=$("#upd").value.trim(); if(!v) return;
+    const urgent = RED.test(v);
+    $("#alert").style.display = urgent ? "block" : "none";
+    if (urgent) $("#alert").scrollIntoView({behavior:"smooth", block:"center"});
+    $("#saved").style.display="block";
+    $("#newEntries").insertAdjacentHTML("afterbegin", `<div class="entry"><span class="ei"><span class="i" data-i="msg"></span></span><span class="d">Today</span><div>“${v.replace(/</g,"&lt;")}”</div>${urgent?'<span class="flag"><span class="i" data-i="alert"></span>Urgent</span>':'<span></span>'}</div>`);
+    $("#upd").value="";
+  };
+  $("#mic").onclick=()=>{
+    const m=$("#mic"); m.classList.toggle("on");
+    if(m.classList.contains("on")){ setTimeout(()=>{ $("#upd").value="I feel more tired than usual today"; m.classList.remove("on"); }, 1400); }
+  };
+
+  render();
+})();
+</script>
+</body>
+</html>

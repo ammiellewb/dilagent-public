@@ -1,0 +1,26 @@
+# FICTIONAL DEMO NOTE (DEMO0010) - invented for the hackathon demo; not a real patient.
+Hospital Admission Note
+Patient: Ms. Tanaka
+Age: 47 years
+Sex: female
+Reason for admission: Palpitations and lightheadedness
+Symptoms recorded at admission: palpitations, lightheadedness.
+History of Presenting Illness
+47-year-old woman with a racing heartbeat and lightheadedness that started during a stressful meeting two hours ago and is now settling. No chest pain, no shortness of breath, no sweating, no fainting. No past medical history and takes no regular medication.
+Past Medical History (coded problem list)
+No coded conditions
+Initial Vital Signs
+Blood pressure: 128/80 mmHg
+Heart rate: 116 bpm
+Respiratory rate: 18 breaths/min
+Temperature: 36.7 °C
+Initial Laboratory Results
+Hemoglobin: 134 g/L
+White blood cell count: 6.1 10^9/L
+Sodium: 140 mmol/L
+Potassium: 3.6 mmol/L
+Creatinine: 64 µmol/L
+Glucose: 5.4 mmol/L
+High-sensitivity troponin I: not measured.
+Other Investigations
+ECG: Sinus tachycardia. No ST-segment elevation or depression. No T-wave inversion. No pathological Q waves.

@@ -1,0 +1,28 @@
+# FICTIONAL DEMO NOTE (DEMO0007) - invented for the hackathon demo; not a real patient.
+Hospital Admission Note
+Patient: Ms. Novak
+Age: 77 years
+Sex: female
+Reason for admission: Fatigue or weakness and lightheadedness
+Symptoms recorded at admission: fatigue or weakness, lightheadedness.
+History of Presenting Illness
+77-year-old woman found on the floor by her caregiver after feeling lightheaded on standing. She did not lose consciousness. She feels generally weak but reports no chest pain, no shortness of breath and no sweating. History of dementia, a previous stroke and long-standing atrial fibrillation.
+Past Medical History (coded problem list)
+Dementia
+Cerebrovascular disease
+Initial Vital Signs
+Blood pressure: 134/76 mmHg
+Heart rate: 88 bpm
+Respiratory rate: 16 breaths/min
+Temperature: 36.5 °C
+Initial Laboratory Results
+Hemoglobin: 126 g/L
+White blood cell count: 7.2 10^9/L
+Sodium: 138 mmol/L
+Potassium: 4.3 mmol/L
+Creatinine: 71 µmol/L
+Glucose: 6.1 mmol/L
+High-sensitivity troponin I: not measured.
+Other Investigations
+ECG: Atrial fibrillation. No ST-segment elevation or depression. No T-wave inversion. No pathological Q waves.
+Imaging ordered (results not yet available): X-ray, CT.

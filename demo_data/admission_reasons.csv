@@ -1,0 +1,37 @@
+encounter_num,admission_reason
+DEMO0001,Shortness of breath
+DEMO0001,Sweating
+DEMO0001,Nausea
+DEMO0001,Lightheadedness
+DEMO0001,Fatigue or weakness
+DEMO0001,Reduced exercise tolerance
+DEMO0002,Chest discomfort
+DEMO0002,Sweating
+DEMO0002,Nausea
+DEMO0003,Nausea
+DEMO0003,Fatigue or weakness
+DEMO0003,Heartburn
+DEMO0003,Vomiting
+DEMO0004,Chest discomfort
+DEMO0005,Cough
+DEMO0005,Feeling feverish
+DEMO0005,Chills
+DEMO0005,Shortness of breath
+DEMO0006,Leg swelling
+DEMO0006,Reduced urine output
+DEMO0006,Fatigue or weakness
+DEMO0007,Fatigue or weakness
+DEMO0007,Lightheadedness
+DEMO0008,Chest discomfort
+DEMO0008,Reduced exercise tolerance
+DEMO0009,Shortness of breath
+DEMO0009,Fatigue or weakness
+DEMO0009,Chest discomfort
+DEMO0010,Palpitations
+DEMO0010,Lightheadedness
+DEMO0011,Abdominal pain
+DEMO0011,Vomiting
+DEMO0011,Diarrhea
+DEMO0012,Shortness of breath
+DEMO0012,Leg swelling
+DEMO0012,Reduced exercise tolerance

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f3e9" />
+    <title>The evening shift · Dil-agent</title>
+    <link rel="icon" href="dil-heart.svg" />
+    <link rel="stylesheet" href="demo.css" />
+    <script defer src="case-data.js"></script>
+    <script defer src="demo-scenes.js"></script>
+    <script defer src="demo.js"></script>
+  </head>
+  <body>
+    <header class="mast">
+      <a class="brand" href="./"><img src="dil-heart.svg" alt="" />Dil-agent</a
+      ><span class="publication">The evening shift</span>
+      <div class="tools"><a href="./?tour=1">Tour the workspace ↗</a>
+        <button id="notesButton" aria-controls="notes" aria-expanded="false">Speaker notes</button
+        ><button id="full" aria-label="Enter full screen" title="Full screen">⛶</button>
+      </div>
+    </header>
+    <main>
+      <nav class="acts" aria-label="Presentation chapters"></nav>
+      <section class="spread" aria-labelledby="headline">
+        <article class="copy">
+          <p class="eyebrow" id="sectionLabel"></p>
+          <h1 id="headline"></h1>
+          <p class="dek" id="dek"></p>
+        </article>
+        <div id="visual" class="visual"></div>
+      </section>
+      <aside id="notes" hidden aria-label="Speaker notes">
+        <div>
+          <strong id="noteTime"></strong>
+          <p id="script"></p>
+          <a href="demo.html?script" target="_blank" rel="noopener">Open presenter run sheet ↗</a>
+        </div>
+        <button id="closeNotes" aria-label="Close notes">×</button>
+      </aside>
+      <footer>
+        <div class="timing">
+          <button id="timer" title="Start or pause rehearsal clock">Start timer</button
+          ><span id="elapsed">0:00 / 5:00</span>
+        </div>
+        <nav class="scene-nav" aria-label="Scene navigation">
+          <button id="prev" aria-label="Previous scene">←</button><span id="counter"></span
+          ><button id="next" aria-label="Next scene">→</button>
+        </nav>
+      </footer>
+      <p class="sr" aria-live="polite" id="announce"></p>
+      <noscript>Enable JavaScript to present the guided demo.</noscript>
+    </main>
+  </body>
+</html>

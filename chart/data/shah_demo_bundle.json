@@ -1,0 +1,546 @@
+{
+ "resourceType": "Bundle",
+ "type": "collection",
+ "meta": {
+  "tag": [
+   {
+    "system": "urn:better:demo",
+    "code": "fictional",
+    "display": "Invented for the hackathon demo; not a real patient"
+   }
+  ]
+ },
+ "entry": [
+  {
+   "fullUrl": "urn:better:Patient/shah-demo",
+   "resource": {
+    "resourceType": "Patient",
+    "id": "shah-demo",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:better:demo",
+       "code": "fictional",
+       "display": "Invented for the hackathon demo; not a real patient"
+      }
+     ]
+    },
+    "name": [
+     {
+      "family": "Shah",
+      "prefix": [
+       "Mr."
+      ]
+     }
+    ],
+    "gender": "male",
+    "birthDate": "1962-03-14"
+   }
+  },
+  {
+   "fullUrl": "urn:better:Condition/cond-t2dm",
+   "resource": {
+    "resourceType": "Condition",
+    "id": "cond-t2dm",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:better:demo",
+       "code": "fictional",
+       "display": "Invented for the hackathon demo; not a real patient"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/shah-demo"
+    },
+    "clinicalStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+       "code": "active"
+      }
+     ]
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+        "code": "problem-list-item"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "44054006",
+       "display": "Type 2 diabetes mellitus"
+      }
+     ],
+     "text": "Type 2 diabetes mellitus"
+    },
+    "onsetDateTime": "2011-05-01",
+    "recordedDate": "2011-05-01"
+   }
+  },
+  {
+   "fullUrl": "urn:better:Condition/cond-ckd",
+   "resource": {
+    "resourceType": "Condition",
+    "id": "cond-ckd",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:better:demo",
+       "code": "fictional",
+       "display": "Invented for the hackathon demo; not a real patient"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/shah-demo"
+    },
+    "clinicalStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+       "code": "active"
+      }
+     ]
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+        "code": "problem-list-item"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "700379002",
+       "display": "Chronic kidney disease stage G3b"
+      }
+     ],
+     "text": "Chronic kidney disease stage G3b"
+    },
+    "onsetDateTime": "2021-09-15",
+    "recordedDate": "2021-09-15"
+   }
+  },
+  {
+   "fullUrl": "urn:better:Condition/cond-htn",
+   "resource": {
+    "resourceType": "Condition",
+    "id": "cond-htn",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:better:demo",
+       "code": "fictional",
+       "display": "Invented for the hackathon demo; not a real patient"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/shah-demo"
+    },
+    "clinicalStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+       "code": "active"
+      }
+     ]
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+        "code": "problem-list-item"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "38341003",
+       "display": "Hypertension"
+      }
+     ],
+     "text": "Hypertension"
+    },
+    "onsetDateTime": "2009-02-10",
+    "recordedDate": "2009-02-10"
+   }
+  },
+  {
+   "fullUrl": "urn:better:Condition/cond-dyslipidemia",
+   "resource": {
+    "resourceType": "Condition",
+    "id": "cond-dyslipidemia",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:better:demo",
+       "code": "fictional",
+       "display": "Invented for the hackathon demo; not a real patient"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/shah-demo"
+    },
+    "clinicalStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+       "code": "active"
+      }
+     ]
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+        "code": "problem-list-item"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "370992007",
+       "display": "Dyslipidemia"
+      }
+     ],
+     "text": "Dyslipidemia"
+    },
+    "onsetDateTime": "2012-06-20",
+    "recordedDate": "2012-06-20"
+   }
+  },
+  {
+   "fullUrl": "urn:better:Condition/cond-pad",
+   "resource": {
+    "resourceType": "Condition",
+    "id": "cond-pad",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:better:demo",
+       "code": "fictional",
+       "display": "Invented for the hackathon demo; not a real patient"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/shah-demo"
+    },
+    "clinicalStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+       "code": "active"
+      }
+     ]
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+        "code": "problem-list-item"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "399957001",
+       "display": "Peripheral arterial disease"
+      }
+     ],
+     "text": "Peripheral arterial disease"
+    },
+    "onsetDateTime": "2023-04-03",
+    "recordedDate": "2023-04-03"
+   }
+  },
+  {
+   "fullUrl": "urn:better:Encounter/enc-2025-12",
+   "resource": {
+    "resourceType": "Encounter",
+    "id": "enc-2025-12",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:better:demo",
+       "code": "fictional",
+       "display": "Invented for the hackathon demo; not a real patient"
+      }
+     ]
+    },
+    "status": "finished",
+    "subject": {
+     "reference": "Patient/shah-demo"
+    },
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "EMER",
+     "display": "emergency"
+    },
+    "period": {
+     "start": "2025-12-02T10:15:00-05:00",
+     "end": "2025-12-02T16:40:00-05:00"
+    },
+    "reasonCode": [
+     {
+      "text": "Dizziness"
+     }
+    ],
+    "hospitalization": {
+     "dischargeDisposition": {
+      "text": "Discharged home"
+     }
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:better:DiagnosticReport/ecg-2025-12",
+   "resource": {
+    "resourceType": "DiagnosticReport",
+    "id": "ecg-2025-12",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:better:demo",
+       "code": "fictional",
+       "display": "Invented for the hackathon demo; not a real patient"
+      }
+     ]
+    },
+    "status": "final",
+    "subject": {
+     "reference": "Patient/shah-demo"
+    },
+    "encounter": {
+     "reference": "Encounter/enc-2025-12"
+    },
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "11524-6",
+       "display": "EKG study"
+      }
+     ],
+     "text": "12-lead ECG"
+    },
+    "effectiveDateTime": "2025-12-02T10:40:00-05:00",
+    "conclusion": "Normal sinus rhythm at 78 beats/min. T-wave inversions and pathological Q waves. No ST-segment elevation or depression."
+   }
+  },
+  {
+   "fullUrl": "urn:better:Observation/trop-2025-12",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "trop-2025-12",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:better:demo",
+       "code": "fictional",
+       "display": "Invented for the hackathon demo; not a real patient"
+      }
+     ]
+    },
+    "status": "final",
+    "subject": {
+     "reference": "Patient/shah-demo"
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "89579-7",
+       "display": "High-sensitivity troponin I"
+      }
+     ],
+     "text": "High-sensitivity troponin I"
+    },
+    "effectiveDateTime": "2025-12-02T10:50:00-05:00",
+    "valueQuantity": {
+     "value": 31,
+     "unit": "ng/L"
+    },
+    "encounter": {
+     "reference": "Encounter/enc-2025-12"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:better:Observation/creat-2025-12",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "creat-2025-12",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:better:demo",
+       "code": "fictional",
+       "display": "Invented for the hackathon demo; not a real patient"
+      }
+     ]
+    },
+    "status": "final",
+    "subject": {
+     "reference": "Patient/shah-demo"
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "14682-9",
+       "display": "Creatinine"
+      }
+     ],
+     "text": "Creatinine"
+    },
+    "effectiveDateTime": "2025-12-02T10:50:00-05:00",
+    "valueQuantity": {
+     "value": 164,
+     "unit": "µmol/L"
+    },
+    "encounter": {
+     "reference": "Encounter/enc-2025-12"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:better:Observation/creat-2026-06",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "creat-2026-06",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:better:demo",
+       "code": "fictional",
+       "display": "Invented for the hackathon demo; not a real patient"
+      }
+     ]
+    },
+    "status": "final",
+    "subject": {
+     "reference": "Patient/shah-demo"
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "14682-9",
+       "display": "Creatinine"
+      }
+     ],
+     "text": "Creatinine"
+    },
+    "effectiveDateTime": "2026-06-11T08:30:00-04:00",
+    "valueQuantity": {
+     "value": 172,
+     "unit": "µmol/L"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:better:Observation/creat-2026-09",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "creat-2026-09",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:better:demo",
+       "code": "fictional",
+       "display": "Invented for the hackathon demo; not a real patient"
+      }
+     ]
+    },
+    "status": "final",
+    "subject": {
+     "reference": "Patient/shah-demo"
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "14682-9",
+       "display": "Creatinine"
+      }
+     ],
+     "text": "Creatinine"
+    },
+    "effectiveDateTime": "2026-09-18T08:45:00-04:00",
+    "valueQuantity": {
+     "value": 178,
+     "unit": "µmol/L"
+    }
+   }
+  }
+ ]
+}

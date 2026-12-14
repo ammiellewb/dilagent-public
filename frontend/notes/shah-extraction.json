@@ -1,0 +1,615 @@
+{
+  "extraction": {
+    "facts": [
+      {
+        "id": "f1",
+        "field": "chief_complaint",
+        "value": "Shortness of breath and diaphoresis",
+        "unit": "",
+        "observed_time": null,
+        "status": "present",
+        "source_text": "Reason for admission: Shortness of breath and diaphoresis"
+      },
+      {
+        "id": "f2",
+        "field": "dyspnea",
+        "value": "",
+        "unit": "",
+        "observed_time": null,
+        "status": "present",
+        "source_text": "shortness of breath"
+      },
+      {
+        "id": "f3",
+        "field": "diaphoresis",
+        "value": "",
+        "unit": "",
+        "observed_time": null,
+        "status": "present",
+        "source_text": "diaphoresis"
+      },
+      {
+        "id": "f4",
+        "field": "nausea",
+        "value": "",
+        "unit": "",
+        "observed_time": null,
+        "status": "present",
+        "source_text": "nausea"
+      },
+      {
+        "id": "f5",
+        "field": "chest_pain",
+        "value": "",
+        "unit": "",
+        "observed_time": null,
+        "status": "absent",
+        "source_text": "denies chest pain"
+      },
+      {
+        "id": "f6",
+        "field": "fever",
+        "value": "",
+        "unit": "",
+        "observed_time": null,
+        "status": "absent",
+        "source_text": "denies fever"
+      },
+      {
+        "id": "f7",
+        "field": "hypertension",
+        "value": "Hypertension",
+        "unit": "",
+        "observed_time": null,
+        "status": "present",
+        "source_text": "Hypertension"
+      },
+      {
+        "id": "f8",
+        "field": "diabetes",
+        "value": "Type 2 diabetes mellitus, diagnosed 15 years ago",
+        "unit": "",
+        "observed_time": null,
+        "status": "present",
+        "source_text": "Type 2 diabetes mellitus, diagnosed 15 years ago"
+      },
+      {
+        "id": "f9",
+        "field": "dyslipidemia",
+        "value": "Dyslipidemia",
+        "unit": "",
+        "observed_time": null,
+        "status": "present",
+        "source_text": "Dyslipidemia"
+      },
+      {
+        "id": "f10",
+        "field": "peripheral_vascular_disease",
+        "value": "Peripheral arterial disease",
+        "unit": "",
+        "observed_time": null,
+        "status": "present",
+        "source_text": "Peripheral arterial disease"
+      },
+      {
+        "id": "f11",
+        "field": "ckd",
+        "value": "Chronic kidney disease, stage G3b (baseline creatinine 160–180 µmol/L)",
+        "unit": "",
+        "observed_time": null,
+        "status": "present",
+        "source_text": "Chronic kidney disease, stage G3b (baseline creatinine 160–180 µmol/L)"
+      },
+      {
+        "id": "f12",
+        "field": "smoking",
+        "value": "Former smoker with a 30-pack-year history, quit 5 years ago",
+        "unit": "",
+        "observed_time": null,
+        "status": "present",
+        "source_text": "Former smoker with a 30-pack-year history, quit 5 years ago"
+      },
+      {
+        "id": "f13",
+        "field": "family_history_cad",
+        "value": "Father died of myocardial infarction at age 58",
+        "unit": "",
+        "observed_time": null,
+        "status": "present",
+        "source_text": "Father died of myocardial infarction at age 58"
+      },
+      {
+        "id": "f14",
+        "field": "prior_mi",
+        "value": "",
+        "unit": "",
+        "observed_time": null,
+        "status": "absent",
+        "source_text": "He has no known history of myocardial infarction"
+      },
+      {
+        "id": "f15",
+        "field": "blood_pressure",
+        "value": "148/92",
+        "unit": "mmHg",
+        "observed_time": "Initial Vital Signs",
+        "status": "present",
+        "source_text": "Blood pressure 148/92 mmHg"
+      },
+      {
+        "id": "f16",
+        "field": "heart_rate",
+        "value": "98",
+        "unit": "beats/min",
+        "observed_time": "Initial Vital Signs",
+        "status": "present",
+        "source_text": "Heart rate 98 beats/min"
+      },
+      {
+        "id": "f17",
+        "field": "respiratory_rate",
+        "value": "24",
+        "unit": "breaths/min",
+        "observed_time": "Initial Vital Signs",
+        "status": "present",
+        "source_text": "Respiratory rate 24 breaths/min"
+      },
+      {
+        "id": "f18",
+        "field": "temperature",
+        "value": "36.5",
+        "unit": "°C",
+        "observed_time": "Initial Vital Signs",
+        "status": "present",
+        "source_text": "Temperature 36.5 °C"
+      },
+      {
+        "id": "f19",
+        "field": "oxygen_saturation",
+        "value": "94%",
+        "unit": "%",
+        "observed_time": "Initial Vital Signs",
+        "status": "present",
+        "source_text": "SpO₂ 94% on room air"
+      },
+      {
+        "id": "f20",
+        "field": "troponin",
+        "value": "185",
+        "unit": "ng/L",
+        "observed_time": "Initial Laboratory Results",
+        "status": "present",
+        "source_text": "High-sensitivity troponin I 185 ng/L"
+      },
+      {
+        "id": "f21",
+        "field": "troponin",
+        "value": "342",
+        "unit": "ng/L",
+        "observed_time": "Repeat high-sensitivity troponin I at 3 hours",
+        "status": "present",
+        "source_text": "Repeat high-sensitivity troponin I at 3 hours: 342 ng/L"
+      },
+      {
+        "id": "f22",
+        "field": "creatinine",
+        "value": "186",
+        "unit": "µmol/L",
+        "observed_time": "Initial Laboratory Results",
+        "status": "present",
+        "source_text": "Creatinine 186 µmol/L"
+      },
+      {
+        "id": "f23",
+        "field": "potassium",
+        "value": "4.8",
+        "unit": "mmol/L",
+        "observed_time": "Initial Laboratory Results",
+        "status": "present",
+        "source_text": "Potassium 4.8 mmol/L"
+      },
+      {
+        "id": "f24",
+        "field": "hemoglobin",
+        "value": "118",
+        "unit": "g/L",
+        "observed_time": "Initial Laboratory Results",
+        "status": "present",
+        "source_text": "Hemoglobin 118 g/L"
+      },
+      {
+        "id": "f25",
+        "field": "glucose",
+        "value": "12.4",
+        "unit": "mmol/L",
+        "observed_time": "Initial Laboratory Results",
+        "status": "present",
+        "source_text": "Random blood glucose 12.4 mmol/L"
+      },
+      {
+        "id": "f26",
+        "field": "ecg_rate",
+        "value": "96",
+        "unit": "beats/min",
+        "observed_time": null,
+        "status": "present",
+        "source_text": "96 beats/min"
+      },
+      {
+        "id": "f27",
+        "field": "ecg_rhythm",
+        "value": "Normal sinus rhythm",
+        "unit": "",
+        "observed_time": null,
+        "status": "present",
+        "source_text": "Normal sinus rhythm"
+      },
+      {
+        "id": "f28",
+        "field": "ecg_st_elevation",
+        "value": "",
+        "unit": "",
+        "observed_time": null,
+        "status": "absent",
+        "source_text": "No ST-segment elevation"
+      },
+      {
+        "id": "f29",
+        "field": "ecg_t_wave_inversion",
+        "value": "",
+        "unit": "",
+        "observed_time": null,
+        "status": "present",
+        "source_text": "T-wave inversions"
+      },
+      {
+        "id": "f30",
+        "field": "ecg_q_waves",
+        "value": "",
+        "unit": "",
+        "observed_time": null,
+        "status": "present",
+        "source_text": "pathological Q waves"
+      },
+      {
+        "id": "f31",
+        "field": "ecg_change_chronicity",
+        "value": "unknown if new",
+        "unit": "",
+        "observed_time": null,
+        "status": "unknown",
+        "source_text": "No previous ECG available for comparison"
+      },
+      {
+        "id": "f32",
+        "field": "chest_xray",
+        "value": "Mild pulmonary vascular congestion. No focal consolidation or pleural effusion.",
+        "unit": "",
+        "observed_time": null,
+        "status": "present",
+        "source_text": "Chest X-ray: Mild pulmonary vascular congestion. No focal consolidation or pleural effusion."
+      },
+      {
+        "id": "f33",
+        "field": "home_medication",
+        "value": "Perindopril 4 mg PO daily",
+        "unit": "",
+        "observed_time": null,
+        "status": "present",
+        "source_text": "Perindopril 4 mg PO daily"
+      },
+      {
+        "id": "f34",
+        "field": "home_medication",
+        "value": "Amlodipine 10 mg PO daily",
+        "unit": "",
+        "observed_time": null,
+        "status": "present",
+        "source_text": "Amlodipine 10 mg PO daily"
+      },
+      {
+        "id": "f35",
+        "field": "home_medication",
+        "value": "Bisoprolol 5 mg PO daily",
+        "unit": "",
+        "observed_time": null,
+        "status": "present",
+        "source_text": "Bisoprolol 5 mg PO daily"
+      },
+      {
+        "id": "f36",
+        "field": "home_medication",
+        "value": "Indapamide 1.25 mg PO daily",
+        "unit": "",
+        "observed_time": null,
+        "status": "present",
+        "source_text": "Indapamide 1.25 mg PO daily"
+      },
+      {
+        "id": "f37",
+        "field": "home_medication",
+        "value": "Metformin 500 mg PO BID",
+        "unit": "",
+        "observed_time": null,
+        "status": "present",
+        "source_text": "Metformin 500 mg PO BID"
+      },
+      {
+        "id": "f38",
+        "field": "home_medication",
+        "value": "Empagliflozin 10 mg PO daily",
+        "unit": "",
+        "observed_time": null,
+        "status": "present",
+        "source_text": "Empagliflozin 10 mg PO daily"
+      },
+      {
+        "id": "f39",
+        "field": "home_medication",
+        "value": "Semaglutide 1 mg SC weekly",
+        "unit": "",
+        "observed_time": null,
+        "status": "present",
+        "source_text": "Semaglutide 1 mg SC weekly"
+      },
+      {
+        "id": "f40",
+        "field": "home_medication",
+        "value": "Insulin glargine 24 units SC nightly",
+        "unit": "",
+        "observed_time": null,
+        "status": "present",
+        "source_text": "Insulin glargine 24 units SC nightly"
+      },
+      {
+        "id": "f41",
+        "field": "home_medication",
+        "value": "Atorvastatin 40 mg PO nightly",
+        "unit": "",
+        "observed_time": null,
+        "status": "present",
+        "source_text": "Atorvastatin 40 mg PO nightly"
+      },
+      {
+        "id": "f42",
+        "field": "home_medication",
+        "value": "Acetylsalicylic acid 81 mg PO daily",
+        "unit": "",
+        "observed_time": null,
+        "status": "present",
+        "source_text": "Acetylsalicylic acid 81 mg PO daily"
+      },
+      {
+        "id": "f43",
+        "field": "home_medication",
+        "value": "Pantoprazole 40 mg PO daily",
+        "unit": "",
+        "observed_time": null,
+        "status": "present",
+        "source_text": "Pantoprazole 40 mg PO daily"
+      }
+    ],
+    "rejected": [
+      {
+        "draft": {
+          "field": "cough",
+          "value": "",
+          "unit": "",
+          "observed_time": "",
+          "status": "absent",
+          "source_text": "denies cough"
+        },
+        "reasons": [
+          "source_text is not an exact quote from the note"
+        ]
+      },
+      {
+        "draft": {
+          "field": "prior_pci",
+          "value": "",
+          "unit": "",
+          "observed_time": "",
+          "status": "absent",
+          "source_text": "He has no known history of coronary revascularization"
+        },
+        "reasons": [
+          "source_text is not an exact quote from the note"
+        ]
+      },
+      {
+        "draft": {
+          "field": "prior_cabg",
+          "value": "",
+          "unit": "",
+          "observed_time": "",
+          "status": "absent",
+          "source_text": "He has no known history of coronary revascularization"
+        },
+        "reasons": [
+          "source_text is not an exact quote from the note"
+        ]
+      }
+    ],
+    "troponin_change": {
+      "first_id": "f20",
+      "second_id": "f21",
+      "first_value": 185.0,
+      "second_value": 342.0,
+      "unit": "ng/L",
+      "absolute_change": 157.0,
+      "percent_change": 84.9
+    }
+  },
+  "model_input": {
+    "age": 64.0,
+    "sex": "M",
+    "comorbidities": [
+      "Diabetes",
+      "Chronic kidney disease",
+      "Peripheral vascular disease"
+    ],
+    "prior_ischemic_heart_disease": false,
+    "troponin_ng_l": [
+      185.0,
+      342.0
+    ],
+    "ecg": {
+      "st_elevation": false,
+      "st_depression": false,
+      "t_inverted": true,
+      "q_pathological": true
+    },
+    "symptoms": {
+      "chest_discomfort": false,
+      "radiation": false,
+      "sweating": true,
+      "cough_or_fever": false
+    },
+    "resp_rate_first": 24.0
+  },
+  "mapping_notes": [
+    "age, sex, comorbidities, troponin, ECG and respiratory rate taken from the coded tables for encounter DEMO0001",
+    "age was not among the extracted facts; read from the note text ('Age: 64')",
+    "Q waves mapped to q_pathological: confirm they are pathological",
+    "comorbidities are matched by field name; check the list against the note (only the 14 table categories count, liver disease is not auto-mapped)"
+  ],
+  "input_sources": {
+    "age": "coded encounter tables",
+    "sex": "coded encounter tables",
+    "comorbidities": "coded encounter tables",
+    "troponin": "coded encounter tables",
+    "ecg": "coded encounter tables",
+    "respiratory_rate": "coded encounter tables"
+  },
+  "note_sha256": "d093c406150e344c2150b9cb991b5b7b73ee1f2990d33027ac944c3b004b5f5b",
+  "history": {
+    "patient_id": "shah-demo",
+    "transport": "local",
+    "fictional": true,
+    "sex": "M",
+    "items": [
+      {
+        "id": "h-cond-pad",
+        "kind": "condition",
+        "label": "Peripheral arterial disease",
+        "value": null,
+        "unit": "",
+        "text": "",
+        "date": "2023-04-03",
+        "date_meaning": "recorded since",
+        "source": "Condition/cond-pad"
+      },
+      {
+        "id": "h-cond-ckd",
+        "kind": "condition",
+        "label": "Chronic kidney disease stage G3b",
+        "value": null,
+        "unit": "",
+        "text": "",
+        "date": "2021-09-15",
+        "date_meaning": "recorded since",
+        "source": "Condition/cond-ckd"
+      },
+      {
+        "id": "h-cond-dyslipidemia",
+        "kind": "condition",
+        "label": "Dyslipidemia",
+        "value": null,
+        "unit": "",
+        "text": "",
+        "date": "2012-06-20",
+        "date_meaning": "recorded since",
+        "source": "Condition/cond-dyslipidemia"
+      },
+      {
+        "id": "h-cond-t2dm",
+        "kind": "condition",
+        "label": "Type 2 diabetes mellitus",
+        "value": null,
+        "unit": "",
+        "text": "",
+        "date": "2011-05-01",
+        "date_meaning": "recorded since",
+        "source": "Condition/cond-t2dm"
+      },
+      {
+        "id": "h-cond-htn",
+        "kind": "condition",
+        "label": "Hypertension",
+        "value": null,
+        "unit": "",
+        "text": "",
+        "date": "2009-02-10",
+        "date_meaning": "recorded since",
+        "source": "Condition/cond-htn"
+      },
+      {
+        "id": "h-ecg-2025-12",
+        "kind": "ecg",
+        "label": "12-lead ECG",
+        "value": null,
+        "unit": "",
+        "text": "Normal sinus rhythm at 78 beats/min. T-wave inversions and pathological Q waves. No ST-segment elevation or depression.",
+        "date": "2025-12-02",
+        "date_meaning": "performed",
+        "source": "DiagnosticReport/ecg-2025-12"
+      },
+      {
+        "id": "h-creat-2026-09",
+        "kind": "lab",
+        "label": "Creatinine",
+        "value": 178.0,
+        "unit": "µmol/L",
+        "text": "",
+        "date": "2026-09-18",
+        "date_meaning": "collected",
+        "source": "Observation/creat-2026-09"
+      },
+      {
+        "id": "h-creat-2026-06",
+        "kind": "lab",
+        "label": "Creatinine",
+        "value": 172.0,
+        "unit": "µmol/L",
+        "text": "",
+        "date": "2026-06-11",
+        "date_meaning": "collected",
+        "source": "Observation/creat-2026-06"
+      },
+      {
+        "id": "h-trop-2025-12",
+        "kind": "lab",
+        "label": "High-sensitivity troponin I",
+        "value": 31.0,
+        "unit": "ng/L",
+        "text": "",
+        "date": "2025-12-02",
+        "date_meaning": "collected",
+        "source": "Observation/trop-2025-12"
+      },
+      {
+        "id": "h-creat-2025-12",
+        "kind": "lab",
+        "label": "Creatinine",
+        "value": 164.0,
+        "unit": "µmol/L",
+        "text": "",
+        "date": "2025-12-02",
+        "date_meaning": "collected",
+        "source": "Observation/creat-2025-12"
+      },
+      {
+        "id": "h-enc-2025-12",
+        "kind": "encounter",
+        "label": "Emergency visit",
+        "value": null,
+        "unit": "",
+        "text": "Dizziness. Discharged home",
+        "date": "2025-12-02",
+        "date_meaning": "visit date",
+        "source": "Encounter/enc-2025-12"
+      }
+    ],
+    "warnings": []
+  }
+}

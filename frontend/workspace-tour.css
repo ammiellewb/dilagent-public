@@ -1,0 +1,307 @@
+/* The cutout is transparent and receives the underlying workspace's normal pointer events. */
+.guide-workspace {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #f8f6ed;
+  z-index: 100000;
+}
+#workspace-guide {
+  position: fixed;
+  inset: 0;
+  z-index: 100001;
+  pointer-events: none;
+  color: #fff7e6;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+#workspace-guide [hidden] {
+  display: none !important;
+}
+#workspace-guide .guide-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(23, 40, 35, 0.32);
+  backdrop-filter: blur(2.5px);
+  -webkit-backdrop-filter: blur(2.5px);
+  pointer-events: auto;
+}
+#workspace-guide .guide-ring {
+  position: absolute;
+  pointer-events: none;
+  border: 2px solid #fff6d7;
+  border-radius: 9px;
+  box-shadow:
+    0 0 0 2px #345f51,
+    0 1px 12px #1c322730;
+}
+#workspace-guide.guide-context .guide-backdrop {
+  background: rgba(23, 40, 35, 0.19);
+  backdrop-filter: blur(1px);
+  -webkit-backdrop-filter: blur(1px);
+}
+#workspace-guide.guide-setup .guide-backdrop {
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  pointer-events: none;
+}
+#workspace-guide .guide-leader {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+#workspace-guide .guide-leader path {
+  fill: none;
+  stroke: #ffe9aa;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 1px 1px #173429);
+}
+#workspace-guide .guide-card {
+  position: absolute;
+  pointer-events: auto;
+  box-sizing: border-box;
+  width: min(328px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  overflow: auto;
+  background: #193d35;
+  color: #fff7e6;
+  border: 1px solid #b3c2ab;
+  border-radius: 16px;
+  padding: 16px 18px 12px;
+  box-shadow: 0 10px 32px #10291d3b;
+  text-align: left;
+  line-height: 1.35;
+}
+#workspace-guide .guide-card header {
+  position: static;
+  background: transparent;
+  border: 0;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0;
+  margin: 0;
+}
+#workspace-guide .guide-character {
+  width: 42px;
+  height: 42px;
+  flex: none;
+  border-radius: 50%;
+  border: 1px solid #e5c48a;
+  background: #cfb184 url('demo-art/shift-story.webp') 15% 21%/620% auto;
+}
+#workspace-guide [data-character='patient'] .guide-character {
+  background-position: 94% 21%;
+}
+#workspace-guide .guide-credit {
+  flex: 1;
+  min-width: 0;
+}
+#workspace-guide .guide-credit small {
+  display: block;
+  color: #edcf93;
+  font:
+    600 10px/1.3 Consolas,
+    monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+#workspace-guide .guide-credit strong {
+  display: block;
+  color: #f6f2e5;
+  font-size: 13px;
+  font-weight: 600;
+  margin-top: 3px;
+}
+#workspace-guide .guide-card h2 {
+  margin: 14px 0 7px;
+  font:
+    normal 26px/1.07 Georgia,
+    serif;
+  letter-spacing: -0.025em;
+  color: #fffbeb;
+  text-wrap: balance;
+}
+#workspace-guide .guide-card p {
+  margin: 0;
+  color: #e5ecdf;
+  font:
+    normal 14px/1.48 'Segoe UI',
+    system-ui,
+    sans-serif;
+}
+#workspace-guide .guide-status:not(:empty) {
+  display: block;
+  margin-top: 7px;
+  color: #f5d998;
+  font-size: 12px;
+}
+#workspace-guide .guide-card footer {
+  display: flex;
+  width: auto;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 7px;
+  background: transparent;
+  color: inherit;
+  border: 0;
+  border-top: 1px solid #668074;
+  margin: 13px 0 0;
+  padding: 10px 0 0;
+}
+#workspace-guide .guide-count {
+  margin-right: auto;
+  color: #d5e0ce;
+  font:
+    12px Consolas,
+    monospace;
+}
+#workspace-guide button {
+  cursor: pointer;
+  border: 1px solid #80988b;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  min-height: 32px;
+  padding: 4px 10px;
+  font:
+    600 14px 'Segoe UI',
+    sans-serif;
+}
+#workspace-guide button:focus-visible {
+  outline: 3px solid #ffd38a;
+  outline-offset: 2px;
+}
+#workspace-guide button:disabled {
+  opacity: 0.38;
+  cursor: default;
+}
+#workspace-guide header button {
+  padding: 1px;
+  width: 27px;
+  min-height: 27px;
+  font: 18px/1 system-ui;
+  border: 0;
+}
+#workspace-guide header button:hover {
+  background: #32594c;
+}
+#workspace-guide [data-guide='next'] {
+  background: #f5eacb;
+  border-color: #f5eacb;
+  color: #173b32;
+  padding-inline: 14px;
+}
+#workspace-guide .guide-resume {
+  display: none;
+  pointer-events: auto;
+  position: absolute;
+  bottom: 16px;
+  right: 16px;
+  padding: 10px 14px;
+  background: #193d35;
+  color: white;
+}
+#workspace-guide.guide-paused > :not(.guide-resume) {
+  display: none;
+}
+#workspace-guide.guide-paused .guide-resume {
+  display: block;
+}
+#model-validation {
+  margin: 12px 0;
+  font-size: 14px;
+}
+#model-validation summary {
+  cursor: pointer;
+  color: #27554a;
+  font-weight: 600;
+}
+#model-validation figure {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 9px 0;
+  padding: 8px;
+  background: #fff;
+  border: 1px solid #d5ded5;
+  border-radius: 8px;
+}
+#model-validation figure > a {
+  display: block;
+  width: min(620px, 100%, 68vh);
+  flex: 0 1 auto;
+}
+#model-validation img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  height: auto;
+}
+#model-validation figcaption {
+  flex: 1 1 155px;
+  max-width: 24ch;
+  font-size: 14px;
+}
+@media (max-width: 650px) {
+  #workspace-guide .guide-card {
+    width: min(345px, calc(100vw - 24px));
+    padding: 11px 13px 9px;
+  }
+  #workspace-guide .guide-character {
+    width: 34px;
+    height: 34px;
+  }
+  #workspace-guide .guide-card h2 {
+    font-size: 21px;
+    margin: 8px 0 4px;
+  }
+  #workspace-guide .guide-card p {
+    font-size: 13px;
+    line-height: 1.38;
+  }
+  #workspace-guide .guide-card footer {
+    margin: 8px 0 0;
+    padding-top: 7px;
+  }
+}
+
+#workspace-guide [data-guide='sample'] {
+  margin-top: 8px;
+  color: #f5dfa6;
+  font-size: 12px;
+}
+
+#workspace-guide .guide-script {color:#e9e7d3;font:12px "Segoe UI",sans-serif;text-underline-offset:3px;margin-right:4px}
+.tour-launch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 8px;
+  background: #235542;
+  color: white;
+  font: inherit;
+  font-weight: 650;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.tour-launch:hover { background: #183e30; }
+.tour-launch:focus-visible { outline: 3px solid #608970; outline-offset: 2px; }
+.tour-launch span { font-size: .8em; }
+@media (max-width: 520px) {
+  .desk-bar:has(.tour-launch) { height: auto; min-height: 51px; flex-wrap: wrap; gap: 4px 12px; padding-block: 4px; }
+  .desk-actions:has(.tour-launch) { max-width: 100%; flex-wrap: wrap; justify-content: flex-end; margin-left: auto; }
+  .tour-launch { min-height: 44px; padding-inline: 10px; }
+}

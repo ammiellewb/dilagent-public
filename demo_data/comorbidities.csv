@@ -1,0 +1,22 @@
+encounter_num,comorbidity
+DEMO0001,Diabetes
+DEMO0001,Chronic kidney disease
+DEMO0001,Peripheral vascular disease
+DEMO0002,Diabetes
+DEMO0003,Diabetes
+DEMO0003,Rheumatic/connective-tissue disease
+DEMO0005,"Chronic pulmonary disease, including COPD"
+DEMO0005,Dementia
+DEMO0006,Chronic kidney disease
+DEMO0006,Congestive heart failure
+DEMO0006,Diabetes
+DEMO0006,Peripheral vascular disease
+DEMO0007,Dementia
+DEMO0007,Cerebrovascular disease
+DEMO0008,Peptic ulcer disease
+DEMO0009,Diabetes
+DEMO0009,Chronic kidney disease
+DEMO0011,Malignancy
+DEMO0011,Mild liver disease
+DEMO0012,Congestive heart failure
+DEMO0012,Chronic kidney disease

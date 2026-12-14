@@ -1,0 +1,8 @@
+# FICTIONAL VARIANT NOTE - written for testing only; not a real patient and not part of the official case.
+Ms. Okafor is a 61-year-old woman who presents with shortness of breath and diaphoresis since this morning. She denies chest pain. No syncope.
+History: type 2 diabetes, hypertension. Former smoker.
+Home medications: aspirin 81 mg daily, metformin 500 mg twice daily.
+Vitals on arrival: HR 104, BP 152/88, SpO2 95% on room air.
+ECG: sinus rhythm at a rate of 101 with ST depression in V4-V6. No prior ECG available for comparison.
+Initial high-sensitivity troponin I 52 ng/L; repeat at 3 hours 118 ng/L.
+In the ED she was given aspirin 324 mg chewed.

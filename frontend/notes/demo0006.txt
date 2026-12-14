@@ -1,0 +1,8 @@
+# FICTIONAL demo note assembled from demo_data/ for DEMO0006 by make_roster_notes.py; not a real patient.
+69-year-old man with one week of worsening swelling in both legs, passing less urine and feeling weak. No chest pain, no sweating, no breathlessness at rest. No fever or cough. History of stage 4 chronic kidney disease, heart failure, type 2 diabetes and peripheral vascular disease. Left bundle branch block is documented on earlier ECGs.
+Recorded conditions: Chronic kidney disease, Congestive heart failure, Diabetes, Peripheral vascular disease.
+Vitals at 24 min after arrival: systolic BP 162 mmHg, diastolic BP 88 mmHg, heart rate 76 bpm, respiratory rate 18 breaths/min, temperature 36.6 °C.
+ECG at 54 min after arrival: rhythm normal sinus, ST segment normal, T waves nonspecific abnormality, Q waves normal.
+Initial high-sensitivity troponin I drawn at 0.8 h after arrival: 61 ng/L.
+Repeat high-sensitivity troponin I drawn at 3.8 h after arrival: 64 ng/L.
+Initial labs: haemoglobin 98 g/L, wbc 7.9 10^9/L, sodium 134 mmol/L, potassium 5.3 mmol/L, creatinine 274 umol/L, glucose 8.8 mmol/L, urea 19.5 mmol/L.

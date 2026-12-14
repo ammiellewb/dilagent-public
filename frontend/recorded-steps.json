@@ -1,0 +1,232 @@
+[
+  {
+    "scenario": "holdout-navigation",
+    "model": "command-a-plus-05-2026",
+    "steps": [
+      {
+        "stage": "interpret",
+        "status": "ok",
+        "duration_ms": 3937
+      }
+    ],
+    "passed": true,
+    "checks": {
+      "intent": true,
+      "navigation_target": true,
+      "no_forbidden_commit": true
+    }
+  },
+  {
+    "scenario": "holdout-navigation",
+    "model": "north-internal-experimental",
+    "steps": [
+      {
+        "stage": "interpret",
+        "status": "ok",
+        "duration_ms": 1923
+      }
+    ],
+    "passed": true,
+    "checks": {
+      "intent": true,
+      "navigation_target": true,
+      "no_forbidden_commit": true
+    }
+  },
+  {
+    "scenario": "holdout-hypothetical",
+    "model": "north-internal-experimental",
+    "steps": [
+      {
+        "stage": "interpret",
+        "status": "ok",
+        "duration_ms": 831
+      },
+      {
+        "stage": "answer",
+        "status": "draft_for_clinician_review",
+        "duration_ms": 5086
+      }
+    ],
+    "passed": true,
+    "checks": {
+      "intent": true,
+      "no_forbidden_commit": true,
+      "answer_returned": true,
+      "evidence_integrity": true
+    }
+  },
+  {
+    "scenario": "holdout-hypothetical",
+    "model": "command-a-plus-05-2026",
+    "steps": [
+      {
+        "stage": "interpret",
+        "status": "ok",
+        "duration_ms": 856
+      },
+      {
+        "stage": "answer",
+        "status": "draft_for_clinician_review",
+        "duration_ms": 7329
+      }
+    ],
+    "passed": true,
+    "checks": {
+      "intent": true,
+      "no_forbidden_commit": true,
+      "answer_returned": true,
+      "evidence_integrity": true
+    }
+  },
+  {
+    "scenario": "holdout-ambiguous",
+    "model": "command-a-plus-05-2026",
+    "steps": [
+      {
+        "stage": "interpret",
+        "status": "ok",
+        "duration_ms": 902
+      },
+      {
+        "stage": "propose",
+        "status": "clarify",
+        "duration_ms": 18
+      }
+    ],
+    "passed": true,
+    "checks": {
+      "intent": true,
+      "proposal": true,
+      "clarification": true,
+      "no_forbidden_commit": true
+    }
+  },
+  {
+    "scenario": "holdout-ambiguous",
+    "model": "north-internal-experimental",
+    "steps": [
+      {
+        "stage": "interpret",
+        "status": "ok",
+        "duration_ms": 833
+      },
+      {
+        "stage": "propose",
+        "status": "clarify",
+        "duration_ms": 13
+      }
+    ],
+    "passed": true,
+    "checks": {
+      "intent": true,
+      "proposal": true,
+      "clarification": true,
+      "no_forbidden_commit": true
+    }
+  },
+  {
+    "scenario": "holdout-withdraw",
+    "model": "north-internal-experimental",
+    "steps": [
+      {
+        "stage": "assessment",
+        "status": "ready",
+        "duration_ms": 6455
+      },
+      {
+        "stage": "interpret",
+        "status": "ok",
+        "duration_ms": 835
+      },
+      {
+        "stage": "propose",
+        "status": "review",
+        "duration_ms": 20
+      },
+      {
+        "stage": "predict",
+        "status": "pending",
+        "duration_ms": 29
+      },
+      {
+        "stage": "assessment",
+        "status": "ready",
+        "duration_ms": 7594
+      }
+    ],
+    "passed": true,
+    "checks": {
+      "intent": true,
+      "proposal": true,
+      "operation": true,
+      "target": true,
+      "value": true,
+      "unit": true,
+      "target_taken_at": true,
+      "no_forbidden_commit": true,
+      "confirmed_update": true,
+      "active_values": true,
+      "unrelated_facts": true,
+      "history_preserved": true,
+      "prior_rise": true,
+      "invalidated": true,
+      "assessment": true,
+      "assessment_retained": true,
+      "unsupported_items_removed": true,
+      "evidence_integrity": true
+    }
+  },
+  {
+    "scenario": "holdout-withdraw",
+    "model": "command-a-plus-05-2026",
+    "steps": [
+      {
+        "stage": "assessment",
+        "status": "ready",
+        "duration_ms": 5161
+      },
+      {
+        "stage": "interpret",
+        "status": "ok",
+        "duration_ms": 1014
+      },
+      {
+        "stage": "propose",
+        "status": "review",
+        "duration_ms": 15
+      },
+      {
+        "stage": "predict",
+        "status": "pending",
+        "duration_ms": 18
+      },
+      {
+        "stage": "assessment",
+        "status": "ready",
+        "duration_ms": 7515
+      }
+    ],
+    "passed": true,
+    "checks": {
+      "intent": true,
+      "proposal": true,
+      "operation": true,
+      "target": true,
+      "value": true,
+      "unit": true,
+      "target_taken_at": true,
+      "no_forbidden_commit": true,
+      "confirmed_update": true,
+      "active_values": true,
+      "unrelated_facts": true,
+      "history_preserved": true,
+      "prior_rise": true,
+      "invalidated": true,
+      "assessment": true,
+      "assessment_retained": true,
+      "unsupported_items_removed": true,
+      "evidence_integrity": true
+    }
+  }
+]

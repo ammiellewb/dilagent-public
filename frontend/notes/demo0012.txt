@@ -1,0 +1,8 @@
+# FICTIONAL demo note assembled from demo_data/ for DEMO0012 by make_roster_notes.py; not a real patient.
+62-year-old man with five days of increasing breathlessness, now unable to lie flat, and swelling of both ankles. He ran out of his water tablets last week. No chest pain, no sweating. No fever or cough. History of heart failure with a weak heart muscle and stage 3 chronic kidney disease. Coronary angiogram two years ago showed no blockages.
+Recorded conditions: Congestive heart failure, Chronic kidney disease.
+Vitals at 12 min after arrival: systolic BP 142 mmHg, diastolic BP 90 mmHg, heart rate 118 bpm, respiratory rate 26 breaths/min, temperature 36.6 °C.
+ECG at 24 min after arrival: rhythm atrial fibrillation, ST segment normal, T waves nonspecific abnormality, Q waves normal.
+Initial high-sensitivity troponin I drawn at 0.6 h after arrival: 38 ng/L.
+Repeat high-sensitivity troponin I drawn at 3.5 h after arrival: 41 ng/L.
+Initial labs: haemoglobin 128 g/L, wbc 8.3 10^9/L, sodium 133 mmol/L, potassium 4.9 mmol/L, creatinine 131 umol/L, glucose 6.9 mmol/L, urea 12.0 mmol/L.

@@ -1,0 +1,8 @@
+# FICTIONAL demo note assembled from demo_data/ for DEMO0002 by make_roster_notes.py; not a real patient.
+58-year-old man woken from sleep one hour ago by heavy central chest pressure radiating to the left arm and jaw, with sweating and nausea. The pain has not eased with rest. No shortness of breath at rest, no fever, no cough. History of type 2 diabetes and dyslipidemia; current smoker. No previous heart attack, stent or bypass surgery.
+Recorded conditions: Diabetes.
+Vitals at 6 min after arrival: systolic BP 156 mmHg, diastolic BP 96 mmHg, heart rate 108 bpm, respiratory rate 22 breaths/min, temperature 36.7 °C.
+ECG at 9 min after arrival: rhythm sinus tachycardia, ST segment elevation, T waves normal, Q waves normal, anterior leads.
+Initial high-sensitivity troponin I drawn at 0.3 h after arrival: 420 ng/L.
+Repeat high-sensitivity troponin I drawn at 3.2 h after arrival: 2900 ng/L.
+Initial labs: haemoglobin 147 g/L, wbc 12.1 10^9/L, sodium 139 mmol/L, potassium 4.1 mmol/L, creatinine 88 umol/L, glucose 9.6 mmol/L.

@@ -1,0 +1,3824 @@
+[
+ {
+  "id": "DEMO0001",
+  "facts": [
+   {
+    "id": "f1",
+    "field": "sex",
+    "value": "male",
+    "unit": "",
+    "observed_time": null,
+    "status": "present",
+    "source_text": "man"
+   },
+   {
+    "id": "f2",
+    "field": "chief_complaint",
+    "value": "shortness of breath and diaphoresis",
+    "unit": "",
+    "observed_time": null,
+    "status": "present",
+    "source_text": "shortness of breath and diaphoresis"
+   },
+   {
+    "id": "f3",
+    "field": "chest_pain",
+    "value": "",
+    "unit": "",
+    "observed_time": null,
+    "status": "absent",
+    "source_text": "denies chest pain"
+   },
+   {
+    "id": "f4",
+    "field": "dyspnea",
+    "value": "",
+    "unit": "",
+    "observed_time": null,
+    "status": "present",
+    "source_text": "shortness of breath"
+   },
+   {
+    "id": "f5",
+    "field": "diaphoresis",
+    "value": "",
+    "unit": "",
+    "observed_time": null,
+    "status": "present",
+    "source_text": "diaphoresis"
+   },
+   {
+    "id": "f6",
+    "field": "nausea",
+    "value": "",
+    "unit": "",
+    "observed_time": null,
+    "status": "present",
+    "source_text": "nausea"
+   },
+   {
+    "id": "f7",
+    "field": "fever",
+    "value": "",
+    "unit": "",
+    "observed_time": null,
+    "status": "absent",
+    "source_text": "denies fever"
+   },
+   {
+    "id": "f8",
+    "field": "diabetes",
+    "value": "type 2 diabetes for 15 years",
+    "unit": "",
+    "observed_time": null,
+    "status": "present",
+    "source_text": "type 2 diabetes for 15 years"
+   },
+   {
+    "id": "f9",
+    "field": "ckd",
+    "value": "CKD stage G3b",
+    "unit": "",
+    "observed_time": null,
+    "status": "present",
+    "source_text": "CKD stage G3b"
+   },
+   {
+    "id": "f10",
+    "field": "hypertension",
+    "value": "hypertension",
+    "unit": "",
+    "observed_time": null,
+    "status": "present",
+    "source_text": "hypertension"
+   },
+   {
+    "id": "f11",
+    "field": "dyslipidemia",
+    "value": "dyslipidemia",
+    "unit": "",
+    "observed_time": null,
+    "status": "present",
+    "source_text": "dyslipidemia"
+   },
+   {
+    "id": "f12",
+    "field": "peripheral_vascular_disease",
+    "value": "peripheral arterial disease",
+    "unit": "",
+    "observed_time": null,
+    "status": "present",
+    "source_text": "peripheral arterial disease"
+   },
+   {
+    "id": "f13",
+    "field": "obesity",
+    "value": "obesity",
+    "unit": "",
+    "observed_time": null,
+    "status": "present",
+    "source_text": "obesity"
+   },
+   {
+    "id": "f14",
+    "field": "obstructive_sleep_apnea",
+    "value": "obstructive sleep apnea on CPAP",
+    "unit": "",
+    "observed_time": null,
+    "status": "present",
+    "source_text": "obstructive sleep apnea on CPAP"
+   },
+   {
+    "id": "f15",
+    "field": "gastroesophageal_reflux_disease",
+    "value": "gastroesophageal reflux disease",
+    "unit": "",
+    "observed_time": null,
+    "status": "present",
+    "source_text": "gastroesophageal reflux disease"
+   },
+   {
+    "id": "f16",
+    "field": "prior_mi",
+    "value": "",
+    "unit": "",
+    "observed_time": null,
+    "status": "absent",
+    "source_text": "no known history of myocardial infarction"
+   }
+  ],
+  "rejected": [
+   {
+    "draft": {
+     "field": "age",
+     "value": "64",
+     "unit": "years",
+     "observed_time": "",
+     "status": "present",
+     "source_text": "64-year-old"
+    },
+    "reasons": [
+     "unit 'years' not written in source_text"
+    ]
+   },
+   {
+    "draft": {
+     "field": "cough",
+     "value": "",
+     "unit": "",
+     "observed_time": "",
+     "status": "absent",
+     "source_text": "denies cough"
+    },
+    "reasons": [
+     "source_text is not an exact quote from the note"
+    ]
+   }
+  ],
+  "input": {
+   "age": 64.0,
+   "sex": "M",
+   "comorbidities": [
+    "Diabetes",
+    "Chronic kidney disease",
+    "Peripheral vascular disease"
+   ],
+   "prior_ischemic_heart_disease": false,
+   "troponin_ng_l": [
+    185.0,
+    342.0
+   ],
+   "ecg": {
+    "st_elevation": false,
+    "st_depression": false,
+    "t_inverted": true,
+    "q_pathological": true
+   },
+   "symptoms": {
+    "chest_discomfort": false,
+    "radiation": false,
+    "sweating": true,
+    "cough_or_fever": false
+   },
+   "resp_rate_first": 24.0
+  },
+  "mapping_notes": [
+   "comorbidities are matched by field name; check the list against the note (only the 14 table categories count, liver disease is not auto-mapped)",
+   "age not found in the facts: the model will impute it",
+   "respiratory rate not found in the facts: the model will impute it"
+  ],
+  "prediction": {
+   "model_status": "ready",
+   "model": {
+    "name": "logistic_regression",
+    "target": "myocardial_infarction",
+    "window_hours": 6.0,
+    "n_features": 20,
+    "training": {
+     "n": 12000,
+     "mi": 637
+    },
+    "source": "rounded fixture"
+   },
+   "probability": 0.0352,
+   "interval": null,
+   "prevalence": 0.0531,
+   "features": {
+    "age": 72.0,
+    "male": 1.0,
+    "cm_count": 3.0,
+    "cm_ckd": 1.0,
+    "cm_heart_failure": 0.0,
+    "hx_ischemic_heart_disease": 0.0,
+    "trop_measured": 0.0,
+    "trop_repeated": 0.0,
+    "trop_log_max": 0.0,
+    "trop_abs_log_change": 0.0,
+    "ecg_done": 0.0,
+    "ecg_st_elevation": 0.0,
+    "ecg_st_depression": 0.0,
+    "ecg_t_inverted": 0.0,
+    "ecg_q_pathological": 0.0,
+    "sx_chest_discomfort": 0.0,
+    "sx_radiation": 0.0,
+    "sx_sweating": 1.0,
+    "sx_cough_fever": 0.0,
+    "resp_rate_first": 18.0
+   },
+   "imputed": [
+    "age",
+    "resp_rate_first"
+   ],
+   "contributions": [
+    {
+     "feature": "ecg_done",
+     "value": 0.0,
+     "log_odds": -0.621
+    },
+    {
+     "feature": "sx_sweating",
+     "value": 1.0,
+     "log_odds": 0.5646
+    },
+    {
+     "feature": "trop_log_max",
+     "value": 0.0,
+     "log_odds": -0.4563
+    },
+    {
+     "feature": "cm_ckd",
+     "value": 1.0,
+     "log_odds": 0.4126
+    },
+    {
+     "feature": "trop_measured",
+     "value": 0.0,
+     "log_odds": 0.3269
+    },
+    {
+     "feature": "cm_count",
+     "value": 3.0,
+     "log_odds": 0.3153
+    },
+    {
+     "feature": "male",
+     "value": 1.0,
+     "log_odds": 0.2042
+    },
+    {
+     "feature": "hx_ischemic_heart_disease",
+     "value": 0.0,
+     "log_odds": -0.133
+    },
+    {
+     "feature": "trop_abs_log_change",
+     "value": 0.0,
+     "log_odds": -0.1025
+    },
+    {
+     "feature": "trop_repeated",
+     "value": 0.0,
+     "log_odds": 0.0788
+    },
+    {
+     "feature": "sx_chest_discomfort",
+     "value": 0.0,
+     "log_odds": -0.0758
+    },
+    {
+     "feature": "ecg_st_depression",
+     "value": 0.0,
+     "log_odds": -0.0675
+    },
+    {
+     "feature": "ecg_t_inverted",
+     "value": 0.0,
+     "log_odds": -0.0614
+    },
+    {
+     "feature": "ecg_st_elevation",
+     "value": 0.0,
+     "log_odds": -0.058
+    },
+    {
+     "feature": "sx_cough_fever",
+     "value": 0.0,
+     "log_odds": 0.0458
+    },
+    {
+     "feature": "ecg_q_pathological",
+     "value": 0.0,
+     "log_odds": -0.0445
+    },
+    {
+     "feature": "age",
+     "value": 72.0,
+     "log_odds": 0.028
+    },
+    {
+     "feature": "cm_heart_failure",
+     "value": 0.0,
+     "log_odds": 0.0249
+    },
+    {
+     "feature": "resp_rate_first",
+     "value": 18.0,
+     "log_odds": -0.0196
+    },
+    {
+     "feature": "sx_radiation",
+     "value": 0.0,
+     "log_odds": -0.0147
+    }
+   ],
+   "warnings": [
+    "No uncertainty interval: the model file has no bootstrap section"
+   ]
+  },
+  "combined_input": {
+   "age": 64.0,
+   "sex": "M",
+   "comorbidities": [
+    "Diabetes",
+    "Chronic kidney disease",
+    "Peripheral vascular disease"
+   ],
+   "prior_ischemic_heart_disease": false,
+   "troponin_ng_l": [
+    185.0,
+    342.0
+   ],
+   "ecg": {
+    "st_elevation": false,
+    "st_depression": false,
+    "t_inverted": true,
+    "q_pathological": true
+   },
+   "symptoms": {
+    "chest_discomfort": false,
+    "radiation": false,
+    "sweating": true,
+    "cough_or_fever": false
+   },
+   "resp_rate_first": 24.0
+  },
+  "combined_probability": 0.6159,
+  "note_only_tables_probability": 0.6159
+ },
+ {
+  "id": "DEMO0002",
+  "facts": [
+   {
+    "id": "f1",
+    "field": "age",
+    "value": "58",
+    "unit": "",
+    "observed_time": null,
+    "status": "present",
+    "source_text": "58-year-old"
+   },
+   {
+    "id": "f2",
+    "field": "sex",
+    "value": "man",
+    "unit": "",
+    "observed_time": null,
+    "status": "present",
+    "source_text": "man"
+   },
+   {
+    "id": "f3",
+    "field": "chief_complaint",
+    "value": "heavy central chest pressure radiating to the left arm and jaw, with sweating and nausea",
+    "unit": "",
+    "observed_time": null,
+    "status": "present",
+    "source_text": "heavy central chest pressure radiating to the left arm and jaw, with sweating and nausea"
+   },
+   {
+    "id": "f4",
+    "field": "chest_pain",
+    "value": "heavy central chest pressure",
+    "unit": "",
+    "observed_time": null,
+    "status": "present",
+    "source_text": "heavy central chest pressure"
+   },
+   {
+    "id": "f5",
+    "field": "diaphoresis",
+    "value": "sweating",
+    "unit": "",
+    "observed_time": null,
+    "status": "present",
+    "source_text": "sweating"
+   },
+   {
+    "id": "f6",
+    "field": "nausea",
+    "value": "nausea",
+    "unit": "",
+    "observed_time": null,
+    "status": "present",
+    "source_text": "nausea"
+   },
+   {
+    "id": "f7",
+    "field": "radiation_of_pain",
+    "value": "radiating to the left arm and jaw",
+    "unit": "",
+    "observed_time": null,
+    "status": "present",
+    "source_text": "radiating to the left arm and jaw"
+   },
+   {
+    "id": "f8",
+    "field": "dyspnea",
+    "value": "",
+    "unit": "",
+    "observed_time": null,
+    "status": "absent",
+    "source_text": "No shortness of breath at rest"
+   },
+   {
+    "id": "f9",
+    "field": "fever",
+    "value": "",
+    "unit": "",
+    "observed_time": null,
+    "status": "absent",
+    "source_text": "no fever"
+   },
+   {
+    "id": "f10",
+    "field": "cough",
+    "value": "",
+    "unit": "",
+    "observed_time": null,
+    "status": "absent",
+    "source_text": "no cough"
+   },
+   {
+    "id": "f11",
+    "field": "diabetes",
+    "value": "type 2 diabetes",
+    "unit": "",
+    "observed_time": null,
+    "status": "present",
+    "source_text": "type 2 diabetes"
+   },
+   {
+    "id": "f12",
+    "field": "dyslipidemia",
+    "value": "dyslipidemia",
+    "unit": "",
+    "observed_time": null,
+    "status": "present",
+    "source_text": "dyslipidemia"
+   },
+   {
+    "id": "f13",
+    "field": "smoking",
+    "value": "current smoker",
+    "unit": "",
+    "observed_time": null,
+    "status": "present",
+    "source_text": "current smoker"
+   },
+   {
+    "id": "f14",
+    "field": "prior_mi",
+    "value": "",
+    "unit": "",
+    "observed_time": null,
+    "status": "absent",
+    "source_text": "No previous heart attack"
+   },
+   {
+    "id": "f15",
+    "field": "prior_pci",
+    "value": "",
+    "unit": "",
+    "observed_time": null,
+    "status": "absent",
+    "source_text": "No previous heart attack, stent"
+   },
+   {
+    "id": "f16",
+    "field": "prior_cabg",
+    "value": "",
+    "unit": "",
+    "observed_time": null,
+    "status": "absent",
+    "source_text": "No previous heart attack, stent or bypass surgery."
+   }
+  ],
+  "rejected": [],
+  "input": {
+   "age": 58.0,
+   "sex": "M",
+   "comorbidities": [
+    "Diabetes"
+   ],
+   "prior_ischemic_heart_disease": false,
+   "troponin_ng_l": [
+    420.0,
+    2900.0
+   ],
+   "ecg": {
+    "st_elevation": true,
+    "st_depression": false,
+    "t_inverted": false,
+    "q_pathological": false
+   },
+   "symptoms": {
+    "chest_discomfort": true,
+    "radiation": true,
+    "sweating": true,
+    "cough_or_fever": false
+   },
+   "resp_rate_first": 22.0
+  },
+  "mapping_notes": [
+   "comorbidities are matched by field name; check the list against the note (only the 14 table categories count, liver disease is not auto-mapped)",
+   "respiratory rate not found in the facts: the model will impute it"
+  ],
+  "prediction": {
+   "model_status": "ready",
+   "model": {
+    "name": "logistic_regression",
+    "target": "myocardial_infarction",
+    "window_hours": 6.0,
+    "n_features": 20,
+    "training": {
+     "n": 12000,
+     "mi": 637
+    },
+    "source": "rounded fixture"
+   },
+   "probability": 0.0543,
+   "interval": null,
+   "prevalence": 0.0531,
+   "features": {
+    "age": 58.0,
+    "male": 1.0,
+    "cm_count": 1.0,
+    "cm_ckd": 0.0,
+    "cm_heart_failure": 0.0,
+    "hx_ischemic_heart_disease": 0.0,
+    "trop_measured": 0.0,
+    "trop_repeated": 0.0,
+    "trop_log_max": 0.0,
+    "trop_abs_log_change": 0.0,
+    "ecg_done": 0.0,
+    "ecg_st_elevation": 0.0,
+    "ecg_st_depression": 0.0,
+    "ecg_t_inverted": 0.0,
+    "ecg_q_pathological": 0.0,
+    "sx_chest_discomfort": 1.0,
+    "sx_radiation": 1.0,
+    "sx_sweating": 1.0,
+    "sx_cough_fever": 0.0,
+    "resp_rate_first": 18.0
+   },
+   "imputed": [
+    "resp_rate_first"
+   ],
+   "contributions": [
+    {
+     "feature": "sx_radiation",
+     "value": 1.0,
+     "log_odds": 0.759
+    },
+    {
+     "feature": "ecg_done",
+     "value": 0.0,
+     "log_odds": -0.621
+    },
+    {
+     "feature": "sx_chest_discomfort",
+     "value": 1.0,
+     "log_odds": 0.6197
+    },
+    {
+     "feature": "sx_sweating",
+     "value": 1.0,
+     "log_odds": 0.5646
+    },
+    {
+     "feature": "trop_log_max",
+     "value": 0.0,
+     "log_odds": -0.4563
+    },
+    {
+     "feature": "trop_measured",
+     "value": 0.0,
+     "log_odds": 0.3269
+    },
+    {
+     "feature": "male",
+     "value": 1.0,
+     "log_odds": 0.2042
+    },
+    {
+     "feature": "age",
+     "value": 58.0,
+     "log_odds": -0.1342
+    },
+    {
+     "feature": "hx_ischemic_heart_disease",
+     "value": 0.0,
+     "log_odds": -0.133
+    },
+    {
+     "feature": "trop_abs_log_change",
+     "value": 0.0,
+     "log_odds": -0.1025
+    },
+    {
+     "feature": "cm_count",
+     "value": 1.0,
+     "log_odds": -0.0798
+    },
+    {
+     "feature": "trop_repeated",
+     "value": 0.0,
+     "log_odds": 0.0788
+    },
+    {
+     "feature": "ecg_st_depression",
+     "value": 0.0,
+     "log_odds": -0.0675
+    },
+    {
+     "feature": "ecg_t_inverted",
+     "value": 0.0,
+     "log_odds": -0.0614
+    },
+    {
+     "feature": "ecg_st_elevation",
+     "value": 0.0,
+     "log_odds": -0.058
+    },
+    {
+     "feature": "cm_ckd",
+     "value": 0.0,
+     "log_odds": -0.0458
+    },
+    {
+     "feature": "sx_cough_fever",
+     "value": 0.0,
+     "log_odds": 0.0458
+    },
+    {
+     "feature": "ecg_q_pathological",
+     "value": 0.0,
+     "log_odds": -0.0445
+    },
+    {
+     "feature": "cm_heart_failure",
+     "value": 0.0,
+     "log_odds": 0.0249
+    },
+    {
+     "feature": "resp_rate_first",
+     "value": 18.0,
+     "log_odds": -0.0196
+    }
+   ],
+   "warnings": [
+    "No uncertainty interval: the model file has no bootstrap section"
+   ]
+  },
+  "combined_input": {
+   "age": 58.0,
+   "sex": "M",
+   "comorbidities": [
+    "Diabetes"
+   ],
+   "prior_ischemic_heart_disease": false,
+   "troponin_ng_l": [
+    420.0,
+    2900.0
+   ],
+   "ecg": {
+    "st_elevation": true,
+    "st_depression": false,
+    "t_inverted": false,
+    "q_pathological": false
+   },
+   "symptoms": {
+    "chest_discomfort": true,
+    "radiation": true,
+    "sweating": true,
+    "cough_or_fever": false
+   },
+   "resp_rate_first": 22.0
+  },
+  "combined_probability": 0.9915,
+  "note_only_tables_probability": 0.9915
+ },
+ {
+  "id": "DEMO0003",
+  "facts": [
+   {
+    "id": "f1",
+    "field": "sex",
+    "value": "woman",
+    "unit": "",
+    "observed_time": null,
+    "status": "present",
+    "source_text": "woman"
+   },
+   {
+    "id": "f2",
+    "field": "nausea",
+    "value": "",
+    "unit": "",
+    "observed_time": null,
+    "status": "present",
+    "source_text": "nausea"
+   },
+   {
+    "id": "f3",
+    "field": "vomiting",
+    "value": "",
+    "unit": "",
+    "observed_time": null,
+    "status": "present",
+    "source_text": "vomiting"
+   },
+   {
+    "id": "f4",
+    "field": "indigestion",
+    "value": "",
+    "unit": "",
+    "observed_time": null,
+    "status": "present",
+    "source_text": "indigestion"
+   },
+   {
+    "id": "f5",
+    "field": "chest_pain",
+    "value": "",
+    "unit": "",
+    "observed_time": null,
+    "status": "absent",
+    "source_text": "does not describe chest pain"
+   },
+   {
+    "id": "f6",
+    "field": "diaphoresis",
+    "value": "",
+    "unit": "",
+    "observed_time": null,
+    "status": "absent",
+    "source_text": "does not describe chest pain, arm pain or sweating."
+   },
+   {
+    "id": "f7",
+    "field": "cough",
+    "value": "",
+    "unit": "",
+    "observed_time": null,
+    "status": "absent",
+    "source_text": "No fever or cough."
+   },
+   {
+    "id": "f8",
+    "field": "fever",
+    "value": "",
+    "unit": "",
+    "observed_time": null,
+    "status": "absent",
+    "source_text": "No fever or cough."
+   },
+   {
+    "id": "f9",
+    "field": "diabetes",
+    "value": "type 2 diabetes",
+    "unit": "",
+    "observed_time": "20 years",
+    "status": "present",
+    "source_text": "type 2 diabetes"
+   },
+   {
+    "id": "f10",
+    "field": "connective_tissue_disease",
+    "value": "rheumatoid arthritis",
+    "unit": "",
+    "observed_time": null,
+    "status": "present",
+    "source_text": "rheumatoid arthritis"
+   },
+   {
+    "id": "f11",
+    "field": "heart_disease",
+    "value": "",
+    "unit": "",
+    "observed_time": null,
+    "status": "absent",
+    "source_text": "No known heart disease."
+   }
+  ],
+  "rejected": [
+   {
+    "draft": {
+     "field": "age",
+     "value": "72",
+     "unit": "years",
+     "observed_time": "",
+     "status": "present",
+     "source_text": "72-year-old"
+    },
+    "reasons": [
+     "unit 'years' not written in source_text"
+    ]
+   }
+  ],
+  "input": {
+   "age": 72.0,
+   "sex": "F",
+   "comorbidities": [
+    "Diabetes",
+    "Rheumatic/connective-tissue disease"
+   ],
+   "prior_ischemic_heart_disease": false,
+   "troponin_ng_l": [
+    48.0,
+    131.0
+   ],
+   "ecg": {
+    "st_elevation": false,
+    "st_depression": true,
+    "t_inverted": true,
+    "q_pathological": false
+   },
+   "symptoms": {
+    "chest_discomfort": false,
+    "radiation": false,
+    "sweating": false,
+    "cough_or_fever": false
+   },
+   "resp_rate_first": 20.0
+  },
+  "mapping_notes": [
+   "comorbidities are matched by field name; check the list against the note (only the 14 table categories count, liver disease is not auto-mapped)",
+   "age not found in the facts: the model will impute it",
+   "respiratory rate not found in the facts: the model will impute it"
+  ],
+  "prediction": {
+   "model_status": "ready",
+   "model": {
+    "name": "logistic_regression",
+    "target": "myocardial_infarction",
+    "window_hours": 6.0,
+    "n_features": 20,
+    "training": {
+     "n": 12000,
+     "mi": 637
+    },
+    "source": "rounded fixture"
+   },
+   "probability": 0.0069,
+   "interval": null,
+   "prevalence": 0.0531,
+   "features": {
+    "age": 72.0,
+    "male": 0.0,
+    "cm_count": 2.0,
+    "cm_ckd": 0.0,
+    "cm_heart_failure": 0.0,
+    "hx_ischemic_heart_disease": 0.0,
+    "trop_measured": 0.0,
+    "trop_repeated": 0.0,
+    "trop_log_max": 0.0,
+    "trop_abs_log_change": 0.0,
+    "ecg_done": 0.0,
+    "ecg_st_elevation": 0.0,
+    "ecg_st_depression": 0.0,
+    "ecg_t_inverted": 0.0,
+    "ecg_q_pathological": 0.0,
+    "sx_chest_discomfort": 0.0,
+    "sx_radiation": 0.0,
+    "sx_sweating": 0.0,
+    "sx_cough_fever": 0.0,
+    "resp_rate_first": 18.0
+   },
+   "imputed": [
+    "age",
+    "resp_rate_first"
+   ],
+   "contributions": [
+    {
+     "feature": "ecg_done",
+     "value": 0.0,
+     "log_odds": -0.621
+    },
+    {
+     "feature": "trop_log_max",
+     "value": 0.0,
+     "log_odds": -0.4563
+    },
+    {
+     "feature": "trop_measured",
+     "value": 0.0,
+     "log_odds": 0.3269
+    },
+    {
+     "feature": "male",
+     "value": 0.0,
+     "log_odds": -0.2018
+    },
+    {
+     "feature": "hx_ischemic_heart_disease",
+     "value": 0.0,
+     "log_odds": -0.133
+    },
+    {
+     "feature": "cm_count",
+     "value": 2.0,
+     "log_odds": 0.1178
+    },
+    {
+     "feature": "trop_abs_log_change",
+     "value": 0.0,
+     "log_odds": -0.1025
+    },
+    {
+     "feature": "trop_repeated",
+     "value": 0.0,
+     "log_odds": 0.0788
+    },
+    {
+     "feature": "sx_chest_discomfort",
+     "value": 0.0,
+     "log_odds": -0.0758
+    },
+    {
+     "feature": "ecg_st_depression",
+     "value": 0.0,
+     "log_odds": -0.0675
+    },
+    {
+     "feature": "ecg_t_inverted",
+     "value": 0.0,
+     "log_odds": -0.0614
+    },
+    {
+     "feature": "ecg_st_elevation",
+     "value": 0.0,
+     "log_odds": -0.058
+    },
+    {
+     "feature": "cm_ckd",
+     "value": 0.0,
+     "log_odds": -0.0458
+    },
+    {
+     "feature": "sx_cough_fever",
+     "value": 0.0,
+     "log_odds": 0.0458
+    },
+    {
+     "feature": "ecg_q_pathological",
+     "value": 0.0,
+     "log_odds": -0.0445
+    },
+    {
+     "feature": "age",
+     "value": 72.0,
+     "log_odds": 0.028
+    },
+    {
+     "feature": "sx_sweating",
+     "value": 0.0,
+     "log_odds": -0.0278
+    },
+    {
+     "feature": "cm_heart_failure",
+     "value": 0.0,
+     "log_odds": 0.0249
+    },
+    {
+     "feature": "resp_rate_first",
+     "value": 18.0,
+     "log_odds": -0.0196
+    },
+    {
+     "feature": "sx_radiation",
+     "value": 0.0,
+     "log_odds": -0.0147
+    }
+   ],
+   "warnings": [
+    "No uncertainty interval: the model file has no bootstrap section"
+   ]
+  },
+  "combined_input": {
+   "age": 72.0,
+   "sex": "F",
+   "comorbidities": [
+    "Diabetes",
+    "Rheumatic/connective-tissue disease"
+   ],
+   "prior_ischemic_heart_disease": false,
+   "troponin_ng_l": [
+    48.0,
+    131.0
+   ],
+   "ecg": {
+    "st_elevation": false,
+    "st_depression": true,
+    "t_inverted": true,
+    "q_pathological": false
+   },
+   "symptoms": {
+    "chest_discomfort": false,
+    "radiation": false,
+    "sweating": false,
+    "cough_or_fever": false
+   },
+   "resp_rate_first": 20.0
+  },
+  "combined_probability": 0.2592,
+  "note_only_tables_probability": 0.2592
+ },
+ {
+  "id": "DEMO0004",
+  "facts": [
+   {
+    "id": "f1",
+    "field": "sex",
+    "value": "man",
+    "unit": "",
+    "observed_time": null,
+    "status": "present",
+    "source_text": "man"
+   },
+   {
+    "id": "f2",
+    "field": "chief_complaint",
+    "value": "sharp left-sided chest pain since lifting weights yesterday",
+    "unit": "",
+    "observed_time": null,
+    "status": "present",
+    "source_text": "sharp left-sided chest pain since lifting weights yesterday"
+   },
+   {
+    "id": "f3",
+    "field": "chest_pain",
+    "value": "sharp left-sided chest pain",
+    "unit": "",
+    "observed_time": null,
+    "status": "present",
+    "source_text": "sharp left-sided chest pain"
+   },
+   {
+    "id": "f4",
+    "field": "radiation_of_pain",
+    "value": "",
+    "unit": "",
+    "observed_time": null,
+    "status": "absent",
+    "source_text": "does not spread to the arm or jaw"
+   },
+   {
+    "id": "f5",
+    "field": "diaphoresis",
+    "value": "",
+    "unit": "",
+    "observed_time": null,
+    "status": "absent",
+    "source_text": "No sweating"
+   },
+   {
+    "id": "f6",
+    "field": "nausea",
+    "value": "",
+    "unit": "",
+    "observed_time": null,
+    "status": "absent",
+    "source_text": "no nausea"
+   },
+   {
+    "id": "f7",
+    "field": "cough",
+    "value": "",
+    "unit": "",
+    "observed_time": null,
+    "status": "absent",
+    "source_text": "No fever or cough"
+   },
+   {
+    "id": "f8",
+    "field": "fever",
+    "value": "",
+    "unit": "",
+    "observed_time": null,
+    "status": "absent",
+    "source_text": "No fever"
+   },
+   {
+    "id": "f9",
+    "field": "past_medical_history",
+    "value": "",
+    "unit": "",
+    "observed_time": null,
+    "status": "absent",
+    "source_text": "No past medical history"
+   },
+   {
+    "id": "f10",
+    "field": "family_history_cad",
+    "value": "",
+    "unit": "",
+    "observed_time": null,
+    "status": "absent",
+    "source_text": "no family history of early heart disease"
+   }
+  ],
+  "rejected": [
+   {
+    "draft": {
+     "field": "age",
+     "value": "34",
+     "unit": "years",
+     "observed_time": "",
+     "status": "present",
+     "source_text": "34-year-old"
+    },
+    "reasons": [
+     "unit 'years' not written in source_text"
+    ]
+   },
+   {
+    "draft": {
+     "field": "dyspnea",
+     "value": "",
+     "unit": "",
+     "observed_time": "",
+     "status": "absent",
+     "source_text": "No shortness of breath"
+    },
+    "reasons": [
+     "source_text is not an exact quote from the note"
+    ]
+   }
+  ],
+  "input": {
+   "age": 34.0,
+   "sex": "M",
+   "comorbidities": [],
+   "prior_ischemic_heart_disease": false,
+   "troponin_ng_l": [
+    3.0,
+    3.0
+   ],
+   "ecg": {
+    "st_elevation": false,
+    "st_depression": false,
+    "t_inverted": false,
+    "q_pathological": false
+   },
+   "symptoms": {
+    "chest_discomfort": true,
+    "radiation": false,
+    "sweating": false,
+    "cough_or_fever": false
+   },
+   "resp_rate_first": 14.0
+  },
+  "mapping_notes": [
+   "comorbidities are matched by field name; check the list against the note (only the 14 table categories count, liver disease is not auto-mapped)",
+   "age not found in the facts: the model will impute it",
+   "respiratory rate not found in the facts: the model will impute it"
+  ],
+  "prediction": {
+   "model_status": "ready",
+   "model": {
+    "name": "logistic_regression",
+    "target": "myocardial_infarction",
+    "window_hours": 6.0,
+    "n_features": 20,
+    "training": {
+     "n": 12000,
+     "mi": 637
+    },
+    "source": "rounded fixture"
+   },
+   "probability": 0.0139,
+   "interval": null,
+   "prevalence": 0.0531,
+   "features": {
+    "age": 72.0,
+    "male": 1.0,
+    "cm_count": 0.0,
+    "cm_ckd": 0.0,
+    "cm_heart_failure": 0.0,
+    "hx_ischemic_heart_disease": 0.0,
+    "trop_measured": 0.0,
+    "trop_repeated": 0.0,
+    "trop_log_max": 0.0,
+    "trop_abs_log_change": 0.0,
+    "ecg_done": 0.0,
+    "ecg_st_elevation": 0.0,
+    "ecg_st_depression": 0.0,
+    "ecg_t_inverted": 0.0,
+    "ecg_q_pathological": 0.0,
+    "sx_chest_discomfort": 1.0,
+    "sx_radiation": 0.0,
+    "sx_sweating": 0.0,
+    "sx_cough_fever": 0.0,
+    "resp_rate_first": 18.0
+   },
+   "imputed": [
+    "age",
+    "resp_rate_first"
+   ],
+   "contributions": [
+    {
+     "feature": "ecg_done",
+     "value": 0.0,
+     "log_odds": -0.621
+    },
+    {
+     "feature": "sx_chest_discomfort",
+     "value": 1.0,
+     "log_odds": 0.6197
+    },
+    {
+     "feature": "trop_log_max",
+     "value": 0.0,
+     "log_odds": -0.4563
+    },
+    {
+     "feature": "trop_measured",
+     "value": 0.0,
+     "log_odds": 0.3269
+    },
+    {
+     "feature": "cm_count",
+     "value": 0.0,
+     "log_odds": -0.2774
+    },
+    {
+     "feature": "male",
+     "value": 1.0,
+     "log_odds": 0.2042
+    },
+    {
+     "feature": "hx_ischemic_heart_disease",
+     "value": 0.0,
+     "log_odds": -0.133
+    },
+    {
+     "feature": "trop_abs_log_change",
+     "value": 0.0,
+     "log_odds": -0.1025
+    },
+    {
+     "feature": "trop_repeated",
+     "value": 0.0,
+     "log_odds": 0.0788
+    },
+    {
+     "feature": "ecg_st_depression",
+     "value": 0.0,
+     "log_odds": -0.0675
+    },
+    {
+     "feature": "ecg_t_inverted",
+     "value": 0.0,
+     "log_odds": -0.0614
+    },
+    {
+     "feature": "ecg_st_elevation",
+     "value": 0.0,
+     "log_odds": -0.058
+    },
+    {
+     "feature": "cm_ckd",
+     "value": 0.0,
+     "log_odds": -0.0458
+    },
+    {
+     "feature": "sx_cough_fever",
+     "value": 0.0,
+     "log_odds": 0.0458
+    },
+    {
+     "feature": "ecg_q_pathological",
+     "value": 0.0,
+     "log_odds": -0.0445
+    },
+    {
+     "feature": "age",
+     "value": 72.0,
+     "log_odds": 0.028
+    },
+    {
+     "feature": "sx_sweating",
+     "value": 0.0,
+     "log_odds": -0.0278
+    },
+    {
+     "feature": "cm_heart_failure",
+     "value": 0.0,
+     "log_odds": 0.0249
+    },
+    {
+     "feature": "resp_rate_first",
+     "value": 18.0,
+     "log_odds": -0.0196
+    },
+    {
+     "feature": "sx_radiation",
+     "value": 0.0,
+     "log_odds": -0.0147
+    }
+   ],
+   "warnings": [
+    "No uncertainty interval: the model file has no bootstrap section"
+   ]
+  },
+  "combined_input": {
+   "age": 34.0,
+   "sex": "M",
+   "comorbidities": [],
+   "prior_ischemic_heart_disease": false,
+   "troponin_ng_l": [
+    3.0,
+    3.0
+   ],
+   "ecg": {
+    "st_elevation": false,
+    "st_depression": false,
+    "t_inverted": false,
+    "q_pathological": false
+   },
+   "symptoms": {
+    "chest_discomfort": true,
+    "radiation": false,
+    "sweating": false,
+    "cough_or_fever": false
+   },
+   "resp_rate_first": 14.0
+  },
+  "combined_probability": 0.0069,
+  "note_only_tables_probability": 0.0069
+ },
+ {
+  "id": "DEMO0005",
+  "facts": [
+   {
+    "id": "f1",
+    "field": "age",
+    "value": "81",
+    "unit": "",
+    "observed_time": null,
+    "status": "present",
+    "source_text": "81-year-old"
+   },
+   {
+    "id": "f2",
+    "field": "sex",
+    "value": "woman",
+    "unit": "",
+    "observed_time": null,
+    "status": "present",
+    "source_text": "woman"
+   },
+   {
+    "id": "f3",
+    "field": "cough",
+    "value": "productive",
+    "unit": "",
+    "observed_time": null,
+    "status": "present",
+    "source_text": "productive cough"
+   },
+   {
+    "id": "f4",
+    "field": "fever",
+    "value": "fever",
+    "unit": "",
+    "observed_time": null,
+    "status": "present",
+    "source_text": "fever"
+   },
+   {
+    "id": "f5",
+    "field": "dyspnea",
+    "value": "more breathless",
+    "unit": "",
+    "observed_time": null,
+    "status": "present",
+    "source_text": "more breathless"
+   },
+   {
+    "id": "f6",
+    "field": "chest_pain",
+    "value": "",
+    "unit": "",
+    "observed_time": null,
+    "status": "absent",
+    "source_text": "no complaint of chest pain"
+   },
+   {
+    "id": "f7",
+    "field": "copd",
+    "value": "COPD",
+    "unit": "",
+    "observed_time": null,
+    "status": "present",
+    "source_text": "COPD"
+   },
+   {
+    "id": "f8",
+    "field": "dementia",
+    "value": "mild dementia",
+    "unit": "",
+    "observed_time": null,
+    "status": "present",
+    "source_text": "mild dementia"
+   },
+   {
+    "id": "f9",
+    "field": "coronary_artery_disease",
+    "value": "",
+    "unit": "",
+    "observed_time": null,
+    "status": "absent",
+    "source_text": "No known coronary disease"
+   },
+   {
+    "id": "f10",
+    "field": "home_medication",
+    "value": "inhalers",
+    "unit": "",
+    "observed_time": null,
+    "status": "present",
+    "source_text": "on inhalers"
+   }
+  ],
+  "rejected": [],
+  "input": {
+   "age": 81.0,
+   "sex": "F",
+   "comorbidities": [
+    "Chronic pulmonary disease, including COPD",
+    "Dementia"
+   ],
+   "prior_ischemic_heart_disease": false,
+   "troponin_ng_l": [
+    22.0
+   ],
+   "ecg": {
+    "st_elevation": false,
+    "st_depression": false,
+    "t_inverted": false,
+    "q_pathological": false
+   },
+   "symptoms": {
+    "chest_discomfort": false,
+    "radiation": false,
+    "sweating": false,
+    "cough_or_fever": true
+   },
+   "resp_rate_first": 26.0
+  },
+  "mapping_notes": [
+   "comorbidities are matched by field name; check the list against the note (only the 14 table categories count, liver disease is not auto-mapped)",
+   "respiratory rate not found in the facts: the model will impute it"
+  ],
+  "prediction": {
+   "model_status": "ready",
+   "model": {
+    "name": "logistic_regression",
+    "target": "myocardial_infarction",
+    "window_hours": 6.0,
+    "n_features": 20,
+    "training": {
+     "n": 12000,
+     "mi": 637
+    },
+    "source": "rounded fixture"
+   },
+   "probability": 0.0062,
+   "interval": null,
+   "prevalence": 0.0531,
+   "features": {
+    "age": 81.0,
+    "male": 0.0,
+    "cm_count": 2.0,
+    "cm_ckd": 0.0,
+    "cm_heart_failure": 0.0,
+    "hx_ischemic_heart_disease": 0.0,
+    "trop_measured": 0.0,
+    "trop_repeated": 0.0,
+    "trop_log_max": 0.0,
+    "trop_abs_log_change": 0.0,
+    "ecg_done": 0.0,
+    "ecg_st_elevation": 0.0,
+    "ecg_st_depression": 0.0,
+    "ecg_t_inverted": 0.0,
+    "ecg_q_pathological": 0.0,
+    "sx_chest_discomfort": 0.0,
+    "sx_radiation": 0.0,
+    "sx_sweating": 0.0,
+    "sx_cough_fever": 1.0,
+    "resp_rate_first": 18.0
+   },
+   "imputed": [
+    "resp_rate_first"
+   ],
+   "contributions": [
+    {
+     "feature": "ecg_done",
+     "value": 0.0,
+     "log_odds": -0.621
+    },
+    {
+     "feature": "trop_log_max",
+     "value": 0.0,
+     "log_odds": -0.4563
+    },
+    {
+     "feature": "trop_measured",
+     "value": 0.0,
+     "log_odds": 0.3269
+    },
+    {
+     "feature": "male",
+     "value": 0.0,
+     "log_odds": -0.2018
+    },
+    {
+     "feature": "sx_cough_fever",
+     "value": 1.0,
+     "log_odds": -0.1693
+    },
+    {
+     "feature": "hx_ischemic_heart_disease",
+     "value": 0.0,
+     "log_odds": -0.133
+    },
+    {
+     "feature": "age",
+     "value": 81.0,
+     "log_odds": 0.1322
+    },
+    {
+     "feature": "cm_count",
+     "value": 2.0,
+     "log_odds": 0.1178
+    },
+    {
+     "feature": "trop_abs_log_change",
+     "value": 0.0,
+     "log_odds": -0.1025
+    },
+    {
+     "feature": "trop_repeated",
+     "value": 0.0,
+     "log_odds": 0.0788
+    },
+    {
+     "feature": "sx_chest_discomfort",
+     "value": 0.0,
+     "log_odds": -0.0758
+    },
+    {
+     "feature": "ecg_st_depression",
+     "value": 0.0,
+     "log_odds": -0.0675
+    },
+    {
+     "feature": "ecg_t_inverted",
+     "value": 0.0,
+     "log_odds": -0.0614
+    },
+    {
+     "feature": "ecg_st_elevation",
+     "value": 0.0,
+     "log_odds": -0.058
+    },
+    {
+     "feature": "cm_ckd",
+     "value": 0.0,
+     "log_odds": -0.0458
+    },
+    {
+     "feature": "ecg_q_pathological",
+     "value": 0.0,
+     "log_odds": -0.0445
+    },
+    {
+     "feature": "sx_sweating",
+     "value": 0.0,
+     "log_odds": -0.0278
+    },
+    {
+     "feature": "cm_heart_failure",
+     "value": 0.0,
+     "log_odds": 0.0249
+    },
+    {
+     "feature": "resp_rate_first",
+     "value": 18.0,
+     "log_odds": -0.0196
+    },
+    {
+     "feature": "sx_radiation",
+     "value": 0.0,
+     "log_odds": -0.0147
+    }
+   ],
+   "warnings": [
+    "No uncertainty interval: the model file has no bootstrap section"
+   ]
+  },
+  "combined_input": {
+   "age": 81.0,
+   "sex": "F",
+   "comorbidities": [
+    "Chronic pulmonary disease, including COPD",
+    "Dementia"
+   ],
+   "prior_ischemic_heart_disease": false,
+   "troponin_ng_l": [
+    22.0
+   ],
+   "ecg": {
+    "st_elevation": false,
+    "st_depression": false,
+    "t_inverted": false,
+    "q_pathological": false
+   },
+   "symptoms": {
+    "chest_discomfort": false,
+    "radiation": false,
+    "sweating": false,
+    "cough_or_fever": true
+   },
+   "resp_rate_first": 26.0
+  },
+  "combined_probability": 0.0228,
+  "note_only_tables_probability": 0.0228
+ },
+ {
+  "id": "DEMO0006",
+  "facts": [
+   {
+    "id": "f1",
+    "field": "sex",
+    "value": "male",
+    "unit": "",
+    "observed_time": null,
+    "status": "present",
+    "source_text": "man"
+   },
+   {
+    "id": "f2",
+    "field": "chief_complaint",
+    "value": "one week of worsening swelling in both legs, passing less urine and feeling weak",
+    "unit": "",
+    "observed_time": null,
+    "status": "present",
+    "source_text": "one week of worsening swelling in both legs, passing less urine and feeling weak"
+   },
+   {
+    "id": "f3",
+    "field": "chest_pain",
+    "value": "",
+    "unit": "",
+    "observed_time": null,
+    "status": "absent",
+    "source_text": "No chest pain"
+   },
+   {
+    "id": "f4",
+    "field": "diaphoresis",
+    "value": "",
+    "unit": "",
+    "observed_time": null,
+    "status": "absent",
+    "source_text": "no sweating"
+   },
+   {
+    "id": "f5",
+    "field": "dyspnea",
+    "value": "",
+    "unit": "",
+    "observed_time": null,
+    "status": "absent",
+    "source_text": "no breathlessness at rest"
+   },
+   {
+    "id": "f6",
+    "field": "cough",
+    "value": "",
+    "unit": "",
+    "observed_time": null,
+    "status": "absent",
+    "source_text": "No fever or cough."
+   },
+   {
+    "id": "f7",
+    "field": "fever",
+    "value": "",
+    "unit": "",
+    "observed_time": null,
+    "status": "absent",
+    "source_text": "No fever"
+   },
+   {
+    "id": "f8",
+    "field": "ckd",
+    "value": "stage 4 chronic kidney disease",
+    "unit": "",
+    "observed_time": null,
+    "status": "present",
+    "source_text": "stage 4 chronic kidney disease"
+   },
+   {
+    "id": "f9",
+    "field": "heart_failure",
+    "value": "heart failure",
+    "unit": "",
+    "observed_time": null,
+    "status": "present",
+    "source_text": "heart failure"
+   },
+   {
+    "id": "f10",
+    "field": "diabetes",
+    "value": "type 2 diabetes",
+    "unit": "",
+    "observed_time": null,
+    "status": "present",
+    "source_text": "type 2 diabetes"
+   },
+   {
+    "id": "f11",
+    "field": "peripheral_vascular_disease",
+    "value": "peripheral vascular disease",
+    "unit": "",
+    "observed_time": null,
+    "status": "present",
+    "source_text": "peripheral vascular disease"
+   },
+   {
+    "id": "f12",
+    "field": "ecg_rhythm",
+    "value": "left bundle branch block",
+    "unit": "",
+    "observed_time": "earlier ECGs",
+    "status": "present",
+    "source_text": "Left bundle branch block"
+   },
+   {
+    "id": "f13",
+    "field": "ecg_change_chronicity",
+    "value": "pre-existing",
+    "unit": "",
+    "observed_time": null,
+    "status": "present",
+    "source_text": "Left bundle branch block is documented on earlier ECGs."
+   }
+  ],
+  "rejected": [
+   {
+    "draft": {
+     "field": "age",
+     "value": "69",
+     "unit": "years",
+     "observed_time": "",
+     "status": "present",
+     "source_text": "69-year-old"
+    },
+    "reasons": [
+     "unit 'years' not written in source_text"
+    ]
+   }
+  ],
+  "input": {
+   "age": 69.0,
+   "sex": "M",
+   "comorbidities": [
+    "Chronic kidney disease",
+    "Congestive heart failure",
+    "Diabetes",
+    "Peripheral vascular disease"
+   ],
+   "prior_ischemic_heart_disease": false,
+   "troponin_ng_l": [
+    61.0,
+    64.0
+   ],
+   "ecg": {
+    "st_elevation": false,
+    "st_depression": false,
+    "t_inverted": false,
+    "q_pathological": false
+   },
+   "symptoms": {
+    "chest_discomfort": false,
+    "radiation": false,
+    "sweating": false,
+    "cough_or_fever": false
+   },
+   "resp_rate_first": 18.0
+  },
+  "mapping_notes": [
+   "comorbidities are matched by field name; check the list against the note (only the 14 table categories count, liver disease is not auto-mapped)",
+   "age not found in the facts: the model will impute it",
+   "respiratory rate not found in the facts: the model will impute it"
+  ],
+  "prediction": {
+   "model_status": "ready",
+   "model": {
+    "name": "logistic_regression",
+    "target": "myocardial_infarction",
+    "window_hours": 6.0,
+    "n_features": 20,
+    "training": {
+     "n": 12000,
+     "mi": 637
+    },
+    "source": "rounded fixture"
+   },
+   "probability": 0.0203,
+   "interval": null,
+   "prevalence": 0.0531,
+   "features": {
+    "age": 72.0,
+    "male": 1.0,
+    "cm_count": 4.0,
+    "cm_ckd": 1.0,
+    "cm_heart_failure": 1.0,
+    "hx_ischemic_heart_disease": 0.0,
+    "trop_measured": 0.0,
+    "trop_repeated": 0.0,
+    "trop_log_max": 0.0,
+    "trop_abs_log_change": 0.0,
+    "ecg_done": 0.0,
+    "ecg_st_elevation": 0.0,
+    "ecg_st_depression": 0.0,
+    "ecg_t_inverted": 0.0,
+    "ecg_q_pathological": 0.0,
+    "sx_chest_discomfort": 0.0,
+    "sx_radiation": 0.0,
+    "sx_sweating": 0.0,
+    "sx_cough_fever": 0.0,
+    "resp_rate_first": 18.0
+   },
+   "imputed": [
+    "age",
+    "resp_rate_first"
+   ],
+   "contributions": [
+    {
+     "feature": "ecg_done",
+     "value": 0.0,
+     "log_odds": -0.621
+    },
+    {
+     "feature": "cm_count",
+     "value": 4.0,
+     "log_odds": 0.5129
+    },
+    {
+     "feature": "trop_log_max",
+     "value": 0.0,
+     "log_odds": -0.4563
+    },
+    {
+     "feature": "cm_ckd",
+     "value": 1.0,
+     "log_odds": 0.4126
+    },
+    {
+     "feature": "trop_measured",
+     "value": 0.0,
+     "log_odds": 0.3269
+    },
+    {
+     "feature": "male",
+     "value": 1.0,
+     "log_odds": 0.2042
+    },
+    {
+     "feature": "cm_heart_failure",
+     "value": 1.0,
+     "log_odds": -0.1436
+    },
+    {
+     "feature": "hx_ischemic_heart_disease",
+     "value": 0.0,
+     "log_odds": -0.133
+    },
+    {
+     "feature": "trop_abs_log_change",
+     "value": 0.0,
+     "log_odds": -0.1025
+    },
+    {
+     "feature": "trop_repeated",
+     "value": 0.0,
+     "log_odds": 0.0788
+    },
+    {
+     "feature": "sx_chest_discomfort",
+     "value": 0.0,
+     "log_odds": -0.0758
+    },
+    {
+     "feature": "ecg_st_depression",
+     "value": 0.0,
+     "log_odds": -0.0675
+    },
+    {
+     "feature": "ecg_t_inverted",
+     "value": 0.0,
+     "log_odds": -0.0614
+    },
+    {
+     "feature": "ecg_st_elevation",
+     "value": 0.0,
+     "log_odds": -0.058
+    },
+    {
+     "feature": "sx_cough_fever",
+     "value": 0.0,
+     "log_odds": 0.0458
+    },
+    {
+     "feature": "ecg_q_pathological",
+     "value": 0.0,
+     "log_odds": -0.0445
+    },
+    {
+     "feature": "age",
+     "value": 72.0,
+     "log_odds": 0.028
+    },
+    {
+     "feature": "sx_sweating",
+     "value": 0.0,
+     "log_odds": -0.0278
+    },
+    {
+     "feature": "resp_rate_first",
+     "value": 18.0,
+     "log_odds": -0.0196
+    },
+    {
+     "feature": "sx_radiation",
+     "value": 0.0,
+     "log_odds": -0.0147
+    }
+   ],
+   "warnings": [
+    "No uncertainty interval: the model file has no bootstrap section"
+   ]
+  },
+  "combined_input": {
+   "age": 69.0,
+   "sex": "M",
+   "comorbidities": [
+    "Chronic kidney disease",
+    "Congestive heart failure",
+    "Diabetes",
+    "Peripheral vascular disease"
+   ],
+   "prior_ischemic_heart_disease": false,
+   "troponin_ng_l": [
+    61.0,
+    64.0
+   ],
+   "ecg": {
+    "st_elevation": false,
+    "st_depression": false,
+    "t_inverted": false,
+    "q_pathological": false
+   },
+   "symptoms": {
+    "chest_discomfort": false,
+    "radiation": false,
+    "sweating": false,
+    "cough_or_fever": false
+   },
+   "resp_rate_first": 18.0
+  },
+  "combined_probability": 0.0615,
+  "note_only_tables_probability": 0.0615
+ },
+ {
+  "id": "DEMO0007",
+  "facts": [
+   {
+    "id": "f1",
+    "field": "age",
+    "value": "77",
+    "unit": "",
+    "observed_time": null,
+    "status": "present",
+    "source_text": "77-year-old"
+   },
+   {
+    "id": "f2",
+    "field": "sex",
+    "value": "woman",
+    "unit": "",
+    "observed_time": null,
+    "status": "present",
+    "source_text": "woman"
+   },
+   {
+    "id": "f3",
+    "field": "chief_complaint",
+    "value": "lightheadedness",
+    "unit": "",
+    "observed_time": null,
+    "status": "present",
+    "source_text": "feeling lightheaded on standing"
+   },
+   {
+    "id": "f4",
+    "field": "chest_pain",
+    "value": "",
+    "unit": "",
+    "observed_time": null,
+    "status": "absent",
+    "source_text": "no chest pain"
+   },
+   {
+    "id": "f5",
+    "field": "dyspnea",
+    "value": "",
+    "unit": "",
+    "observed_time": null,
+    "status": "absent",
+    "source_text": "no shortness of breath"
+   },
+   {
+    "id": "f6",
+    "field": "diaphoresis",
+    "value": "",
+    "unit": "",
+    "observed_time": null,
+    "status": "absent",
+    "source_text": "no sweating"
+   },
+   {
+    "id": "f7",
+    "field": "syncope",
+    "value": "",
+    "unit": "",
+    "observed_time": null,
+    "status": "absent",
+    "source_text": "She did not lose consciousness."
+   },
+   {
+    "id": "f8",
+    "field": "weakness",
+    "value": "generally weak",
+    "unit": "",
+    "observed_time": null,
+    "status": "present",
+    "source_text": "feels generally weak"
+   },
+   {
+    "id": "f9",
+    "field": "dementia",
+    "value": "History of dementia",
+    "unit": "",
+    "observed_time": null,
+    "status": "present",
+    "source_text": "History of dementia"
+   },
+   {
+    "id": "f10",
+    "field": "cerebrovascular_disease",
+    "value": "a previous stroke",
+    "unit": "",
+    "observed_time": null,
+    "status": "present",
+    "source_text": "a previous stroke"
+   },
+   {
+    "id": "f11",
+    "field": "atrial_fibrillation",
+    "value": "long-standing atrial fibrillation",
+    "unit": "",
+    "observed_time": null,
+    "status": "present",
+    "source_text": "long-standing atrial fibrillation"
+   }
+  ],
+  "rejected": [],
+  "input": {
+   "age": 77.0,
+   "sex": "F",
+   "comorbidities": [
+    "Dementia",
+    "Cerebrovascular disease"
+   ],
+   "prior_ischemic_heart_disease": false,
+   "troponin_ng_l": [],
+   "ecg": {
+    "st_elevation": false,
+    "st_depression": false,
+    "t_inverted": false,
+    "q_pathological": false
+   },
+   "symptoms": {
+    "chest_discomfort": false,
+    "radiation": false,
+    "sweating": false,
+    "cough_or_fever": false
+   },
+   "resp_rate_first": 16.0
+  },
+  "mapping_notes": [
+   "comorbidities are matched by field name; check the list against the note (only the 14 table categories count, liver disease is not auto-mapped)",
+   "respiratory rate not found in the facts: the model will impute it"
+  ],
+  "prediction": {
+   "model_status": "ready",
+   "model": {
+    "name": "logistic_regression",
+    "target": "myocardial_infarction",
+    "window_hours": 6.0,
+    "n_features": 20,
+    "training": {
+     "n": 12000,
+     "mi": 637
+    },
+    "source": "rounded fixture"
+   },
+   "probability": 0.0073,
+   "interval": null,
+   "prevalence": 0.0531,
+   "features": {
+    "age": 77.0,
+    "male": 0.0,
+    "cm_count": 2.0,
+    "cm_ckd": 0.0,
+    "cm_heart_failure": 0.0,
+    "hx_ischemic_heart_disease": 0.0,
+    "trop_measured": 0.0,
+    "trop_repeated": 0.0,
+    "trop_log_max": 0.0,
+    "trop_abs_log_change": 0.0,
+    "ecg_done": 0.0,
+    "ecg_st_elevation": 0.0,
+    "ecg_st_depression": 0.0,
+    "ecg_t_inverted": 0.0,
+    "ecg_q_pathological": 0.0,
+    "sx_chest_discomfort": 0.0,
+    "sx_radiation": 0.0,
+    "sx_sweating": 0.0,
+    "sx_cough_fever": 0.0,
+    "resp_rate_first": 18.0
+   },
+   "imputed": [
+    "resp_rate_first"
+   ],
+   "contributions": [
+    {
+     "feature": "ecg_done",
+     "value": 0.0,
+     "log_odds": -0.621
+    },
+    {
+     "feature": "trop_log_max",
+     "value": 0.0,
+     "log_odds": -0.4563
+    },
+    {
+     "feature": "trop_measured",
+     "value": 0.0,
+     "log_odds": 0.3269
+    },
+    {
+     "feature": "male",
+     "value": 0.0,
+     "log_odds": -0.2018
+    },
+    {
+     "feature": "hx_ischemic_heart_disease",
+     "value": 0.0,
+     "log_odds": -0.133
+    },
+    {
+     "feature": "cm_count",
+     "value": 2.0,
+     "log_odds": 0.1178
+    },
+    {
+     "feature": "trop_abs_log_change",
+     "value": 0.0,
+     "log_odds": -0.1025
+    },
+    {
+     "feature": "age",
+     "value": 77.0,
+     "log_odds": 0.0859
+    },
+    {
+     "feature": "trop_repeated",
+     "value": 0.0,
+     "log_odds": 0.0788
+    },
+    {
+     "feature": "sx_chest_discomfort",
+     "value": 0.0,
+     "log_odds": -0.0758
+    },
+    {
+     "feature": "ecg_st_depression",
+     "value": 0.0,
+     "log_odds": -0.0675
+    },
+    {
+     "feature": "ecg_t_inverted",
+     "value": 0.0,
+     "log_odds": -0.0614
+    },
+    {
+     "feature": "ecg_st_elevation",
+     "value": 0.0,
+     "log_odds": -0.058
+    },
+    {
+     "feature": "cm_ckd",
+     "value": 0.0,
+     "log_odds": -0.0458
+    },
+    {
+     "feature": "sx_cough_fever",
+     "value": 0.0,
+     "log_odds": 0.0458
+    },
+    {
+     "feature": "ecg_q_pathological",
+     "value": 0.0,
+     "log_odds": -0.0445
+    },
+    {
+     "feature": "sx_sweating",
+     "value": 0.0,
+     "log_odds": -0.0278
+    },
+    {
+     "feature": "cm_heart_failure",
+     "value": 0.0,
+     "log_odds": 0.0249
+    },
+    {
+     "feature": "resp_rate_first",
+     "value": 18.0,
+     "log_odds": -0.0196
+    },
+    {
+     "feature": "sx_radiation",
+     "value": 0.0,
+     "log_odds": -0.0147
+    }
+   ],
+   "warnings": [
+    "No uncertainty interval: the model file has no bootstrap section"
+   ]
+  },
+  "combined_input": {
+   "age": 77.0,
+   "sex": "F",
+   "comorbidities": [
+    "Dementia",
+    "Cerebrovascular disease"
+   ],
+   "prior_ischemic_heart_disease": false,
+   "troponin_ng_l": [],
+   "ecg": {
+    "st_elevation": false,
+    "st_depression": false,
+    "t_inverted": false,
+    "q_pathological": false
+   },
+   "symptoms": {
+    "chest_discomfort": false,
+    "radiation": false,
+    "sweating": false,
+    "cough_or_fever": false
+   },
+   "resp_rate_first": 16.0
+  },
+  "combined_probability": 0.0137,
+  "note_only_tables_probability": 0.0137
+ },
+ {
+  "id": "DEMO0008",
+  "facts": [
+   {
+    "id": "f1",
+    "field": "age",
+    "value": "55-year-old",
+    "unit": "",
+    "observed_time": null,
+    "status": "present",
+    "source_text": "55-year-old"
+   },
+   {
+    "id": "f2",
+    "field": "sex",
+    "value": "man",
+    "unit": "",
+    "observed_time": null,
+    "status": "present",
+    "source_text": "man"
+   },
+   {
+    "id": "f3",
+    "field": "chief_complaint",
+    "value": "two weeks of chest tightness when climbing stairs",
+    "unit": "",
+    "observed_time": null,
+    "status": "present",
+    "source_text": "two weeks of chest tightness when climbing stairs"
+   },
+   {
+    "id": "f4",
+    "field": "diaphoresis",
+    "value": "",
+    "unit": "",
+    "observed_time": null,
+    "status": "absent",
+    "source_text": "no sweating"
+   },
+   {
+    "id": "f5",
+    "field": "nausea",
+    "value": "",
+    "unit": "",
+    "observed_time": null,
+    "status": "absent",
+    "source_text": "no nausea"
+   },
+   {
+    "id": "f6",
+    "field": "cough",
+    "value": "",
+    "unit": "",
+    "observed_time": null,
+    "status": "absent",
+    "source_text": "No fever or cough."
+   },
+   {
+    "id": "f7",
+    "field": "fever",
+    "value": "",
+    "unit": "",
+    "observed_time": null,
+    "status": "absent",
+    "source_text": "No fever"
+   },
+   {
+    "id": "f8",
+    "field": "prior_mi",
+    "value": "",
+    "unit": "",
+    "observed_time": null,
+    "status": "present",
+    "source_text": "heart attack four years ago"
+   },
+   {
+    "id": "f9",
+    "field": "prior_pci",
+    "value": "",
+    "unit": "",
+    "observed_time": null,
+    "status": "present",
+    "source_text": "treated with a stent"
+   },
+   {
+    "id": "f10",
+    "field": "dyslipidemia",
+    "value": "",
+    "unit": "",
+    "observed_time": null,
+    "status": "present",
+    "source_text": "high cholesterol"
+   },
+   {
+    "id": "f11",
+    "field": "peptic_ulcer_disease",
+    "value": "",
+    "unit": "",
+    "observed_time": null,
+    "status": "present",
+    "source_text": "History of peptic ulcer disease."
+   },
+   {
+    "id": "f12",
+    "field": "home_medication",
+    "value": "statin",
+    "unit": "",
+    "observed_time": null,
+    "status": "present",
+    "source_text": "statin"
+   }
+  ],
+  "rejected": [],
+  "input": {
+   "age": 55.0,
+   "sex": "M",
+   "comorbidities": [
+    "Peptic ulcer disease"
+   ],
+   "prior_ischemic_heart_disease": true,
+   "troponin_ng_l": [
+    6.0,
+    7.0
+   ],
+   "ecg": {
+    "st_elevation": false,
+    "st_depression": false,
+    "t_inverted": false,
+    "q_pathological": true
+   },
+   "symptoms": {
+    "chest_discomfort": false,
+    "radiation": false,
+    "sweating": false,
+    "cough_or_fever": false
+   },
+   "resp_rate_first": 16.0
+  },
+  "mapping_notes": [
+   "comorbidities are matched by field name; check the list against the note (only the 14 table categories count, liver disease is not auto-mapped)",
+   "respiratory rate not found in the facts: the model will impute it"
+  ],
+  "prediction": {
+   "model_status": "ready",
+   "model": {
+    "name": "logistic_regression",
+    "target": "myocardial_infarction",
+    "window_hours": 6.0,
+    "n_features": 20,
+    "training": {
+     "n": 12000,
+     "mi": 637
+    },
+    "source": "rounded fixture"
+   },
+   "probability": 0.0112,
+   "interval": null,
+   "prevalence": 0.0531,
+   "features": {
+    "age": 55.0,
+    "male": 1.0,
+    "cm_count": 1.0,
+    "cm_ckd": 0.0,
+    "cm_heart_failure": 0.0,
+    "hx_ischemic_heart_disease": 1.0,
+    "trop_measured": 0.0,
+    "trop_repeated": 0.0,
+    "trop_log_max": 0.0,
+    "trop_abs_log_change": 0.0,
+    "ecg_done": 0.0,
+    "ecg_st_elevation": 0.0,
+    "ecg_st_depression": 0.0,
+    "ecg_t_inverted": 0.0,
+    "ecg_q_pathological": 0.0,
+    "sx_chest_discomfort": 0.0,
+    "sx_radiation": 0.0,
+    "sx_sweating": 0.0,
+    "sx_cough_fever": 0.0,
+    "resp_rate_first": 18.0
+   },
+   "imputed": [
+    "resp_rate_first"
+   ],
+   "contributions": [
+    {
+     "feature": "ecg_done",
+     "value": 0.0,
+     "log_odds": -0.621
+    },
+    {
+     "feature": "trop_log_max",
+     "value": 0.0,
+     "log_odds": -0.4563
+    },
+    {
+     "feature": "hx_ischemic_heart_disease",
+     "value": 1.0,
+     "log_odds": 0.3403
+    },
+    {
+     "feature": "trop_measured",
+     "value": 0.0,
+     "log_odds": 0.3269
+    },
+    {
+     "feature": "male",
+     "value": 1.0,
+     "log_odds": 0.2042
+    },
+    {
+     "feature": "age",
+     "value": 55.0,
+     "log_odds": -0.169
+    },
+    {
+     "feature": "trop_abs_log_change",
+     "value": 0.0,
+     "log_odds": -0.1025
+    },
+    {
+     "feature": "cm_count",
+     "value": 1.0,
+     "log_odds": -0.0798
+    },
+    {
+     "feature": "trop_repeated",
+     "value": 0.0,
+     "log_odds": 0.0788
+    },
+    {
+     "feature": "sx_chest_discomfort",
+     "value": 0.0,
+     "log_odds": -0.0758
+    },
+    {
+     "feature": "ecg_st_depression",
+     "value": 0.0,
+     "log_odds": -0.0675
+    },
+    {
+     "feature": "ecg_t_inverted",
+     "value": 0.0,
+     "log_odds": -0.0614
+    },
+    {
+     "feature": "ecg_st_elevation",
+     "value": 0.0,
+     "log_odds": -0.058
+    },
+    {
+     "feature": "cm_ckd",
+     "value": 0.0,
+     "log_odds": -0.0458
+    },
+    {
+     "feature": "sx_cough_fever",
+     "value": 0.0,
+     "log_odds": 0.0458
+    },
+    {
+     "feature": "ecg_q_pathological",
+     "value": 0.0,
+     "log_odds": -0.0445
+    },
+    {
+     "feature": "sx_sweating",
+     "value": 0.0,
+     "log_odds": -0.0278
+    },
+    {
+     "feature": "cm_heart_failure",
+     "value": 0.0,
+     "log_odds": 0.0249
+    },
+    {
+     "feature": "resp_rate_first",
+     "value": 18.0,
+     "log_odds": -0.0196
+    },
+    {
+     "feature": "sx_radiation",
+     "value": 0.0,
+     "log_odds": -0.0147
+    }
+   ],
+   "warnings": [
+    "No uncertainty interval: the model file has no bootstrap section"
+   ]
+  },
+  "combined_input": {
+   "age": 55.0,
+   "sex": "M",
+   "comorbidities": [
+    "Peptic ulcer disease"
+   ],
+   "prior_ischemic_heart_disease": true,
+   "troponin_ng_l": [
+    6.0,
+    7.0
+   ],
+   "ecg": {
+    "st_elevation": false,
+    "st_depression": false,
+    "t_inverted": false,
+    "q_pathological": true
+   },
+   "symptoms": {
+    "chest_discomfort": true,
+    "radiation": false,
+    "sweating": false,
+    "cough_or_fever": false
+   },
+   "resp_rate_first": 16.0
+  },
+  "combined_probability": 0.0571,
+  "note_only_tables_probability": 0.0293
+ },
+ {
+  "id": "DEMO0009",
+  "facts": [
+   {
+    "id": "f1",
+    "field": "age",
+    "value": "66",
+    "unit": "",
+    "observed_time": null,
+    "status": "present",
+    "source_text": "66-year-old"
+   },
+   {
+    "id": "f2",
+    "field": "sex",
+    "value": "woman",
+    "unit": "",
+    "observed_time": null,
+    "status": "present",
+    "source_text": "woman"
+   },
+   {
+    "id": "f3",
+    "field": "chief_complaint",
+    "value": "chest heaviness",
+    "unit": "",
+    "observed_time": "yesterday evening",
+    "status": "present",
+    "source_text": "chest heaviness"
+   },
+   {
+    "id": "f4",
+    "field": "dyspnea",
+    "value": "short of breath walking across the room",
+    "unit": "",
+    "observed_time": "today",
+    "status": "present",
+    "source_text": "short of breath walking across the room"
+   },
+   {
+    "id": "f5",
+    "field": "diaphoresis",
+    "value": "sweating",
+    "unit": "",
+    "observed_time": "yesterday evening",
+    "status": "present",
+    "source_text": "sweating"
+   },
+   {
+    "id": "f6",
+    "field": "fever",
+    "value": "",
+    "unit": "",
+    "observed_time": null,
+    "status": "absent",
+    "source_text": "No fever"
+   },
+   {
+    "id": "f7",
+    "field": "diabetes",
+    "value": "type 2 diabetes",
+    "unit": "",
+    "observed_time": null,
+    "status": "present",
+    "source_text": "type 2 diabetes"
+   },
+   {
+    "id": "f8",
+    "field": "ckd",
+    "value": "stage 3 chronic kidney disease",
+    "unit": "",
+    "observed_time": null,
+    "status": "present",
+    "source_text": "stage 3 chronic kidney disease"
+   },
+   {
+    "id": "f9",
+    "field": "prior_mi",
+    "value": "",
+    "unit": "",
+    "observed_time": null,
+    "status": "absent",
+    "source_text": "No previous heart attack."
+   }
+  ],
+  "rejected": [
+   {
+    "draft": {
+     "field": "cough",
+     "value": "",
+     "unit": "",
+     "observed_time": "",
+     "status": "absent",
+     "source_text": "No cough"
+    },
+    "reasons": [
+     "source_text is not an exact quote from the note"
+    ]
+   }
+  ],
+  "input": {
+   "age": 66.0,
+   "sex": "F",
+   "comorbidities": [
+    "Diabetes",
+    "Chronic kidney disease"
+   ],
+   "prior_ischemic_heart_disease": false,
+   "troponin_ng_l": [
+    1850.0,
+    1320.0
+   ],
+   "ecg": {
+    "st_elevation": false,
+    "st_depression": false,
+    "t_inverted": true,
+    "q_pathological": true
+   },
+   "symptoms": {
+    "chest_discomfort": false,
+    "radiation": false,
+    "sweating": true,
+    "cough_or_fever": false
+   },
+   "resp_rate_first": 22.0
+  },
+  "mapping_notes": [
+   "comorbidities are matched by field name; check the list against the note (only the 14 table categories count, liver disease is not auto-mapped)",
+   "respiratory rate not found in the facts: the model will impute it"
+  ],
+  "prediction": {
+   "model_status": "ready",
+   "model": {
+    "name": "logistic_regression",
+    "target": "myocardial_infarction",
+    "window_hours": 6.0,
+    "n_features": 20,
+    "training": {
+     "n": 12000,
+     "mi": 637
+    },
+    "source": "rounded fixture"
+   },
+   "probability": 0.0183,
+   "interval": null,
+   "prevalence": 0.0531,
+   "features": {
+    "age": 66.0,
+    "male": 0.0,
+    "cm_count": 2.0,
+    "cm_ckd": 1.0,
+    "cm_heart_failure": 0.0,
+    "hx_ischemic_heart_disease": 0.0,
+    "trop_measured": 0.0,
+    "trop_repeated": 0.0,
+    "trop_log_max": 0.0,
+    "trop_abs_log_change": 0.0,
+    "ecg_done": 0.0,
+    "ecg_st_elevation": 0.0,
+    "ecg_st_depression": 0.0,
+    "ecg_t_inverted": 0.0,
+    "ecg_q_pathological": 0.0,
+    "sx_chest_discomfort": 0.0,
+    "sx_radiation": 0.0,
+    "sx_sweating": 1.0,
+    "sx_cough_fever": 0.0,
+    "resp_rate_first": 18.0
+   },
+   "imputed": [
+    "resp_rate_first"
+   ],
+   "contributions": [
+    {
+     "feature": "ecg_done",
+     "value": 0.0,
+     "log_odds": -0.621
+    },
+    {
+     "feature": "sx_sweating",
+     "value": 1.0,
+     "log_odds": 0.5646
+    },
+    {
+     "feature": "trop_log_max",
+     "value": 0.0,
+     "log_odds": -0.4563
+    },
+    {
+     "feature": "cm_ckd",
+     "value": 1.0,
+     "log_odds": 0.4126
+    },
+    {
+     "feature": "trop_measured",
+     "value": 0.0,
+     "log_odds": 0.3269
+    },
+    {
+     "feature": "male",
+     "value": 0.0,
+     "log_odds": -0.2018
+    },
+    {
+     "feature": "hx_ischemic_heart_disease",
+     "value": 0.0,
+     "log_odds": -0.133
+    },
+    {
+     "feature": "cm_count",
+     "value": 2.0,
+     "log_odds": 0.1178
+    },
+    {
+     "feature": "trop_abs_log_change",
+     "value": 0.0,
+     "log_odds": -0.1025
+    },
+    {
+     "feature": "trop_repeated",
+     "value": 0.0,
+     "log_odds": 0.0788
+    },
+    {
+     "feature": "sx_chest_discomfort",
+     "value": 0.0,
+     "log_odds": -0.0758
+    },
+    {
+     "feature": "ecg_st_depression",
+     "value": 0.0,
+     "log_odds": -0.0675
+    },
+    {
+     "feature": "ecg_t_inverted",
+     "value": 0.0,
+     "log_odds": -0.0614
+    },
+    {
+     "feature": "ecg_st_elevation",
+     "value": 0.0,
+     "log_odds": -0.058
+    },
+    {
+     "feature": "sx_cough_fever",
+     "value": 0.0,
+     "log_odds": 0.0458
+    },
+    {
+     "feature": "ecg_q_pathological",
+     "value": 0.0,
+     "log_odds": -0.0445
+    },
+    {
+     "feature": "age",
+     "value": 66.0,
+     "log_odds": -0.0415
+    },
+    {
+     "feature": "cm_heart_failure",
+     "value": 0.0,
+     "log_odds": 0.0249
+    },
+    {
+     "feature": "resp_rate_first",
+     "value": 18.0,
+     "log_odds": -0.0196
+    },
+    {
+     "feature": "sx_radiation",
+     "value": 0.0,
+     "log_odds": -0.0147
+    }
+   ],
+   "warnings": [
+    "No uncertainty interval: the model file has no bootstrap section"
+   ]
+  },
+  "combined_input": {
+   "age": 66.0,
+   "sex": "F",
+   "comorbidities": [
+    "Diabetes",
+    "Chronic kidney disease"
+   ],
+   "prior_ischemic_heart_disease": false,
+   "troponin_ng_l": [
+    1850.0,
+    1320.0
+   ],
+   "ecg": {
+    "st_elevation": false,
+    "st_depression": false,
+    "t_inverted": true,
+    "q_pathological": true
+   },
+   "symptoms": {
+    "chest_discomfort": true,
+    "radiation": false,
+    "sweating": true,
+    "cough_or_fever": false
+   },
+   "resp_rate_first": 22.0
+  },
+  "combined_probability": 0.712,
+  "note_only_tables_probability": 0.5523
+ },
+ {
+  "id": "DEMO0010",
+  "facts": [
+   {
+    "id": "f1",
+    "field": "age",
+    "value": "47",
+    "unit": "year",
+    "observed_time": null,
+    "status": "present",
+    "source_text": "47-year-old"
+   },
+   {
+    "id": "f2",
+    "field": "sex",
+    "value": "woman",
+    "unit": "",
+    "observed_time": null,
+    "status": "present",
+    "source_text": "woman"
+   },
+   {
+    "id": "f3",
+    "field": "chief_complaint",
+    "value": "racing heartbeat and lightheadedness",
+    "unit": "",
+    "observed_time": null,
+    "status": "present",
+    "source_text": "racing heartbeat and lightheadedness"
+   },
+   {
+    "id": "f4",
+    "field": "palpitations",
+    "value": "racing heartbeat",
+    "unit": "",
+    "observed_time": null,
+    "status": "present",
+    "source_text": "racing heartbeat"
+   },
+   {
+    "id": "f5",
+    "field": "chest_pain",
+    "value": "chest pain",
+    "unit": "",
+    "observed_time": null,
+    "status": "absent",
+    "source_text": "No chest pain"
+   },
+   {
+    "id": "f6",
+    "field": "dyspnea",
+    "value": "shortness of breath",
+    "unit": "",
+    "observed_time": null,
+    "status": "absent",
+    "source_text": "no shortness of breath"
+   },
+   {
+    "id": "f7",
+    "field": "diaphoresis",
+    "value": "sweating",
+    "unit": "",
+    "observed_time": null,
+    "status": "absent",
+    "source_text": "no sweating"
+   },
+   {
+    "id": "f8",
+    "field": "syncope",
+    "value": "fainting",
+    "unit": "",
+    "observed_time": null,
+    "status": "absent",
+    "source_text": "no fainting"
+   }
+  ],
+  "rejected": [],
+  "input": {
+   "age": 47.0,
+   "sex": "F",
+   "comorbidities": [],
+   "prior_ischemic_heart_disease": false,
+   "troponin_ng_l": [],
+   "ecg": {
+    "st_elevation": false,
+    "st_depression": false,
+    "t_inverted": false,
+    "q_pathological": false
+   },
+   "symptoms": {
+    "chest_discomfort": false,
+    "radiation": false,
+    "sweating": false,
+    "cough_or_fever": false
+   },
+   "resp_rate_first": 18.0
+  },
+  "mapping_notes": [
+   "comorbidities are matched by field name; check the list against the note (only the 14 table categories count, liver disease is not auto-mapped)",
+   "respiratory rate not found in the facts: the model will impute it"
+  ],
+  "prediction": {
+   "model_status": "ready",
+   "model": {
+    "name": "logistic_regression",
+    "target": "myocardial_infarction",
+    "window_hours": 6.0,
+    "n_features": 20,
+    "training": {
+     "n": 12000,
+     "mi": 637
+    },
+    "source": "rounded fixture"
+   },
+   "probability": 0.0035,
+   "interval": null,
+   "prevalence": 0.0531,
+   "features": {
+    "age": 47.0,
+    "male": 0.0,
+    "cm_count": 0.0,
+    "cm_ckd": 0.0,
+    "cm_heart_failure": 0.0,
+    "hx_ischemic_heart_disease": 0.0,
+    "trop_measured": 0.0,
+    "trop_repeated": 0.0,
+    "trop_log_max": 0.0,
+    "trop_abs_log_change": 0.0,
+    "ecg_done": 0.0,
+    "ecg_st_elevation": 0.0,
+    "ecg_st_depression": 0.0,
+    "ecg_t_inverted": 0.0,
+    "ecg_q_pathological": 0.0,
+    "sx_chest_discomfort": 0.0,
+    "sx_radiation": 0.0,
+    "sx_sweating": 0.0,
+    "sx_cough_fever": 0.0,
+    "resp_rate_first": 18.0
+   },
+   "imputed": [
+    "resp_rate_first"
+   ],
+   "contributions": [
+    {
+     "feature": "ecg_done",
+     "value": 0.0,
+     "log_odds": -0.621
+    },
+    {
+     "feature": "trop_log_max",
+     "value": 0.0,
+     "log_odds": -0.4563
+    },
+    {
+     "feature": "trop_measured",
+     "value": 0.0,
+     "log_odds": 0.3269
+    },
+    {
+     "feature": "cm_count",
+     "value": 0.0,
+     "log_odds": -0.2774
+    },
+    {
+     "feature": "age",
+     "value": 47.0,
+     "log_odds": -0.2616
+    },
+    {
+     "feature": "male",
+     "value": 0.0,
+     "log_odds": -0.2018
+    },
+    {
+     "feature": "hx_ischemic_heart_disease",
+     "value": 0.0,
+     "log_odds": -0.133
+    },
+    {
+     "feature": "trop_abs_log_change",
+     "value": 0.0,
+     "log_odds": -0.1025
+    },
+    {
+     "feature": "trop_repeated",
+     "value": 0.0,
+     "log_odds": 0.0788
+    },
+    {
+     "feature": "sx_chest_discomfort",
+     "value": 0.0,
+     "log_odds": -0.0758
+    },
+    {
+     "feature": "ecg_st_depression",
+     "value": 0.0,
+     "log_odds": -0.0675
+    },
+    {
+     "feature": "ecg_t_inverted",
+     "value": 0.0,
+     "log_odds": -0.0614
+    },
+    {
+     "feature": "ecg_st_elevation",
+     "value": 0.0,
+     "log_odds": -0.058
+    },
+    {
+     "feature": "cm_ckd",
+     "value": 0.0,
+     "log_odds": -0.0458
+    },
+    {
+     "feature": "sx_cough_fever",
+     "value": 0.0,
+     "log_odds": 0.0458
+    },
+    {
+     "feature": "ecg_q_pathological",
+     "value": 0.0,
+     "log_odds": -0.0445
+    },
+    {
+     "feature": "sx_sweating",
+     "value": 0.0,
+     "log_odds": -0.0278
+    },
+    {
+     "feature": "cm_heart_failure",
+     "value": 0.0,
+     "log_odds": 0.0249
+    },
+    {
+     "feature": "resp_rate_first",
+     "value": 18.0,
+     "log_odds": -0.0196
+    },
+    {
+     "feature": "sx_radiation",
+     "value": 0.0,
+     "log_odds": -0.0147
+    }
+   ],
+   "warnings": [
+    "No uncertainty interval: the model file has no bootstrap section"
+   ]
+  },
+  "combined_input": {
+   "age": 47.0,
+   "sex": "F",
+   "comorbidities": [],
+   "prior_ischemic_heart_disease": false,
+   "troponin_ng_l": [],
+   "ecg": {
+    "st_elevation": false,
+    "st_depression": false,
+    "t_inverted": false,
+    "q_pathological": false
+   },
+   "symptoms": {
+    "chest_discomfort": false,
+    "radiation": false,
+    "sweating": false,
+    "cough_or_fever": false
+   },
+   "resp_rate_first": 18.0
+  },
+  "combined_probability": 0.007,
+  "note_only_tables_probability": 0.007
+ },
+ {
+  "id": "DEMO0011",
+  "facts": [
+   {
+    "id": "f1",
+    "field": "age",
+    "value": "88",
+    "unit": "",
+    "observed_time": null,
+    "status": "present",
+    "source_text": "88-year-old man"
+   },
+   {
+    "id": "f2",
+    "field": "sex",
+    "value": "man",
+    "unit": "",
+    "observed_time": null,
+    "status": "present",
+    "source_text": "88-year-old man"
+   },
+   {
+    "id": "f3",
+    "field": "chief_complaint",
+    "value": "two days of cramping lower abdominal pain",
+    "unit": "",
+    "observed_time": null,
+    "status": "present",
+    "source_text": "two days of cramping lower abdominal pain"
+   },
+   {
+    "id": "f4",
+    "field": "chest_pain",
+    "value": "",
+    "unit": "",
+    "observed_time": null,
+    "status": "absent",
+    "source_text": "No chest pain"
+   },
+   {
+    "id": "f5",
+    "field": "dyspnea",
+    "value": "",
+    "unit": "",
+    "observed_time": null,
+    "status": "absent",
+    "source_text": "no breathlessness"
+   },
+   {
+    "id": "f6",
+    "field": "malignancy",
+    "value": "colon cancer",
+    "unit": "",
+    "observed_time": null,
+    "status": "present",
+    "source_text": "History of colon cancer treated with surgery"
+   },
+   {
+    "id": "f7",
+    "field": "liver_disease",
+    "value": "mild liver disease",
+    "unit": "",
+    "observed_time": null,
+    "status": "present",
+    "source_text": "mild liver disease"
+   }
+  ],
+  "rejected": [],
+  "input": {
+   "age": 88.0,
+   "sex": "M",
+   "comorbidities": [
+    "Malignancy",
+    "Mild liver disease"
+   ],
+   "prior_ischemic_heart_disease": false,
+   "troponin_ng_l": [],
+   "ecg": null,
+   "symptoms": {
+    "chest_discomfort": false,
+    "radiation": false,
+    "sweating": false,
+    "cough_or_fever": false
+   },
+   "resp_rate_first": 18.0
+  },
+  "mapping_notes": [
+   "comorbidities are matched by field name; check the list against the note (only the 14 table categories count, liver disease is not auto-mapped)",
+   "respiratory rate not found in the facts: the model will impute it"
+  ],
+  "prediction": {
+   "model_status": "ready",
+   "model": {
+    "name": "logistic_regression",
+    "target": "myocardial_infarction",
+    "window_hours": 6.0,
+    "n_features": 20,
+    "training": {
+     "n": 12000,
+     "mi": 637
+    },
+    "source": "rounded fixture"
+   },
+   "probability": 0.0102,
+   "interval": null,
+   "prevalence": 0.0531,
+   "features": {
+    "age": 88.0,
+    "male": 1.0,
+    "cm_count": 1.0,
+    "cm_ckd": 0.0,
+    "cm_heart_failure": 0.0,
+    "hx_ischemic_heart_disease": 0.0,
+    "trop_measured": 0.0,
+    "trop_repeated": 0.0,
+    "trop_log_max": 0.0,
+    "trop_abs_log_change": 0.0,
+    "ecg_done": 0.0,
+    "ecg_st_elevation": 0.0,
+    "ecg_st_depression": 0.0,
+    "ecg_t_inverted": 0.0,
+    "ecg_q_pathological": 0.0,
+    "sx_chest_discomfort": 0.0,
+    "sx_radiation": 0.0,
+    "sx_sweating": 0.0,
+    "sx_cough_fever": 0.0,
+    "resp_rate_first": 18.0
+   },
+   "imputed": [
+    "resp_rate_first"
+   ],
+   "contributions": [
+    {
+     "feature": "ecg_done",
+     "value": 0.0,
+     "log_odds": -0.621
+    },
+    {
+     "feature": "trop_log_max",
+     "value": 0.0,
+     "log_odds": -0.4563
+    },
+    {
+     "feature": "trop_measured",
+     "value": 0.0,
+     "log_odds": 0.3269
+    },
+    {
+     "feature": "age",
+     "value": 88.0,
+     "log_odds": 0.2133
+    },
+    {
+     "feature": "male",
+     "value": 1.0,
+     "log_odds": 0.2042
+    },
+    {
+     "feature": "hx_ischemic_heart_disease",
+     "value": 0.0,
+     "log_odds": -0.133
+    },
+    {
+     "feature": "trop_abs_log_change",
+     "value": 0.0,
+     "log_odds": -0.1025
+    },
+    {
+     "feature": "cm_count",
+     "value": 1.0,
+     "log_odds": -0.0798
+    },
+    {
+     "feature": "trop_repeated",
+     "value": 0.0,
+     "log_odds": 0.0788
+    },
+    {
+     "feature": "sx_chest_discomfort",
+     "value": 0.0,
+     "log_odds": -0.0758
+    },
+    {
+     "feature": "ecg_st_depression",
+     "value": 0.0,
+     "log_odds": -0.0675
+    },
+    {
+     "feature": "ecg_t_inverted",
+     "value": 0.0,
+     "log_odds": -0.0614
+    },
+    {
+     "feature": "ecg_st_elevation",
+     "value": 0.0,
+     "log_odds": -0.058
+    },
+    {
+     "feature": "cm_ckd",
+     "value": 0.0,
+     "log_odds": -0.0458
+    },
+    {
+     "feature": "sx_cough_fever",
+     "value": 0.0,
+     "log_odds": 0.0458
+    },
+    {
+     "feature": "ecg_q_pathological",
+     "value": 0.0,
+     "log_odds": -0.0445
+    },
+    {
+     "feature": "sx_sweating",
+     "value": 0.0,
+     "log_odds": -0.0278
+    },
+    {
+     "feature": "cm_heart_failure",
+     "value": 0.0,
+     "log_odds": 0.0249
+    },
+    {
+     "feature": "resp_rate_first",
+     "value": 18.0,
+     "log_odds": -0.0196
+    },
+    {
+     "feature": "sx_radiation",
+     "value": 0.0,
+     "log_odds": -0.0147
+    }
+   ],
+   "warnings": [
+    "No uncertainty interval: the model file has no bootstrap section"
+   ]
+  },
+  "combined_input": {
+   "age": 88.0,
+   "sex": "M",
+   "comorbidities": [
+    "Malignancy",
+    "Mild liver disease"
+   ],
+   "prior_ischemic_heart_disease": false,
+   "troponin_ng_l": [],
+   "ecg": null,
+   "symptoms": {
+    "chest_discomfort": false,
+    "radiation": false,
+    "sweating": false,
+    "cough_or_fever": false
+   },
+   "resp_rate_first": 18.0
+  },
+  "combined_probability": 0.0124,
+  "note_only_tables_probability": 0.0124
+ },
+ {
+  "id": "DEMO0012",
+  "facts": [
+   {
+    "id": "f1",
+    "field": "sex",
+    "value": "man",
+    "unit": "",
+    "observed_time": null,
+    "status": "present",
+    "source_text": "man"
+   },
+   {
+    "id": "f2",
+    "field": "chief_complaint",
+    "value": "five days of increasing breathlessness, now unable to lie flat, and swelling of both ankles.",
+    "unit": "",
+    "observed_time": null,
+    "status": "present",
+    "source_text": "five days of increasing breathlessness, now unable to lie flat, and swelling of both ankles."
+   },
+   {
+    "id": "f3",
+    "field": "dyspnea",
+    "value": "increasing breathlessness",
+    "unit": "",
+    "observed_time": null,
+    "status": "present",
+    "source_text": "increasing breathlessness"
+   },
+   {
+    "id": "f4",
+    "field": "chest_pain",
+    "value": "",
+    "unit": "",
+    "observed_time": null,
+    "status": "absent",
+    "source_text": "No chest pain"
+   },
+   {
+    "id": "f5",
+    "field": "diaphoresis",
+    "value": "",
+    "unit": "",
+    "observed_time": null,
+    "status": "absent",
+    "source_text": "no sweating"
+   },
+   {
+    "id": "f6",
+    "field": "fever",
+    "value": "",
+    "unit": "",
+    "observed_time": null,
+    "status": "absent",
+    "source_text": "No fever"
+   },
+   {
+    "id": "f7",
+    "field": "home_medication",
+    "value": "water tablets",
+    "unit": "",
+    "observed_time": "last week",
+    "status": "present",
+    "source_text": "water tablets"
+   },
+   {
+    "id": "f8",
+    "field": "heart_failure",
+    "value": "heart failure",
+    "unit": "",
+    "observed_time": null,
+    "status": "present",
+    "source_text": "heart failure"
+   },
+   {
+    "id": "f9",
+    "field": "ckd",
+    "value": "stage 3 chronic kidney disease",
+    "unit": "",
+    "observed_time": null,
+    "status": "present",
+    "source_text": "stage 3 chronic kidney disease"
+   },
+   {
+    "id": "f10",
+    "field": "coronary_artery_disease",
+    "value": "no blockages",
+    "unit": "",
+    "observed_time": "two years ago",
+    "status": "absent",
+    "source_text": "no blockages"
+   }
+  ],
+  "rejected": [
+   {
+    "draft": {
+     "field": "age",
+     "value": "62",
+     "unit": "years",
+     "observed_time": "",
+     "status": "present",
+     "source_text": "62-year-old"
+    },
+    "reasons": [
+     "unit 'years' not written in source_text"
+    ]
+   },
+   {
+    "draft": {
+     "field": "cough",
+     "value": "",
+     "unit": "",
+     "observed_time": "",
+     "status": "absent",
+     "source_text": "No cough"
+    },
+    "reasons": [
+     "source_text is not an exact quote from the note"
+    ]
+   }
+  ],
+  "input": {
+   "age": 62.0,
+   "sex": "M",
+   "comorbidities": [
+    "Congestive heart failure",
+    "Chronic kidney disease"
+   ],
+   "prior_ischemic_heart_disease": false,
+   "troponin_ng_l": [
+    38.0,
+    41.0
+   ],
+   "ecg": {
+    "st_elevation": false,
+    "st_depression": false,
+    "t_inverted": false,
+    "q_pathological": false
+   },
+   "symptoms": {
+    "chest_discomfort": false,
+    "radiation": false,
+    "sweating": false,
+    "cough_or_fever": false
+   },
+   "resp_rate_first": 26.0
+  },
+  "mapping_notes": [
+   "comorbidities are matched by field name; check the list against the note (only the 14 table categories count, liver disease is not auto-mapped)",
+   "age not found in the facts: the model will impute it",
+   "respiratory rate not found in the facts: the model will impute it"
+  ],
+  "prediction": {
+   "model_status": "ready",
+   "model": {
+    "name": "logistic_regression",
+    "target": "myocardial_infarction",
+    "window_hours": 6.0,
+    "n_features": 20,
+    "training": {
+     "n": 12000,
+     "mi": 637
+    },
+    "source": "rounded fixture"
+   },
+   "probability": 0.0138,
+   "interval": null,
+   "prevalence": 0.0531,
+   "features": {
+    "age": 72.0,
+    "male": 1.0,
+    "cm_count": 2.0,
+    "cm_ckd": 1.0,
+    "cm_heart_failure": 1.0,
+    "hx_ischemic_heart_disease": 0.0,
+    "trop_measured": 0.0,
+    "trop_repeated": 0.0,
+    "trop_log_max": 0.0,
+    "trop_abs_log_change": 0.0,
+    "ecg_done": 0.0,
+    "ecg_st_elevation": 0.0,
+    "ecg_st_depression": 0.0,
+    "ecg_t_inverted": 0.0,
+    "ecg_q_pathological": 0.0,
+    "sx_chest_discomfort": 0.0,
+    "sx_radiation": 0.0,
+    "sx_sweating": 0.0,
+    "sx_cough_fever": 0.0,
+    "resp_rate_first": 18.0
+   },
+   "imputed": [
+    "age",
+    "resp_rate_first"
+   ],
+   "contributions": [
+    {
+     "feature": "ecg_done",
+     "value": 0.0,
+     "log_odds": -0.621
+    },
+    {
+     "feature": "trop_log_max",
+     "value": 0.0,
+     "log_odds": -0.4563
+    },
+    {
+     "feature": "cm_ckd",
+     "value": 1.0,
+     "log_odds": 0.4126
+    },
+    {
+     "feature": "trop_measured",
+     "value": 0.0,
+     "log_odds": 0.3269
+    },
+    {
+     "feature": "male",
+     "value": 1.0,
+     "log_odds": 0.2042
+    },
+    {
+     "feature": "cm_heart_failure",
+     "value": 1.0,
+     "log_odds": -0.1436
+    },
+    {
+     "feature": "hx_ischemic_heart_disease",
+     "value": 0.0,
+     "log_odds": -0.133
+    },
+    {
+     "feature": "cm_count",
+     "value": 2.0,
+     "log_odds": 0.1178
+    },
+    {
+     "feature": "trop_abs_log_change",
+     "value": 0.0,
+     "log_odds": -0.1025
+    },
+    {
+     "feature": "trop_repeated",
+     "value": 0.0,
+     "log_odds": 0.0788
+    },
+    {
+     "feature": "sx_chest_discomfort",
+     "value": 0.0,
+     "log_odds": -0.0758
+    },
+    {
+     "feature": "ecg_st_depression",
+     "value": 0.0,
+     "log_odds": -0.0675
+    },
+    {
+     "feature": "ecg_t_inverted",
+     "value": 0.0,
+     "log_odds": -0.0614
+    },
+    {
+     "feature": "ecg_st_elevation",
+     "value": 0.0,
+     "log_odds": -0.058
+    },
+    {
+     "feature": "sx_cough_fever",
+     "value": 0.0,
+     "log_odds": 0.0458
+    },
+    {
+     "feature": "ecg_q_pathological",
+     "value": 0.0,
+     "log_odds": -0.0445
+    },
+    {
+     "feature": "age",
+     "value": 72.0,
+     "log_odds": 0.028
+    },
+    {
+     "feature": "sx_sweating",
+     "value": 0.0,
+     "log_odds": -0.0278
+    },
+    {
+     "feature": "resp_rate_first",
+     "value": 18.0,
+     "log_odds": -0.0196
+    },
+    {
+     "feature": "sx_radiation",
+     "value": 0.0,
+     "log_odds": -0.0147
+    }
+   ],
+   "warnings": [
+    "No uncertainty interval: the model file has no bootstrap section"
+   ]
+  },
+  "combined_input": {
+   "age": 62.0,
+   "sex": "M",
+   "comorbidities": [
+    "Congestive heart failure",
+    "Chronic kidney disease"
+   ],
+   "prior_ischemic_heart_disease": false,
+   "troponin_ng_l": [
+    38.0,
+    41.0
+   ],
+   "ecg": {
+    "st_elevation": false,
+    "st_depression": false,
+    "t_inverted": false,
+    "q_pathological": false
+   },
+   "symptoms": {
+    "chest_discomfort": false,
+    "radiation": false,
+    "sweating": false,
+    "cough_or_fever": false
+   },
+   "resp_rate_first": 26.0
+  },
+  "combined_probability": 0.0426,
+  "note_only_tables_probability": 0.0426
+ }
+]

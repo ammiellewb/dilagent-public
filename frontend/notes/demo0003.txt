@@ -1,0 +1,8 @@
+# FICTIONAL demo note assembled from demo_data/ for DEMO0003 by make_roster_notes.py; not a real patient.
+72-year-old woman with six hours of nausea, two episodes of vomiting and a burning feeling in the upper abdomen that she thought was indigestion. She feels unusually tired and weak. She does not describe chest pain, arm pain or sweating. No fever or cough. History of type 2 diabetes for 20 years and rheumatoid arthritis. No known heart disease.
+Recorded conditions: Diabetes, Rheumatic/connective-tissue disease.
+Vitals at 24 min after arrival: systolic BP 118 mmHg, diastolic BP 70 mmHg, heart rate 94 bpm, respiratory rate 20 breaths/min, temperature 36.4 °C.
+ECG at 42 min after arrival: rhythm normal sinus, ST segment depression, T waves inverted, Q waves normal, lateral leads.
+Initial high-sensitivity troponin I drawn at 0.9 h after arrival: 48 ng/L.
+Repeat high-sensitivity troponin I drawn at 3.9 h after arrival: 131 ng/L.
+Initial labs: haemoglobin 121 g/L, wbc 9.4 10^9/L, sodium 137 mmol/L, potassium 4.4 mmol/L, creatinine 79 umol/L, glucose 14.2 mmol/L, urea 7.1 mmol/L.

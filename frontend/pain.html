@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#faf7f1">
+<title>Dil-agent · How is your chest pain?</title>
+<link rel="icon" type="image/svg+xml" href="dil-heart.svg">
+<link rel="stylesheet" href="brand.css">
+<link rel="stylesheet" href="pain-chart.css">
+<script src="pain-chart.js"></script>
+<style>
+  /* Opened from a text message. One question, one tap. */
+  :root{--ink:#302e29;--muted:#6a645b;--line:#e4ddd1;--wine:#703b39;--canvas:#faf7f1;--red-bg:#fbeae6;
+    font-family:"Segoe UI",Inter,system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--canvas)}
+  *{box-sizing:border-box}
+  body{margin:0;font-size:17px;line-height:1.5}
+  main{max-width:480px;margin:0 auto;padding:22px 18px calc(30px + env(safe-area-inset-bottom))}
+  .brand{display:inline-flex;align-items:center;gap:7px;font:700 22px/1 Georgia,serif;letter-spacing:-.04em}
+  h1{font:normal clamp(30px,8vw,40px)/1.15 Georgia,serif;letter-spacing:-.03em;margin:22px 0 6px}
+  p{margin:0}
+  .muted{color:var(--muted)}
+  .scale{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:20px 0 8px}
+  /* Each step has its own colour and a word, so the scale never relies on colour alone. */
+  .scale button{--c:#4e8a5e;--bg:#e6f2e9;min-height:84px;border-radius:14px;border:2px solid var(--c);background:var(--bg);cursor:pointer;color:#1f2a24;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px 2px}
+  .scale button b{font:700 26px/1 Georgia,serif}
+  .scale button span{font-size:12px;font-weight:650;line-height:1.1;color:#3c4640}
+  .scale button[data-n="2"]{--c:#8a9a2e;--bg:#f1f4dc}
+  .scale button[data-n="3"]{--c:#c98a12;--bg:#fdf1d4}
+  .scale button[data-n="4"]{--c:#d0602a;--bg:#fde3d4}
+  .scale button[data-n="5"]{--c:#b3261e;--bg:#fbd9d5}
+  .scale button[aria-pressed=true]{background:var(--c);color:#fff;box-shadow:0 0 0 3px #fff,0 0 0 6px var(--c);transform:translateY(-2px)}
+  .scale button[aria-pressed=true] span{color:#fff}
+  .meter{height:8px;border-radius:999px;margin:10px 0 6px;background:linear-gradient(90deg,#4e8a5e,#8a9a2e,#c98a12,#d0602a,#b3261e)}
+  .scale button:focus-visible{outline:3px solid #ad592f;outline-offset:2px}
+  .ends{display:flex;justify-content:space-between;font-size:14px;color:var(--muted)}
+  .send{width:100%;min-height:56px;margin-top:18px;border:0;border-radius:14px;background:var(--wine);color:#fff;font-weight:700;font-size:17px;cursor:pointer}
+  .send:disabled{opacity:.5;cursor:not-allowed}
+  .bell{margin-top:22px;background:var(--red-bg);color:#6f2a22;border-radius:14px;padding:12px 14px;font-size:15.5px}
+  .bell b{display:block}
+  .thanks{text-align:center;padding:30px 0 0}
+  .tick{width:64px;height:64px;border-radius:50%;background:#2f5d3e;color:#fff;display:grid;place-items:center;font-size:32px;margin:0 auto 12px}
+  .err{color:#9b3a2f;margin-top:10px}
+  .voice{width:100%;min-height:52px;margin-top:12px;border:1.5px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);font-weight:650;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px}
+  .voice[data-state=listening]{border-color:var(--wine);color:var(--wine)}
+  .voice[data-state=listening] i{width:10px;height:10px;border-radius:50%;background:var(--wine);transform:scale(calc(1 + var(--lvl,0)));transition:transform .08s}
+  .voice:disabled{opacity:.6;cursor:wait}
+  .heard{margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:15.5px}
+  .heard small{display:block;color:var(--muted);font-size:13px}
+  .note{margin-top:16px}
+  .note label{display:block;font-weight:650;font-size:15.5px;margin-bottom:6px}
+  .note label small{font-weight:400;color:var(--muted)}
+  .note textarea{width:100%;min-height:84px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;font-size:16px;color:var(--ink);background:#fff;resize:vertical}
+  .note textarea:focus-visible{outline:3px solid #ad592f;outline-offset:1px}
+  .mine{margin-top:26px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 14px 10px}
+  .mine h2{font:normal 22px/1.2 Georgia,serif;margin:0 0 2px}
+  .visit{display:block;text-align:center;margin-top:14px;color:var(--wine);font-weight:650}
+  .or{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:14px;margin-top:14px}
+  .or:before,.or:after{content:'';flex:1;height:1px;background:var(--line)}
+  @media(prefers-reduced-motion:reduce){.voice i{transition:none}}
+</style>
+</head>
+<body>
+<main id="app">
+  <span class="brand"><img class="dil-heart" src="dil-heart.svg" width="26" height="26" alt="">Dil-agent</span>
+  <p class="muted" style="margin-top:40px">Loading…</p>
+</main>
+<script>
+'use strict';
+const code = new URLSearchParams(location.search).get('c') || '';
+const app = document.getElementById('app');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const brand = '<span class="brand"><img class="dil-heart" src="dil-heart.svg" width="26" height="26" alt="">Dil-agent</span>';
+const bell = '<div class="bell" role="note"><b>Severe or getting worse?</b>Press your call bell or tell a nurse now. Don’t wait for a text.</div>';
+const LEVELS = {1: 'None or mild', 2: 'Some', 3: 'Moderate', 4: 'Bad', 5: 'Worst'};
+let score = null, said = '', signs = [], canVoice = false, first = '';
+const SIGN_WORDS = {breathless: 'trouble breathing', spreading: 'pain spreading', sweating: 'sweating', faint: 'dizzy or faint', nausea: 'feeling sick', worse: 'getting worse'};
+/* Speaking uses the phone's own voice; listening uses Cohere Transcribe through the app; Command A reads the number. */
+function speak(text) {
+  return new Promise(resolve => {
+    try {
+      const u = new SpeechSynthesisUtterance(text); u.lang = 'en-US'; u.rate = 0.95;
+      u.onend = u.onerror = () => resolve(); speechSynthesis.cancel(); speechSynthesis.speak(u);
+      setTimeout(resolve, 12000);
+    } catch { resolve(); }
+  });
+}
+function pick(n) {
+  score = n;
+  app.querySelectorAll('[data-n]').forEach(x => x.setAttribute('aria-pressed', String(Number(x.dataset.n) === n)));
+  document.getElementById('send').disabled = n == null && !document.getElementById('note')?.value.trim();
+}
+async function byVoice() {
+  const b = document.getElementById('voice'), out = document.getElementById('heard');
+  if (b.dataset.state === 'listening') { b.dataset.stop = '1'; return; }
+  const q = speak(`${first ? 'Hi ' + first + '. ' : ''}How is your chest pain right now, from 1 to 5? 1 means none or mild, and 5 means the worst. Go ahead.`);
+  b.disabled = true; b.innerHTML = 'Asking…'; out.hidden = true;
+  let rec;
+  try {
+    const [{VoiceRecorder, convertToWav}, {voiceClient}] = await Promise.all([import('./voice-recorder.mjs'), import('./voice-client.mjs')]);
+    await q;
+    rec = new VoiceRecorder({maxSeconds: 15});
+    let heardAt = 0, quietSince = 0, floor = 1, done;
+    const finished = new Promise(r => done = r);
+    b.disabled = false; b.dataset.state = 'listening'; b.dataset.stop = ''; b.innerHTML = '<i aria-hidden="true"></i>Listening… tap when you’re done';
+    await rec.start({
+      onLevel: ({level, seconds}) => {
+        b.style.setProperty('--lvl', Math.min(1, level * 8));
+        if (seconds < 0.4) { floor = Math.min(floor, level || 1); return; }
+        const loud = level > Math.max(0.02, floor * 3);
+        if (loud) { heardAt = heardAt || seconds; quietSince = 0; } else if (heardAt) quietSince = quietSince || seconds;
+        if (b.dataset.stop || (heardAt && quietSince && seconds - quietSince > 1.3)) done();
+      },
+      onLimit: () => done(), onFailure: e => done(e),
+    });
+    const failed = await finished;
+    if (failed) throw failed;
+    b.dataset.state = 'working'; b.disabled = true; b.innerHTML = 'Listening done. Reading your answer…';
+    const wav = await convertToWav(await rec.stop(), 15), id = crypto.randomUUID();
+    const {text} = await voiceClient.transcribe(wav, {turn_id: id, request_id: id, language: 'en'});
+    const r = await fetch(`/pain-checks/code/${encodeURIComponent(code)}/voice`, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({text})});
+    if (!r.ok) throw new Error((await r.json().catch(() => ({}))).detail || 'Couldn’t read that');
+    const v = await r.json();
+    said = text; signs = v.signs; pick(v.score);
+    out.hidden = false;
+    out.innerHTML = `<small>I heard</small>“${esc(text)}”${v.signs.length ? `<small>Also noted: ${esc(v.signs.map(k => SIGN_WORDS[k] || k).join(', '))}</small>` : ''}`;
+    const reply = v.score == null ? 'Sorry, I didn’t catch a number from 1 to 5. Please try again, or tap a number.'
+      : `I heard ${v.score} out of 5. Tap Send to tell your nurse.`;
+    await speak(v.urgent ? reply + ' If your pain is bad or you feel unwell, please press your call bell now.' : reply);
+  } catch (e) {
+    out.hidden = false; out.innerHTML = `<small>Voice didn’t work</small>${esc(e.message || 'Please tap a number instead.')}`;
+  } finally {
+    b.dataset.state = ''; b.disabled = false; b.innerHTML = '🎙 Answer by voice again';
+  }
+}
+function ask(name) {
+  first = name || '';
+  app.innerHTML = `${brand}<h1>${name ? esc(name) + ', how' : 'How'} is your chest pain right now?</h1><p class="muted">Tap a number. 1 means no pain or mild pain, 5 the worst you can imagine.</p>
+    <div class="scale" role="group" aria-label="Pain from 1 to 5">${[1, 2, 3, 4, 5].map(n => `<button type="button" data-n="${n}" aria-pressed="false" aria-label="${n}, ${LEVELS[n]}"><b>${n}</b><span>${LEVELS[n]}</span></button>`).join('')}</div>
+    <div class="meter" aria-hidden="true"></div>
+    ${canVoice ? '<p class="or">or</p><button type="button" class="voice" id="voice">🎙 Answer by voice</button><div class="heard" id="heard" hidden role="status"></div>' : ''}
+    <div class="note"><label for="note">Anything else for your nurse? <small>(optional)</small></label>
+      <textarea id="note" maxlength="500" placeholder="For example: the pain moved to my arm, I feel sick, I need water…"></textarea></div>
+    <button class="send" id="send" disabled>Send to my nurse</button><p class="err" id="err" role="alert"></p>${bell}`;
+  app.querySelectorAll('[data-n]').forEach(b => b.onclick = () => pick(Number(b.dataset.n)));
+  document.getElementById('voice')?.addEventListener('click', byVoice);
+  document.getElementById('note').addEventListener('input', () => { document.getElementById('send').disabled = score == null && !document.getElementById('note').value.trim(); });
+  document.getElementById('send').onclick = send;
+}
+async function send() {
+  const b = document.getElementById('send'); b.disabled = true; b.textContent = 'Sending…';
+  try {
+    const r = await fetch(`/pain-checks/code/${encodeURIComponent(code)}`, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({score, note: document.getElementById('note').value.trim(), ...(said ? {via: 'voice', said, signs} : {})})});
+    if (!r.ok) throw new Error((await r.json().catch(() => ({}))).detail || 'Not sent');
+    const {severe, history} = await r.json();
+    app.innerHTML = `${brand}<div class="thanks"><div class="tick" aria-hidden="true">✓</div><h1 style="margin-top:0">Thank you.</h1>
+      <p class="muted">Your nurse can see your answer${score != null ? ` (${score} out of 5)` : ''}.</p></div>${severe ? '<div class="bell" role="alert" style="margin-top:22px"><b>That sounds painful.</b>Please press your call bell now so a nurse can come.</div>' : bell}${mineMarkup(history)}`;
+  } catch (e) { document.getElementById('err').textContent = `${e.message}. Please tell your nurse.`; b.disabled = false; b.textContent = 'Send to my nurse'; }
+}
+let visitPath = null;
+function mineMarkup(history) {
+  const pts = painPoints(history), notes = painNotesMarkup(history, {title: 'Your notes', limit: 5});
+  if (!pts.length && !notes) return '';
+  return `<section class="mine" aria-labelledby="mineH"><h2 id="mineH">Your check-ins</h2>
+    ${pts.length ? painChartMarkup(pts, {title: 'Your chest pain, 1–5', width: 360}) : ''}${notes}</section>
+    ${visitPath ? `<a class="visit" href="${esc(visitPath)}">See your visit page →</a>` : ''}`;
+}
+(async () => {
+  try {
+    const r = await fetch(`/pain-checks/code/${encodeURIComponent(code)}`);
+    if (!r.ok) throw new Error((await r.json().catch(() => ({}))).detail || 'This link has expired.');
+    const info = await r.json();
+    canVoice = !!(info.voice && window.isSecureContext && navigator.mediaDevices && window.speechSynthesis);
+    visitPath = info.visit_path;
+    ask(info.first_name);
+    app.insertAdjacentHTML('beforeend', mineMarkup(info.history));
+  } catch (e) { app.innerHTML = `${brand}<h1>Link expired</h1><p class="muted">${esc(e.message)}</p>${bell}`; }
+})();
+</script>
+</body>
+</html>

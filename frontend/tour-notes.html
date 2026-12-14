@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Dil · Live tour presenter script</title>
+    <link rel="icon" href="dil-heart.svg" />
+    <link rel="stylesheet" href="demo.css" />
+    <script defer src="workspace-tour.js"></script>
+  </head>
+  <body>
+    <main>
+      <article class="run-sheet" id="tour-run-sheet">
+        <header>
+          <div>
+            <p class="eyebrow">Dil · Live workspace · Five minutes</p>
+            <h1>Bed 12, before handover</h1>
+          </div>
+          <button id="print-script">Print</button>
+        </header>
+        <p>
+          Rehearse in a fresh browser profile with the original synthetic Shah note. Review the extraction,
+          confirm the chart and check the model label. On stage, read the current percentage or its
+          status. Use the arrows to advance. Keep this script on the presenter’s screen.
+        </p>
+        <p>The wrong-encounter call is fictional. If the proposal is still pending at the handoff,
+          advance to the labeled recording. Each stop below pairs the spoken line with an action.</p>
+        <a href="./?tour=1">Open live tour ↗</a>
+      </article>
+      <aside class="run-sheet tour-references">
+        <h2>For judges’ questions</h2>
+        <p><strong>Which model produces the percentage?</strong> The approved six-hour logistic regression trained in Health Data Nexus scores the confirmed encounter. Development can select a separate model labeled “Illustrative prediction.” The explanation uses the active scorer’s terms.</p>
+        <p><strong>Which cardiac findings does it use?</strong> The approved model includes the maximum troponin and its change, ST elevation and depression, T-wave inversion, pathologic Q waves, chest discomfort, radiation and sweating. For Shah, read the contributions actually shown for his confirmed chart.</p>
+        <p><strong>Where does Cohere fit?</strong> Command A+ (<code>command-a-plus-05-2026</code>) extracts symptoms and ECG findings and drafts cited review questions. It is also the default voice router. Cohere Transcribe (<code>cohere-transcribe-03-2026</code>) handles dictation. Embed 4 (<code>embed-v4.0</code>) and the default Rerank 5 Pro (<code>rerank-v5.0-pro</code>) retrieve and rank guideline passages.</p>
+        <p><strong>Which voice routers were evaluated?</strong> The recorded correction tests compare Command A+ and Cohere North Experimental (<code>north-internal-experimental</code>) on the same four cases.</p>
+        <p><strong>What does the nurse receive?</strong> Open Cardiac symptom check-ins to compare time-stamped patient surveys with the SMS reminders. A locally recorded message has no delivery receipt. If Shah has no entries, the rehearsal example shows two synthetic responses half an hour apart.</p>
+        <p><strong>How useful was the ranking?</strong> On the held-out set, the highest-scoring
+          10% of encounters contained 59.7% of MI cases. The team reported a 95% bootstrap
+          interval of 0.863–0.915 for AUROC. Clinical time savings and patient outcomes still need prospective evaluation.</p>
+        <p><strong>What can we explore next?</strong> Inspect the grading plot or replay the recorded Cohere workflow.</p>
+        <nav aria-label="Supporting materials">
+          <a href="demo-art/held-out-evaluation.png">Original grading plot</a>
+          <a href="https://github.com/ammiellewb/dilagent-public#results">Training and held-out results</a>
+          <a href="how.html#revision">Recorded Cohere workflow</a>
+        </nav>
+      </aside>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,12 @@
+.env
+*.pdf
+.venv/
+__pycache__/
+.pytest_cache/
+.evaluation/
+.DS_Store
+# Model exports are not distributed (see README, "Data and model")
+models/*.joblib
+models/*.json
+models/development/
+backend/tests/fixtures/mi_model_rounded.json

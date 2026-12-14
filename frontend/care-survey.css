@@ -1,0 +1,96 @@
+/* Bedside survey additions to the care views (care-survey.js). Matches care.css. */
+.checkin-history ol{list-style:none;margin:12px 0 0;padding:0}
+.checkin-history li{display:grid;grid-template-columns:9rem minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.checkin-history time,.checkin-history li small{color:var(--muted);font-size:.86rem;font-variant-numeric:tabular-nums}
+.checkin-history li p{margin:4px 0}
+.checkin-history .survey-measures{display:flex;align-items:center;flex-wrap:wrap;gap:10px;font-variant-numeric:tabular-nums}
+.checkin-history meter{width:65px;height:10px}
+.checkin-history .message-copy{white-space:pre-line}
+.checkin-history .history-trend{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px;color:#25483d}
+.checkin-history .history-trend strong{font-size:1.1rem;font-variant-numeric:tabular-nums}
+.checkin-history button{border:1px solid var(--line);border-radius:8px;background:#fff;color:#24483e;padding:8px 12px;cursor:pointer;font:inherit;font-weight:600}
+.checkin-history button[aria-pressed=true],.checkin-history button:hover{background:#173f35;color:#fff}
+.checkin-history .sms-summary{color:#465952;font-size:.9rem}
+.checkin-history .example-label{background:#faf1dd;color:#6b4d17;border-radius:6px;padding:6px 10px;font-weight:600}
+@media(max-width:600px){.checkin-history li{grid-template-columns:1fr;gap:3px}}
+.feel-card{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;margin-top:18px;padding:clamp(20px,3vw,32px);border-radius:16px;background:#fffcf7;border:1px solid var(--line)}
+.feel-card h2{font-size:clamp(26px,2.6vw,36px);color:#57342e;margin:4px 0 8px}
+.feel-card .eyebrow{color:#885048}
+.feel-card p{font-size:16px;max-width:52ch}
+.feel-langs{color:var(--muted);font-size:13.5px!important;margin-top:6px!important}
+.feel-done{margin-top:10px!important;color:#2f5d3e;font-weight:600}
+.feel-err{margin-top:10px!important;color:#8f2d22}
+.feel-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;margin-top:16px;padding:10px 22px;border-radius:8px;background:#703b39;color:#fff;font-weight:650;text-decoration:none}
+.feel-btn:hover{filter:brightness(1.13)}
+.feel-btn.disabled{pointer-events:none;background:#e4dfd5;color:#68635c}
+.feel-qr{text-align:center}
+.feel-qr div{width:150px;height:150px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px}
+.feel-qr svg{width:100%;height:100%;display:block}
+.feel-qr small{display:block;margin-top:6px;color:var(--muted);font-size:12.5px}
+.from-patient{margin:18px 0;padding:18px 20px;border-radius:12px;background:#fff;border:1px solid var(--line)}
+.from-patient.worry{border-color:#e7b2a8;box-shadow:inset 4px 0 0 #a33c32}
+.from-patient.quiet p{color:var(--muted)}
+.from-patient h2{font-size:18px;margin:0}
+.fp-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.fp-head small{color:var(--muted)}
+.fp-flags{margin-top:10px!important;background:#fcf0ed;color:#8f2d22;border-radius:8px;padding:8px 12px}
+.fp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 0}
+.fp-grid div{border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.fp-grid dt{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.fp-grid dd{margin:2px 0 0;font-weight:600}
+.fp-syms{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px!important}
+.fp-syms span{background:#f3efe8;border-radius:999px;padding:3px 10px;font-size:13px}
+.from-patient blockquote{margin:10px 0 0;padding:6px 12px;border-left:3px solid var(--line);background:#fbf9f5}
+.from-patient blockquote small{display:block;font-size:11px;color:var(--muted)}
+.fp-hint{margin-top:10px!important;font-size:12.5px;color:var(--muted)}
+@media(max-width:700px){.feel-card{grid-template-columns:1fr}.feel-qr{display:none}.fp-grid{grid-template-columns:1fr}}
+
+/* pain check-ins by text */
+.pain-card{margin:0 0 18px;padding:18px 20px;border-radius:12px;background:#fff;border:1px solid var(--line)}
+.pain-card.worry{border-color:#e7b2a8;box-shadow:inset 4px 0 0 #a33c32}
+.pc-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.pc-head h2{font-size:18px;margin:0}
+.pc-head small{color:var(--muted)}
+.pc-switch{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:4px 12px 4px 6px;border-radius:999px;background:#e9ece9;color:#33423e;font-weight:650}
+.pc-switch span{width:34px;height:20px;border-radius:999px;background:#c5cdc9;position:relative;transition:background .15s}
+.pc-switch span:after{content:'';position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .15s}
+.pc-switch[aria-checked=true]{background:#e3f0e8;color:#2f5d3e}
+.pc-switch[aria-checked=true] span{background:#2f5d3e}
+.pc-switch[aria-checked=true] span:after{left:16px}
+.pc-form{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}
+.pc-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line);margin-top:12px}
+.pc-row+.pc-row{margin-top:0}
+.pc-row>div{flex:1;min-width:0}
+.pc-row strong{display:block;font-size:14px}
+.pc-row small{color:var(--muted)}
+.pc-row select{min-height:38px;border:1px solid var(--line);border-radius:8px;padding:4px 8px;font-size:14px;color:inherit;background:#fff}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pc-form label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:var(--muted)}
+.pc-form input,.pc-form select{min-height:40px;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:15px;color:inherit;background:#fff}
+.pc-form input{width:180px}
+.pc-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px!important}
+.pc-chip{font-size:13px;border-radius:999px;padding:3px 10px;background:#eef3ef;color:#33423e}
+.pc-chip.mid{background:#fbf1dc;color:#7a4f12}
+.pc-chip.hi{background:#fbeae6;color:#8f2d22}
+.pc-actions{margin-top:10px!important}
+.pc-now{min-height:36px;padding:6px 14px;background:#fff;color:#33423e;border:1px solid var(--line)}
+@media(prefers-reduced-motion:reduce){.pc-switch span,.pc-switch span:after{transition:none}}
+
+.pc-call{display:flex;align-items:center;gap:12px;margin-top:12px;padding:12px 14px;border-radius:10px;background:#f4f6f3}
+.pc-call>div{flex:1;min-width:0}
+.pc-call strong{display:block;font-size:14px}
+.pc-call small{color:var(--muted)}
+.pc-call.urgent{background:#fbeae6}
+.pc-call.urgent strong{color:#8f2d22}
+.pc-call-btn{min-height:40px;padding:6px 14px;border:1px solid var(--line);background:#fff;color:#33423e;font-weight:650;white-space:nowrap}
+.pc-call.urgent .pc-call-btn{background:#a33c32;border-color:#a33c32;color:#fff}
+.pc-said{margin:12px 0 0;padding:8px 12px;border-left:3px solid #d5dfcc;background:#f8faf6;font-size:14px}
+.pc-said small{display:block;color:var(--muted);font-size:12px}
+
+/* patient picker in the nurse view's top bar */
+.pt-switch{margin-left:auto;display:flex;align-items:center;gap:6px;min-width:0}
+.pt-pick select{max-width:min(46vw,420px);min-height:38px;border-radius:8px;border:1px solid #47626d;background:#1d3b48;color:#f6faf9;padding:4px 10px;font:inherit;font-size:14px}
+.pt-step{width:38px;height:38px;border-radius:8px;border:1px solid #47626d;background:#1d3b48;color:#f6faf9;font-size:20px;line-height:1;padding:0;cursor:pointer}
+.pt-step:hover,.pt-pick select:hover{background:#264a59}
+.pt-count{background:#a33c32;color:#fff;border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:650;white-space:nowrap}
+@media(max-width:700px){.pt-count{display:none}.pt-pick select{max-width:52vw}}

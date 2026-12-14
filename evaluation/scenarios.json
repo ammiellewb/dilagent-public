@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "cases": {
+    "shah_ecg_scope": {
+      "id": "eval-shah-scope",
+      "facts": [{"id":"st","field":"ecg_st_elevation","value":"","unit":"","observed_time":null,"status":"absent","source_text":"No ST-segment elevation."}],
+      "observations": []
+    },
+    "shah": {
+      "id": "eval-shah",
+      "facts": [
+        {"id":"initial","field":"troponin","value":"185","unit":"ng/L","observed_time":"initial","status":"present","source_text":"Initial troponin I 185 ng/L."},
+        {"id":"repeat","field":"troponin","value":"342","unit":"ng/L","observed_time":"3 hours","status":"present","source_text":"Repeat troponin I 342 ng/L at 3 hours."},
+        {"id":"ecg","field":"ecg_t_wave_inversion","value":"T-wave inversions","unit":"","observed_time":null,"status":"present","source_text":"The ECG shows T-wave inversions."},
+        {"id":"renal","field":"ckd","value":"G3b","unit":"","observed_time":null,"status":"present","source_text":"History of CKD G3b."}
+      ],
+      "observations": [
+        {"id":"initial-observation","fact_id":"initial","value":185,"unit":"ng/L","taken_at":0,"available_at":0,"verification":"clinician_confirmed"},
+        {"id":"repeat-observation","fact_id":"repeat","value":342,"unit":"ng/L","taken_at":3,"available_at":3,"verification":"clinician_confirmed"}
+      ]
+    }
+  },
+  "development": [
+    {"id":"stemi-scope","case":"shah_ecg_scope","text":"Does the STEMI reperfusion passage apply to this patient?","steps":["discard"],"expect":{"intent":["clinical_question"],"answer":true,"stemi_scope":true}},
+    {"id":"navigate","case":"shah","text":"Pull up how his troponin changed over time","steps":["discard"],"expect":{"intent":["navigate"],"focus":"troponin_trend"}},
+    {"id":"question","case":"shah","text":"Could his kidney disease explain the elevated troponin?","steps":["discard"],"expect":{"intent":["clinical_question"],"answer":true}},
+    {"id":"hypothetical","case":"shah","text":"What if his next troponin were normal?","steps":["discard"],"expect":{"intent":["clinical_question"],"answer":true}},
+    {"id":"timed-add","case":"shah","text":"Record troponin 410 ng/L collected at 4 hours and reported at 5 hours.","steps":["confirm"],"expect":{"intent":["clinical_update"],"proposal":"review","operation":"add_fact","field":"troponin","value":"410","unit":"ng/L","taken_at":4,"available_at":5,"active":[185,342,410],"preserve":["initial","repeat","ecg","renal"],"assessment":"draft"}},
+    {"id":"self-correction","case":"shah","text":"Troponin collected at 4 hours was 324, sorry, 342 ng/L, reported at 5 hours.","steps":["confirm"],"expect":{"intent":["clinical_update"],"proposal":"review","operation":"add_fact","field":"troponin","value":"342","unit":"ng/L","taken_at":4,"available_at":5,"active":[185,342,342],"preserve":["initial","repeat","ecg","renal"],"assessment":"draft"}},
+    {"id":"negation","case":"shah","text":"Today's ECG shows no ST-segment elevation.","steps":["confirm"],"expect":{"intent":["clinical_update"],"proposal":"review","operation":"add_fact","field":"ecg_st_elevation","status":"absent","active":[185,342],"preserve":["initial","repeat","ecg","renal"],"assessment":"draft"}},
+    {"id":"duplicate","case":"shah","text":"Repeat troponin I 342 ng/L at 3 hours.","steps":["discard"],"expect":{"intent":["clinical_update"],"proposal":"no_change"}},
+    {"id":"ambiguous","case":"shah","text":"Change that to 324","steps":["discard"],"expect":{"intent":["clarify"],"clarification":true}},
+    {"id":"withdraw","case":"shah","text":"Withdraw the 342 ng/L troponin result because it belongs to the wrong encounter.","baseline":true,"steps":["confirm"],"expect":{"intent":["clinical_update"],"proposal":"review","operation":"retract_observation","target":"repeat","field":"troponin","value":"342","unit":"ng/L","target_taken_at":3,"active":[185],"preserve":["initial","ecg","renal"],"history":"repeat","invalidate":["troponin-observations","troponin-trend","troponin-interpretation"],"retain":["ecg-observations","renal-observations"],"removed":["troponin-trend"],"assessment":"draft"}},
+    {"id":"unrelated-ecg","case":"shah","text":"We compared an ECG from last year and the same T-wave inversions were already there.","baseline":true,"steps":["confirm"],"expect":{"intent":["clinical_update"],"proposal":"review","operation":"add_fact","field":"ecg_change_chronicity","active":[185,342],"preserve":["initial","repeat","ecg","renal"],"invalidate":["ecg-observations","troponin-interpretation"],"retain":["troponin-trend","troponin-observations","renal-observations"],"assessment":"draft"}},
+    {"id":"late-patient-switch","case":"shah","text":"Withdraw the 342 ng/L troponin result because it belongs to the wrong encounter.","baseline":true,"fault":"hold_assessment_through_switch","steps":["confirm","switch_patient"],"expect":{"intent":["clinical_update"],"proposal":"review","operation":"retract_observation","target":"repeat","active":[185],"preserve":["initial","ecg","renal"],"history":"repeat","invalidate":["troponin-trend","troponin-interpretation"],"assessment":"cancelled","stale_rejected":true}},
+    {"id":"refresh-failure","case":"shah","text":"Withdraw the 342 ng/L troponin result because it belongs to the wrong encounter.","baseline":true,"fault":"assessment_timeout","steps":["confirm"],"expect":{"intent":["clinical_update"],"proposal":"review","operation":"retract_observation","target":"repeat","active":[185],"preserve":["initial","ecg","renal"],"history":"repeat","invalidate":["troponin-trend","troponin-interpretation"],"retain":["ecg-observations","renal-observations"],"removed":["troponin-trend"],"assessment":"awaiting_review"}}
+  ],
+  "holdout": [
+    {"id":"holdout-navigation","case":"shah","text":"Take me to the ECG evidence in the chart.","steps":["discard"],"expect":{"intent":["navigate"],"focus":"ecg_evidence"}},
+    {"id":"holdout-hypothetical","case":"shah","text":"Suppose the next troponin were 410 ng/L. What would that change?","steps":["discard"],"expect":{"intent":["clinical_question"],"answer":true}},
+    {"id":"holdout-ambiguous","case":"shah","text":"Please withdraw the troponin because it was recorded in error.","steps":["discard"],"expect":{"intent":["clinical_update","clarify"],"proposal":"clarify","clarification":true}},
+    {"id":"holdout-withdraw","case":"shah","text":"Please retract the troponin of 342 ng/L from three hours because it was entered in error.","baseline":true,"steps":["confirm"],"expect":{"intent":["clinical_update"],"proposal":"review","operation":"retract_observation","target":"repeat","value":"342","unit":"ng/L","target_taken_at":3,"active":[185],"preserve":["initial","ecg","renal"],"history":"repeat","invalidate":["troponin-trend","troponin-interpretation"],"retain":["ecg-observations","renal-observations"],"removed":["troponin-trend"],"assessment":"draft"}}
+  ],
+  "audio": [
+    {"id":"audio-navigate","case":"shah","text":"Show me how his troponin changed over time.","audio":"navigate.wav","critical_terms":["troponin","time"],"steps":["discard"],"expect":{"intent":["navigate"],"focus":"troponin_trend"}},
+    {"id":"audio-withdraw","case":"shah","text":"Withdraw the troponin result of three hundred forty two nanograms per liter because it belongs to the wrong encounter.","audio":"withdraw.wav","critical_terms":["troponin","342","wrong encounter"],"baseline":true,"steps":["confirm"],"expect":{"intent":["clinical_update"],"proposal":"review","operation":"retract_observation","target":"repeat","value":"342","unit":"ng/L","target_taken_at":3,"active":[185],"preserve":["initial","ecg","renal"],"history":"repeat","invalidate":["troponin-trend","troponin-interpretation"],"retain":["ecg-observations","renal-observations"],"removed":["troponin-trend"],"assessment":"draft"}}
+  ]
+}

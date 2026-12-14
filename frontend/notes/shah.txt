@@ -1,0 +1,114 @@
+Hospital Admission Note
+Patient: Mr. Shah
+Age: 64 years
+Reason for admission: Shortness of breath and diaphoresis
+History of Presenting Illness
+Mr. Shah is a 64-year-old man presenting with acute onset of shortness of breath and profuse sweating that began approximately 3 hours prior to presentation while walking to his car. He reports associated nausea and lightheadedness but denies chest pain or pressure. Over the preceding week, he has experienced increasing fatigue and exertional dyspnea.
+He denies fever, cough, orthopnea, leg swelling, or recent infectious symptoms. He has no known history of myocardial infarction or coronary revascularization.
+Past Medical History
+Type 2 diabetes mellitus, diagnosed 15 years ago
+Chronic kidney disease, stage G3b (baseline creatinine 160–180 µmol/L)
+Hypertension
+Dyslipidemia
+Peripheral arterial disease
+Obesity
+Obstructive sleep apnea on CPAP
+Gastroesophageal reflux disease
+Home Medications
+
+Medication
+Dose and frequency
+Perindopril
+4 mg PO daily
+Amlodipine
+10 mg PO daily
+Bisoprolol
+5 mg PO daily
+Indapamide
+1.25 mg PO daily
+Metformin
+500 mg PO BID
+Empagliflozin
+10 mg PO daily
+Semaglutide
+1 mg SC weekly
+Insulin glargine
+24 units SC nightly
+Atorvastatin
+40 mg PO nightly
+Acetylsalicylic acid
+81 mg PO daily
+Pantoprazole
+40 mg PO daily
+
+Allergies: No known drug allergies.
+Social history: Lives with his wife and is independent in activities of daily living. Former smoker with a 30-pack-year history, quit 5 years ago. Occasional alcohol consumption.
+Family history: Father died of myocardial infarction at age 58.
+Initial Vital Signs
+
+Parameter
+Value
+Blood pressure
+148/92 mmHg
+Heart rate
+98 beats/min
+Respiratory rate
+24 breaths/min
+Temperature
+36.5 °C
+SpO₂
+94% on room air
+Weight
+94 kg
+BMI
+32.5 kg/m²
+
+Physical Examination
+Alert and oriented, diaphoretic, and mildly tachypneic. Regular heart rhythm with normal S1 and S2 and no murmurs. JVP not elevated. Mild bibasilar inspiratory crackles. Abdomen soft and non-tender. No peripheral edema. Diminished pedal pulses bilaterally.
+Initial Laboratory Results
+
+Investigation
+Result
+Hemoglobin
+118 g/L
+White blood cell count
+10.8 × 10⁹/L
+Platelet count
+264 × 10⁹/L
+Sodium
+136 mmol/L
+Potassium
+4.8 mmol/L
+Chloride
+103 mmol/L
+Bicarbonate
+22 mmol/L
+Urea
+13.8 mmol/L
+Creatinine
+186 µmol/L
+Estimated GFR
+34 mL/min/1.73 m²
+Random blood glucose
+12.4 mmol/L
+Magnesium
+0.82 mmol/L
+Calcium
+2.28 mmol/L
+Albumin
+38 g/L
+ALT
+32 U/L
+AST
+46 U/L
+High-sensitivity troponin I
+185 ng/L
+NT-proBNP
+1,240 ng/L
+Lactate
+1.8 mmol/L
+
+Other Investigations
+ECG: Normal sinus rhythm at 96 beats/min. T-wave inversions and pathological Q waves. No ST-segment elevation. No previous ECG available for comparison.
+Chest X-ray: Mild pulmonary vascular congestion. No focal consolidation or pleural effusion.
+Repeat high-sensitivity troponin I at 3 hours: 342 ng/L.

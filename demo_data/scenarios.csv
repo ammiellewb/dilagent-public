@@ -1,0 +1,13 @@
+encounter_num,scenario
+DEMO0001,"Mr. Shah (organizers' scenario): no chest pain, rising troponin, T-wave inversion and Q waves"
+DEMO0002,"Classic presentation: crushing chest pain, ST elevation, very high troponin"
+DEMO0003,"Woman without chest pain: nausea and fatigue, ST depression, moderate rising troponin"
+DEMO0004,"Low risk: sharp chest wall pain after exercise, normal ECG, troponin undetectable twice"
+DEMO0005,"Chest infection: fever and cough, single mildly raised troponin"
+DEMO0006,Chronic kidney disease with a raised but flat troponin and no ischemic ECG change
+DEMO0007,"No cardiac concern: fall at home, atrial fibrillation, troponin not measured"
+DEMO0008,"Known coronary disease with exertional chest tightness, old Q waves, troponin normal twice"
+DEMO0009,"Late presentation: chest pain the day before, high troponin now falling, Q waves"
+DEMO0010,"Palpitations and lightheadedness, normal ECG apart from fast rate, troponin not measured"
+DEMO0011,Abdominal illness: no ECG and no troponin recorded
+DEMO0012,"Heart failure flare: breathless with leg swelling, atrial fibrillation, mildly raised flat troponin"

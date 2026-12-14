@@ -1,0 +1,32 @@
+/* Chest pain over time: shared by the nurse view and the physician workspace. */
+.pcx{margin:14px 0 0;font-size:12px;color:#33423e}
+.pcx figcaption{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-bottom:6px}
+.pcx figcaption strong{font-size:13px;color:#1d302d}
+.pcx figcaption span{color:#5f6d69}
+.pcx-plot{position:relative}
+.pcx-plot svg{display:block;width:100%;height:auto;overflow:visible}
+.pcx-severe{fill:#fbeae6}
+.pcx-band{font-size:10px;font-weight:650;fill:#8f2d22}
+.pcx-grid{stroke:#e5e9e4;stroke-width:1}
+.pcx-axis{font-size:10.5px;fill:#71807c}
+.pcx-line{fill:none;stroke:#2f4a5c;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.pcx-mark{fill:#2f4a5c;stroke:#fff;stroke-width:2}
+.pcx-hit{fill:transparent}
+.pcx-pt{cursor:default;outline:none}
+.pcx-pt:focus-visible .pcx-mark,.pcx-pt:hover .pcx-mark{stroke:#2f4a5c;stroke-width:1;fill:#fff}
+.pcx-tip{position:absolute;transform:translate(-50%,-100%);background:#1d302d;color:#fff;font-size:11px;padding:5px 8px;border-radius:6px;white-space:nowrap;pointer-events:none;z-index:2}
+.pcx-legend{display:flex;gap:16px;margin:4px 0 0 34px;color:#5f6d69}
+.pcx-legend svg{flex:none}
+.pcx-legend span{display:inline-flex;align-items:center;gap:6px}
+.pcx-table{margin-top:6px}
+.pcx-table summary{font-size:11px;color:#18594d;font-weight:600;cursor:pointer}
+.pcx-table table{margin-top:8px;border-collapse:collapse;width:auto;white-space:nowrap}
+.pcx-table th,.pcx-table td{padding:4px 18px 4px 0;font-size:11px;border:0;text-align:left;background:none;letter-spacing:0;text-transform:none;color:inherit}
+.pcx-table th{color:#71807c;font-weight:600}
+.pcx-notes{margin-top:14px}
+.pcx-notes-h{font-size:12px;font-weight:650;color:#5f6d69;margin:0 0 6px}
+.pcx-notes ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.pcx-notes li{border-left:3px solid #d5dfcc;background:#f8faf6;padding:7px 11px;border-radius:0 8px 8px 0;font-size:13.5px;line-height:1.45}
+.pcx-notes li small{display:block;color:#71807c;font-size:11.5px}
+.pcx-notes li span{display:block}
+.pcx-empty{color:#71807c;font-size:13px;margin:10px 0 0}

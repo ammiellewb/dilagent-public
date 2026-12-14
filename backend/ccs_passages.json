@@ -1,0 +1,394 @@
+[
+  {
+    "source": "stemi",
+    "section": "Reperfusion within 12 hours of symptom onset",
+    "text": "Prompt, complete, and sustained reperfusion of the infarct-related artery (IRA) with fibrinolysis, primary percutaneous coronary intervention (PPCI), or the combination within 12 hours of symptom onset remains the cornerstone of ST-elevation myocardial infarction (STEMI) care.",
+    "page": 2,
+    "applies_when": "st_elevation"
+  },
+  {
+    "source": "stemi",
+    "section": "Table 2 definitions · First medical contact",
+    "text": "First medical contact Time of EMS arrival at scene (prehospital) or hospital registration (“walk in”)",
+    "page": 5,
+    "applies_when": "st_elevation"
+  },
+  {
+    "source": "stemi",
+    "section": "Table 2 definitions · Time of STEMI diagnosis",
+    "text": "Time of STEMI diagnosis Time of performance and interpretation of first electrocardiogram diagnostic of STEMI",
+    "page": 5,
+    "applies_when": "st_elevation"
+  },
+  {
+    "source": "stemi",
+    "section": "Table 2 definitions · Pharmacoinvasive strategy",
+    "text": "Pharmacoinvasive strategy A reperfusion strategy using adjunctive PCI after initial pharmacological reperfusion with fibrinolysis. Consists of: (1) routine rapid transfer to PCI centres after fibrinolysis; (2) immediate PCI for patients with failed fibrinolysis; and (3) routine angiography with or without PCI within 24 hours after successful fibrinolysis",
+    "page": 5,
+    "applies_when": "st_elevation"
+  },
+  {
+    "source": "stemi",
+    "section": "Recommendation 12",
+    "text": "We suggest avoidance of routine I.V. opioid analgesic (eg, morphine or fentanyl) administration for STEMI-related discomfort. However, selective use of opioid analgesic medications may be considered for severe pain with the goal of relieving pain and reducing anxiety (Weak Recommendation, Low-Quality Evidence).",
+    "page": 8,
+    "applies_when": "st_elevation"
+  },
+  {
+    "source": "stemi",
+    "section": "Recommendation 13",
+    "text": "We suggest that prehospital (in-ambulance) P2Y12 receptor antagonist medications not routinely be used in addition to acetylsalicylic acid in patients with STEMI transported for PPCI. The P2Y12 receptor antagonist should be administered in the ED or cardiac catheterization laboratory as early as possible before coronary angiography (Weak Recommendation, Low-Quality Evidence).",
+    "page": 8,
+    "applies_when": "st_elevation"
+  },
+  {
+    "source": "stemi",
+    "section": "Fibrinolysis when primary PCI is contraindicated or delayed · practical tip",
+    "text": "Practical tip. For patients with a contraindication to fibrinolysis, transfer for PPCI should be initiated even if the FMC-to-device time is expected to be > 120 minutes.",
+    "page": 10,
+    "applies_when": "st_elevation"
+  },
+  {
+    "source": "stemi",
+    "section": "Fibrinolysis in patients older than 75 · practical tip",
+    "text": "Practical tip. A half dose of fibrinolytic therapy may be considered for patients undergoing a pharmacoinvasive strategy who are older than 75 years of age.",
+    "page": 10,
+    "applies_when": "st_elevation"
+  },
+  {
+    "source": "stemi",
+    "section": "Recommendation 17",
+    "text": "We suggest that a pharmacoinvasive strategy could be considered as an alternative to primary PCI for patients who are early presenters (symptom onset < 3 hours), who are at low risk of bleeding, and who cannot undergo rapid primary PCI (Weak recommendation, Moderate-Quality Evidence).",
+    "page": 10,
+    "applies_when": "st_elevation"
+  },
+  {
+    "source": "stemi",
+    "section": "Recommendation 18",
+    "text": "We suggest that fibrinolysis before transfer to a PCI centre be considered in patients with STEMI complicated by CS when excessive delays to cardiac catheterization are anticipated (Weak Recommendation, Very Low-Quality Evidence).",
+    "page": 10,
+    "applies_when": "st_elevation"
+  },
+  {
+    "source": "stemi",
+    "section": "Fibrinolysis for cardiogenic shock · practical tip",
+    "text": "Practical tip. The decision to administer fibrinolysis should be individualized on the basis of the perceived likelihood of reperfusion as a function of symptom duration, risk of bleeding, and estimated time to angiography.",
+    "page": 10,
+    "applies_when": "st_elevation"
+  },
+  {
+    "source": "stemi",
+    "section": "Pharmacoinvasive PCI",
+    "text": "Fibrinolytic therapy remains the reperfusion therapy of choice for patients with STEMI who cannot undergo PPCI within 120 minutes of FMC and who have no contraindications to fibrinolysis.",
+    "page": 10,
+    "applies_when": "st_elevation"
+  },
+  {
+    "source": "stemi",
+    "section": "Recommendation 19",
+    "text": "We recommend routine rapid transfer to PCI centres after fibrinolysis, immediate PCI for patients with failed reperfusion, and routine angiography with or without PCI within 24 hours after successful fibrinolysis (Strong Recommendation, Moderate-Quality Evidence).",
+    "page": 11,
+    "applies_when": "st_elevation"
+  },
+  {
+    "source": "stemi",
+    "section": "Recommendation 20",
+    "text": "We recommend against a strategy of pharmacologic facilitation with full-dose fibrinolysis or combination fibrinolysis and GPI or GPI when access to cardiac catheterization is available within 120 minutes of FMC (Strong Recommendation, High-Quality Evidence).",
+    "page": 11,
+    "applies_when": "st_elevation"
+  },
+  {
+    "source": "stemi",
+    "section": "Fibrinolysis at a primary PCI centre · practical tip",
+    "text": "Practical tip. Fibrinolytic therapy should be considered as a viable reperfusion strategy at a PPCI centre if it is anticipated that PCI will be significantly delayed because of extenuating circumstances (eg, multiple STEMI patients arriving concurrently).",
+    "page": 12,
+    "applies_when": "st_elevation"
+  },
+  {
+    "source": "stemi",
+    "section": "Recommendation 22",
+    "text": "In hemodynamically stable patients with STEMI and multivessel disease, we suggest that complete revascularization can be considered (Weak Recommendation, Moderate-Quality Evidence).",
+    "page": 13,
+    "applies_when": "st_elevation"
+  },
+  {
+    "source": "stemi",
+    "section": "Recommendation 23",
+    "text": "In STEMI patients with CS and multivessel disease, we recommend against nonculprit lesion PCI during the initial primary PCI procedure (Strong Recommendation, Moderate-Quality Evidence).",
+    "page": 14,
+    "applies_when": "st_elevation"
+  },
+  {
+    "source": "stemi",
+    "section": "Recommendation 24",
+    "text": "We recommend that upfront thrombectomy not be performed routinely in patients with STEMI who undergo primary PCI (Strong Recommendation, High-Quality Evidence).",
+    "page": 14,
+    "applies_when": "st_elevation"
+  },
+  {
+    "source": "stemi",
+    "section": "Recommendation 25",
+    "text": "We recommend TRA over TFA as the preferred access site in STEMI patients undergoing PCI when it can be performed by an experienced radial operator (Strong Recommendation, Moderate-Quality Evidence).",
+    "page": 15,
+    "applies_when": "st_elevation"
+  },
+  {
+    "source": "stemi",
+    "section": "Recommendation 26",
+    "text": "We recommend the use of UFH for procedural anticoagulation in patients with STEMI undergoing primary PCI (Strong Recommendation, Low-Quality Evidence).",
+    "page": 16,
+    "applies_when": "st_elevation"
+  },
+  {
+    "source": "stemi",
+    "section": "Recommendation 28",
+    "text": "We recommend the preferential use of bivalirudin over UFH or LMWH for procedural anticoagulation in patients with STEMI undergoing primary PCI who have a history of heparin-induced thrombocytopenia or a very high risk of bleeding (Strong Recommendation, Low-Quality Evidence).",
+    "page": 16,
+    "applies_when": "st_elevation"
+  },
+  {
+    "source": "stemi",
+    "section": "Recommendation 32",
+    "text": "We recommend against the routine use of IC GPI for primary PCI (Strong Recommendation, High-Quality Evidence).",
+    "page": 17,
+    "applies_when": "st_elevation"
+  },
+  {
+    "source": "stemi",
+    "section": "Recommendation 33",
+    "text": "We suggest that IC fibrinolysis should not be routinely administered during primary PCI (Weak Recommendation; Low-Quality Evidence).",
+    "page": 17,
+    "applies_when": "st_elevation"
+  },
+  {
+    "source": "apt",
+    "section": "Recommendation 1",
+    "text": "We recommend against the routine use of ASA for primary prevention of ASCVD regardless of sex, age, or diabetes, in patients without ASCVD (Strong Recommendation; High-Quality Evidence).",
+    "page": null,
+    "applies_when": "primary_prevention"
+  },
+  {
+    "source": "apt",
+    "section": "Best practice statement 1",
+    "text": "The use of ASA for primary prevention of ASCVD might be appropriate in certain individuals deemed to be at high ASCVD risk but with low bleeding risk in the context of a patient-centred, informed, shared decision-making process (Fig. 1; Supplemental Appendix S3).",
+    "page": null,
+    "applies_when": "primary_prevention"
+  },
+  {
+    "source": "apt",
+    "section": "Figure 2 · high bleeding risk criteria",
+    "text": "This illustration provides criteria for high bleeding risk (HBR) as defined by the Bleeding Academic Research Consortium (1 major or 2 minor criteria), when short dual antiplatelet therapy (DAPT) should be considered.",
+    "page": null,
+    "applies_when": "suspected_or_confirmed_acs"
+  },
+  {
+    "source": "apt",
+    "section": "Recommendation 2",
+    "text": "We suggest using short DAPT for 1-3 months rather than 6-12 months in patients at HBR who undergo PCI for ACS or elective PCI with maintenance SAPT thereafter, in patients who do not have any ischemic or bleeding events in the first month (Fig. 4; Weak Recommendation; Moderate-Quality Evidence).",
+    "page": null,
+    "applies_when": "suspected_or_confirmed_acs"
+  },
+  {
+    "source": "apt",
+    "section": "Recommendation 2 · practical tip on stent thrombosis",
+    "text": "The risk of stent thrombosis must be considered when contemplating short DAPT of 1-3 months. Patients who undergo complex PCI or with a history of stent thrombosis might not be suitable for short DAPT.",
+    "page": null,
+    "applies_when": "suspected_or_confirmed_acs"
+  },
+  {
+    "source": "apt",
+    "section": "Recommendation 2 · practical tip on P2Y12 inhibitor potency",
+    "text": "Clopidogrel is less potent than ticagrelor and prasugrel, which should be considered when selecting a P2Y12 inhibitor in patients at HBR.",
+    "page": null,
+    "applies_when": "suspected_or_confirmed_acs"
+  },
+  {
+    "source": "apt",
+    "section": "Recommendation 3",
+    "text": "We suggest, when potent DAPT is considered in patients with ACS who receive PCI, either ticagrelor or prasugrel can be used, without preference for either agent (Fig. 4; Weak Recommendation; Low-Quality Evidence).",
+    "page": null,
+    "applies_when": "suspected_or_confirmed_acs"
+  },
+  {
+    "source": "apt",
+    "section": "Recommendation 4",
+    "text": "We suggest that the option of de-escalating potent DAPT by switching to clopidogrel-based DAPT be considered in appropriate patients with ACS who receive PCI and tolerate at least 1 month of potent DAPT without a recurrent thrombotic event (Fig. 4; Weak Recommendation; Moderate-Quality Evidence).",
+    "page": null,
+    "applies_when": "suspected_or_confirmed_acs"
+  },
+  {
+    "source": "apt",
+    "section": "Recommendations 3-4 · practical tip on individualizing therapy",
+    "text": "Potential side effects (eg, dyspnea with ticagrelor), dosing frequency (once vs twice daily), drug interactions (eg, Cytochrome P450 3A4 [CYP3A4] inhibitors or/and inducers for ticagrelor), costs, patient compliance, and availability of each potent P2Y12 inhibitor can be considered when individualizing therapy. Potent P2Y12 inhibitors can be switched interchangeably (eg, patients having dyspnea with ticagrelor can be switched to prasugrel).",
+    "page": null,
+    "applies_when": "suspected_or_confirmed_acs"
+  },
+  {
+    "source": "apt",
+    "section": "Recommendation 5",
+    "text": "We recommend clopidogrel over prasugrel (in addition to ASA) as part of a DAPT regimen for patients with medically managed ACS without coronary revascularization (Strong Recommendation; Moderate-Quality Evidence).",
+    "page": null,
+    "applies_when": "suspected_or_confirmed_acs"
+  },
+  {
+    "source": "apt",
+    "section": "Recommendation 6",
+    "text": "We suggest ticagrelor over clopidogrel (in addition to ASA) as part of a DAPT regimen for patients with medically managed ACS without coronary revascularization (Weak Recommendation; Low-Quality Evidence).",
+    "page": null,
+    "applies_when": "suspected_or_confirmed_acs"
+  },
+  {
+    "source": "apt",
+    "section": "Recommendations 5-6 · practical tip on type 1 and type 2 MI",
+    "text": "These recommendations should apply to medically-managed patients with type 1 MI, because there are insufficient data to determine the optimal therapy for type 2 MI patients (Fig. 5).",
+    "page": null,
+    "applies_when": "suspected_or_confirmed_acs"
+  },
+  {
+    "source": "apt",
+    "section": "Recommendations 5-6 · practical tip on MINOCA and SCAD",
+    "text": "There is no direct evidence from RCTs to guide DAPT after a MI with nonobstructive CAD or spontaneous coronary artery dissection.",
+    "page": null,
+    "applies_when": "suspected_or_confirmed_acs"
+  },
+  {
+    "source": "apt",
+    "section": "Recommendation 7",
+    "text": "We suggest routine pretreatment with a P2Y12 inhibitor before the procedure in patients who undergo primary PCI for STEMI (Fig. 6; Weak Recommendation; Low-Quality Evidence).",
+    "page": null,
+    "applies_when": "st_elevation"
+  },
+  {
+    "source": "apt",
+    "section": "Recommendation 8",
+    "text": "We suggest against routine pretreatment with a P2Y12 inhibitor before the procedure in patients who undergo coronary angiography for NSTEACS, if the procedure is expected to occur ≤ 24 hours after admission (Fig. 6; Weak Recommendation; Moderate-Quality Evidence).",
+    "page": null,
+    "applies_when": "non_st_elevation_acs"
+  },
+  {
+    "source": "apt",
+    "section": "Recommendation 9",
+    "text": "We suggest routine pretreatment with a P2Y12 inhibitor before the procedure in patients who undergo coronary angiography for NSTEACS, if the procedure is expected to occur ≥ 24 hours after admission (Fig. 6; Weak Recommendation; Low-Quality Evidence).",
+    "page": null,
+    "applies_when": "non_st_elevation_acs"
+  },
+  {
+    "source": "apt",
+    "section": "Recommendation 10",
+    "text": "We suggest against routine pretreatment with a P2Y12 inhibitor before the procedure in patients who undergo elective coronary angiography for suspected CAD (Fig. 6; Weak Recommendation; Low-Quality Evidence).",
+    "page": null,
+    "applies_when": "any"
+  },
+  {
+    "source": "apt",
+    "section": "Recommendations 7-10 · practical tip on NSTEACS pretreatment",
+    "text": "Pretreatment with P2Y12 inhibitors for NSTEACS depends on local practice and needs to be individualized on the basis of access to a catheterization laboratory.",
+    "page": null,
+    "applies_when": "non_st_elevation_acs"
+  },
+  {
+    "source": "apt",
+    "section": "Recommendations 7-10 · practical tip when CABG is likely",
+    "text": "If the suspicion of a coronary anatomy requiring CABG is high before coronary angiography in patients with ACS, it is reasonable to not pretreat with a P2Y12 inhibitor even if the expected delay for the procedure is > 24 hours.",
+    "page": null,
+    "applies_when": "suspected_or_confirmed_acs"
+  },
+  {
+    "source": "apt",
+    "section": "Recommendations 7-10 · practical tip on fibrinolysis for STEMI",
+    "text": "Routine preloading with clopidogrel-based DAPT (300 mg) at the time of fibrinolysis (the only P2Y12 inhibitor of choice) and before coronary angiography is usually performed in patients who undergo reperfusion with a pharmacoinvasive approach for STEMI.",
+    "page": null,
+    "applies_when": "st_elevation"
+  },
+  {
+    "source": "apt",
+    "section": "Best practice statement 2",
+    "text": "Recognizing the limited evidence, the time from clopidogrel discontinuation to CABG surgery should be on the basis of factors such as coronary anatomy, hemodynamic stability, bleeding risk, and surgical team expertise, with ideal timing anywhere between 2 and 7 days for patients who do not require urgent CABG surgery (Fig. 7).",
+    "page": null,
+    "applies_when": "suspected_or_confirmed_acs"
+  },
+  {
+    "source": "apt",
+    "section": "Recommendation 11",
+    "text": "We suggest holding ticagrelor for 2-3 days rather than 5-7 days before CABG surgery (Fig. 7; Weak Recommendation; Low-Quality Evidence).",
+    "page": null,
+    "applies_when": "suspected_or_confirmed_acs"
+  },
+  {
+    "source": "apt",
+    "section": "Recommendation 12",
+    "text": "We suggest the use of DAPT over SAPT after CABG surgery with or without ACS (Fig. 8; Weak Recommendation; Moderate-Quality Evidence).",
+    "page": null,
+    "applies_when": "any"
+  },
+  {
+    "source": "apt",
+    "section": "Recommendation 13",
+    "text": "We suggest using DAPT with ticagrelor/prasugrel rather than clopidogrel-based DAPT in patients with a recent ACS who undergo CABG surgery (Fig. 8; Weak Recommendation; Moderate-Quality Evidence).",
+    "page": null,
+    "applies_when": "suspected_or_confirmed_acs"
+  },
+  {
+    "source": "apt",
+    "section": "Recommendation 14",
+    "text": "We suggest dual pathway therapy (P2Y12 inhibitor with oral anticoagulant and omit ASA from 1-30 days) rather than triple therapy (DAPT with oral anticoagulant) in most patients with AF with an indication for OAC, and who have undergone PCI or who are medically managed for an ACS (Fig. 9; Weak Recommendation; Moderate-Quality Evidence).",
+    "page": null,
+    "applies_when": "atrial_fibrillation"
+  },
+  {
+    "source": "apt",
+    "section": "Recommendation 15",
+    "text": "We suggest OAC monotherapy rather than dual-pathway therapy (oral anticoagulant with APT) in patients with CAD and concomitant AF with an indication for long-term OAC, who have not had a coronary revascularization procedure or ACS in the past 12 months (Fig. 9; Weak Recommendation; Very Low-Quality Evidence).",
+    "page": null,
+    "applies_when": "atrial_fibrillation"
+  },
+  {
+    "source": "apt",
+    "section": "Recommendations 14-15 · practical tip on P2Y12 inhibitor with OAC",
+    "text": "When a P2Y12 inhibitor is to be combined with OAC, clopidogrel may be used rather than ticagrelor or prasugrel because of its lower risk of bleeding and the limited data on combining ticagrelor or prasugrel with OAC.",
+    "page": null,
+    "applies_when": "atrial_fibrillation"
+  },
+  {
+    "source": "apt",
+    "section": "Recommendations 14-15 · practical tip on ASA with dual pathway therapy",
+    "text": "For patients treated with a dual pathway strategy (OAC and SAPT), current practice emphasizes the use of at least 1 dose of ASA at the time of PCI or at admission for ACS.",
+    "page": null,
+    "applies_when": "atrial_fibrillation"
+  },
+  {
+    "source": "apt",
+    "section": "Recommendations 14-15 · practical tip on choice of anticoagulant",
+    "text": "When OAC is combined with a P2Y12 inhibitor, current practice emphasizes consideration of a DOAC over a vitamin K antagonist because of the lower bleeding rates shown in randomized trials.",
+    "page": null,
+    "applies_when": "atrial_fibrillation"
+  },
+  {
+    "source": "prevention",
+    "section": "Secondary prevention pathway",
+    "text": "The CCS has developed a Secondary Prevention Pathway to standardize care and improve uptake of evidence-based recommendations after acute coronary syndrome (ACS) (heart attack). By enhancing guideline-directed care, this multidisciplinary pathway aims to improve patient outcomes after ACS.",
+    "page": null,
+    "applies_when": "after_confirmed_mi"
+  },
+  {
+    "source": "classification",
+    "section": "Purpose of the CCS-AMI classification",
+    "text": "The classification will help physicians and cardiac health care providers better estimate and predict a patient’s risk of developing heart failure, arrhythmia, or dying.",
+    "page": null,
+    "applies_when": "after_confirmed_mi"
+  },
+  {
+    "source": "classification",
+    "section": "CCS-AMI classification",
+    "text": "The CCS-AMI Classification describes damage to the heart muscle following an MI in four sequential and progressively severe stages. It is based on a strong body of evidence about the effect an MI has on the heart muscle.",
+    "page": null,
+    "applies_when": "after_confirmed_mi"
+  },
+  {
+    "source": "classification",
+    "section": "Four stages of myocardial injury after MI",
+    "text": "CCS Stage 4 – Damage to the heart muscle, blockage and rupture of small blood vessels resulting in bleeding into the heart muscle.\nCCS Stage 3 – Damage to the heart muscle and blockage of small blood vessels in the heart.\nCCS Stage 2 – Damage to the heart muscle and no injury to small blood vessels in the heart.\nCCS Stage 1 – No or minimal damage to the heart muscle.",
+    "page": null,
+    "applies_when": "after_confirmed_mi"
+  }
+]

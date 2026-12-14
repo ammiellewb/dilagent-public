@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#faf7f1">
+<title>Dil-agent · Your visit</title>
+<link rel="icon" type="image/svg+xml" href="dil-heart.svg">
+<link rel="stylesheet" href="brand.css">
+<script src="vendor/qrcode.js" defer></script>
+<link rel="stylesheet" href="pain-chart.css">
+<script src="pain-chart.js"></script>
+<style>
+  /* Patient page. Warm palette shared with the care views. One task first (how are you feeling), then the visit,
+     then learning. No risk estimate is ever shown here. */
+  :root{--ink:#302e29;--soft:#4d4840;--muted:#6a645b;--line:#e4ddd1;--paper:#fffcf7;--canvas:#faf7f1;--wine:#703b39;--wine-ink:#57342e;
+    --rose:#f1e4d9;--sage:#e7efe9;--green:#2f5d3e;--amber:#8a5a12;--amber-bg:#fbf1dc;--red:#9b3a2f;--red-bg:#fbeae6;--r:18px;
+    font-family:"Segoe UI",Inter,system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--canvas)}
+  *{box-sizing:border-box}
+  body{margin:0;font-size:16.5px;line-height:1.55;-webkit-text-size-adjust:100%}
+  button,input,textarea,select{font:inherit;color:inherit}
+  h1,h2,h3,p{margin:0}
+  h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:normal;letter-spacing:-.03em;line-height:1.15}
+  a{color:var(--wine);text-underline-offset:3px}
+  :focus-visible{outline:3px solid #ad592f;outline-offset:3px}
+  .wrap{max-width:720px;margin:0 auto;padding:0 18px}
+  header{position:sticky;top:0;z-index:5;background:#faf7f1f2;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .bar{display:flex;align-items:center;gap:10px;min-height:58px}
+  .bar .brand{display:inline-flex;align-items:center;gap:7px;font:700 22px/1 Georgia,serif;letter-spacing:-.04em}
+  .bar .right{margin-left:auto;display:flex;gap:8px;align-items:center}
+  .lang{appearance:none;border:1px solid var(--line);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Cpath d='M3 4.5 6 7.5 9 4.5' fill='none' stroke='%23703b39' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 10px center;border-radius:10px;padding:8px 30px 8px 12px;font-size:14.5px;font-weight:600;min-height:42px}
+  .menu{position:relative}
+  .menu>summary{list-style:none;display:grid;place-items:center;width:42px;height:42px;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;font-size:20px;line-height:1}
+  .menu>summary::-webkit-details-marker{display:none}
+  .menu-panel{position:absolute;right:0;top:50px;width:min(300px,86vw);background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 40px #3a2a1f26;padding:14px}
+  .menu-panel h3{font-size:14px;margin-bottom:8px}
+  .menu-panel .qr{width:180px;height:180px;margin:4px auto 8px}
+  .menu-panel .qr svg{width:100%;height:100%;display:block}
+  .menu-panel p{font-size:13px;color:var(--muted)}
+  .hero{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;padding:26px 0 14px}
+  .hero h1{font-size:clamp(32px,8vw,46px)}
+  .hero p{color:var(--muted);margin-top:6px}
+  .hero svg{width:96px;height:96px}
+  .bell{display:flex;gap:12px;align-items:center;background:var(--red-bg);color:#6f2a22;border-radius:14px;padding:11px 14px;font-size:15px}
+  .bell svg{width:34px;height:34px;flex:none}
+  .bell b{display:block}
+  .translated{font-size:13px;color:var(--muted);margin-top:10px}
+  .block{margin-top:30px}
+  .block>h2{font-size:clamp(25px,6vw,32px);margin-bottom:4px}
+  .lead{color:var(--muted);margin-bottom:14px}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:12px;border:1px solid var(--line);background:#fff;font-weight:650;cursor:pointer;padding:10px 18px;text-align:center;text-decoration:none;color:var(--ink)}
+  .btn.primary{background:var(--wine);border-color:var(--wine);color:#fff}
+  .btn:disabled{opacity:.55;cursor:not-allowed}
+  .btn.full{width:100%}
+  .linkish{background:none;border:0;padding:6px 0;color:var(--wine);font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+  .survey{background:var(--paper);border:1.5px solid #e2cfc2;border-radius:var(--r);padding:20px;margin-top:20px;box-shadow:0 6px 22px #57342e10}
+  .survey-head{display:flex;gap:14px;align-items:center;margin-bottom:12px}
+  .survey-head svg{width:48px;height:48px;flex:none}
+  .survey-head h2{font-size:26px}
+  .survey-head p{color:var(--muted);font-size:14.5px}
+  .progress{display:flex;gap:5px;margin:4px 0 14px}
+  .progress i{flex:1;height:5px;border-radius:5px;background:#ece4d8}
+  .progress i.on{background:var(--wine)}
+  .q{font-size:20px;font-weight:650;line-height:1.3;margin-bottom:10px}
+  .sub{color:var(--muted);font-size:14.5px;margin:-6px 0 10px}
+  .stack{display:flex;flex-direction:column;gap:9px}
+  .opt{display:flex;align-items:center;gap:12px;min-height:54px;padding:10px 14px;border:1.5px solid var(--line);border-radius:14px;background:#fff;cursor:pointer}
+  .opt input{width:22px;height:22px;accent-color:var(--wine);flex:none;margin:0}
+  .opt:has(input:checked){border-color:var(--wine);background:#f8eee8}
+  .opt:has(input:focus-visible){outline:3px solid #ad592f}
+  .feel3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .feel3 .opt{flex-direction:column;justify-content:center;gap:4px;padding:12px 6px;text-align:center;font-weight:600;position:relative}
+  .feel3 .opt input{position:absolute;opacity:0;width:1px;height:1px}
+  .feel3 .face{font-size:28px;line-height:1}
+  .scale{display:grid;grid-template-columns:repeat(11,1fr);gap:4px}
+  .scale label{display:grid;place-items:center;height:46px;border:1.5px solid var(--line);border-radius:10px;font-weight:650;cursor:pointer;background:#fff;position:relative}
+  .scale input{position:absolute;opacity:0;width:1px;height:1px}
+  .scale label:has(input:checked){background:var(--wine);color:#fff;border-color:var(--wine)}
+  .scale label:has(input:focus-visible){outline:3px solid #ad592f}
+  .ends{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:6px}
+  .health{display:flex;align-items:center;gap:14px}
+  .health input{flex:1;accent-color:var(--wine);height:36px}
+  .health output{font:700 30px/1 Georgia,serif;min-width:64px;text-align:right}
+  textarea{width:100%;min-height:104px;border:1.5px solid var(--line);border-radius:14px;padding:12px;font-size:16px;resize:vertical;background:#fff}
+  .nav{display:flex;gap:10px;margin-top:16px}
+  .nav .btn{flex:1}
+  .mic{width:64px;height:64px;border-radius:50%;border:0;background:var(--wine);display:grid;place-items:center;cursor:pointer;margin:4px auto 0}
+  .mic svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round}
+  .mic svg rect{fill:#fff;stroke:none}
+  .mic[data-state=listening]{background:#b23a2c;box-shadow:0 0 0 calc(var(--lvl,0) * 14px) #b23a2c33}
+  .mic[data-state=working]{opacity:.6}
+  .mic-label{text-align:center;font-size:14px;color:var(--muted);margin:8px 0 10px}
+  .understood{background:var(--sage);border-radius:12px;padding:10px 12px;font-size:14.5px;margin-bottom:12px}
+  .done{display:flex;gap:12px;align-items:center;background:var(--sage);border-radius:14px;padding:12px 14px;margin-top:20px}
+  .done .tick{width:32px;height:32px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
+  .done p{flex:1;font-size:15px}
+  .done small{display:block;color:var(--muted)}
+  .done .btn{min-height:42px}
+  .err{color:var(--red);font-size:14px;margin-top:6px}
+  .result{background:var(--rose);border-radius:var(--r);padding:20px;margin-bottom:12px}
+  .result h3{font:normal 23px/1.2 Georgia,serif;color:var(--wine-ink);margin-bottom:6px}
+  .result p{color:#4a3a33}
+  .numbers ol{list-style:none;padding:0;margin:8px 0 0}
+  .numbers li{display:flex;justify-content:space-between;border-top:1px solid #e3d2c6;padding:8px 0}
+  .numbers li strong{font-variant-numeric:tabular-nums}
+  .tests{display:flex;flex-direction:column;gap:10px}
+  .test{display:grid;grid-template-columns:58px 1fr;gap:14px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+  .test svg{width:58px;height:58px}
+  .test-top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+  .test-top strong{font-size:16.5px;line-height:1.3}
+  .when{display:block;color:var(--muted);font-size:14px}
+  .pill{flex:none;font-size:12.5px;font-weight:650;border-radius:999px;padding:3px 10px;white-space:nowrap}
+  .pill.done{background:var(--sage);color:var(--green)}
+  .pill.pending{background:#efe8dd;color:var(--soft)}
+  .pill.due{background:var(--amber-bg);color:var(--amber)}
+  .pill.not_ordered{background:#f1ede6;color:var(--muted)}
+  details.more{margin-top:4px}
+  details.more summary{cursor:pointer;color:var(--wine);font-weight:600;font-size:14.5px;list-style:none;padding:6px 0;display:inline-flex;gap:6px;align-items:center}
+  details.more summary::-webkit-details-marker{display:none}
+  details.more summary:before{content:'+';display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#f1e4d9;font-size:14px}
+  details.more[open] summary:before{content:'–'}
+  details.more p{font-size:15.5px;color:var(--soft);margin-top:2px}
+  .steps{list-style:none;margin:0;padding:0;position:relative}
+  .steps li{position:relative;padding:0 0 18px 34px}
+  .steps li:before{content:'';position:absolute;left:8px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--wine)}
+  .steps li:not(:last-child):after{content:'';position:absolute;left:13px;top:20px;bottom:2px;width:2px;background:#e2cfc2}
+  .factors{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+  .factor{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;gap:12px;align-items:flex-start}
+  .factor svg{width:40px;height:40px;flex:none}
+  .factor strong{display:block;font-size:15.5px}
+  .factor span{font-size:14px;color:var(--soft)}
+  .factor.mine{border-color:#d9b9a8;background:#fdf6f1}
+  .tag{display:inline-block!important;font-size:11.5px!important;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--wine)!important;background:#f1e4d9;border-radius:6px;padding:1px 7px;margin-top:6px}
+  .group-label{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:16px 0 8px}
+  .gentle{background:var(--sage);border-radius:14px;padding:12px 14px;font-size:15px;margin-top:12px}
+  .signs{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center}
+  .signs ul{margin:10px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}
+  .signs li{display:flex;gap:8px;align-items:baseline;font-size:15px}
+  .signs li:before{content:'';width:8px;height:8px;border-radius:50%;background:var(--red);flex:none;transform:translateY(-1px)}
+  .signs svg{width:110px;height:150px}
+  .qlist label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);cursor:pointer}
+  .qlist label:first-child{border-top:0}
+  .qlist input{width:22px;height:22px;accent-color:var(--wine);flex:none;margin:2px 0 0}
+  dialog{border:0;border-radius:20px;padding:24px;max-width:min(560px,92vw);box-shadow:0 24px 80px #3a2a1f44}
+  dialog::backdrop{background:#2b211b99}
+  dialog h2{font-size:28px;margin-bottom:10px}
+  dialog ol{font-size:21px;line-height:1.4;padding-left:22px}
+  dialog li{margin:10px 0}
+  footer{margin-top:36px;border-top:1px solid var(--line);padding:16px 0 calc(28px + env(safe-area-inset-bottom));font-size:13px;color:var(--muted)}
+  footer a{color:var(--muted)}
+  .loading{padding:70px 0;text-align:center;color:var(--muted)}
+  .spinner{display:inline-block;width:16px;height:16px;border:2px solid #e2cfc2;border-top-color:var(--wine);border-radius:50%;animation:spin .8s linear infinite;vertical-align:-3px;margin-right:6px}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @media(max-width:520px){.factors{grid-template-columns:1fr 1fr;gap:8px}.factor{flex-direction:column;gap:6px;padding:12px}.factor svg{width:34px;height:34px}.factor strong{font-size:14.5px}.factor span{font-size:13px;line-height:1.4}}
+  @media(max-width:520px){.hero svg{width:72px;height:72px}.signs{grid-template-columns:1fr}.signs svg{display:none}.signs ul{grid-template-columns:1fr}.test{grid-template-columns:44px 1fr}.test svg{width:44px;height:44px}}
+  @media(prefers-reduced-motion:reduce){.spinner{animation:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar"><span class="brand"><img class="dil-heart" src="dil-heart.svg" width="26" height="26" alt="">Dil-agent</span>
+  <div class="right"><select class="lang" id="lang" aria-label="Language">
+    <option value="en">English</option><option value="fr">Français</option><option value="es">Español</option>
+    <option value="hi">हिन्दी</option><option value="pa">ਪੰਜਾਬੀ</option><option value="gu">ગુજરાતી</option></select>
+  <details class="menu" id="menu"><summary aria-label="More">⋯</summary><div class="menu-panel" id="menuPanel"></div></details></div></div></header>
+<main class="wrap" id="app"><div class="loading"><span class="spinner"></span>Loading your visit…</div></main>
+<div class="wrap"><footer id="foot"></footer></div>
+<dialog id="qSheet" aria-labelledby="qSheetTitle"><h2 id="qSheetTitle"></h2><ol></ol><form method="dialog"><button class="btn primary full" id="qSheetClose"></button></form></dialog>
+
+<script type="module">
+/* One patient page, opened from the care team's "Patient view" or by scanning the QR code on a phone.
+   What it never shows: a risk estimate. The care team explains results in person.
+   Content sources: MedlinePlus (troponin, ECG, heart disease risk factors), Heart & Stroke (signs of a heart attack). */
+const params = new URLSearchParams(location.search);
+const token = params.get('t') || '';
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const VOICE_LANGS = new Set(['en', 'fr', 'es']);
+const SOURCES = {
+  troponin: 'https://medlineplus.gov/lab-tests/troponin-test/', ecg: 'https://medlineplus.gov/lab-tests/electrocardiogram/',
+  risk: 'https://medlineplus.gov/howtopreventheartdisease.html', signs: 'https://www.heartandstroke.ca/heart-disease/emergency-signs',
+};
+
+/* ---------- pictures (drawn for this page) ---------- */
+const W = '#703b39', R = '#e88c78', P = '#f1e4d9', S = '#e7efe9', G = '#2f5d3e';
+const ILL = {
+  hero: `<svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="46" fill="${P}"/><path d="M48 76C44 73 24 61 24 45c0-8 5.5-14 13-14 5 0 8.6 2.7 11 7 2.4-4.3 6-7 11-7 7.5 0 13 6 13 14 0 16-20 28-24 31Z" fill="${R}"/><path d="M22 50h14l5-9 7 18 6-12 4 3h16" fill="none" stroke="${W}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  chat: `<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="${P}"/><path d="M13 15h22a3 3 0 0 1 3 3v11a3 3 0 0 1-3 3H22l-6 5v-5h-3a3 3 0 0 1-3-3V18a3 3 0 0 1 3-3Z" fill="#fff" stroke="${W}" stroke-width="2"/><circle cx="18.5" cy="23.5" r="1.8" fill="${W}"/><circle cx="24" cy="23.5" r="1.8" fill="${W}"/><circle cx="29.5" cy="23.5" r="1.8" fill="${W}"/></svg>`,
+  bell: `<svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#fff"/><path d="M10 22h14l-1.6-2.4V15a5.4 5.4 0 0 0-10.8 0v4.6Z" fill="${R}" stroke="#6f2a22" stroke-width="1.6" stroke-linejoin="round"/><path d="M15 24.5a2 2 0 0 0 4 0" fill="none" stroke="#6f2a22" stroke-width="1.6" stroke-linecap="round"/></svg>`,
+  troponin: `<svg viewBox="0 0 58 58" aria-hidden="true"><rect width="58" height="58" rx="16" fill="${P}"/><rect x="23" y="10" width="12" height="36" rx="6" fill="#fff" stroke="${W}" stroke-width="2"/><path d="M23 30h12v10a6 6 0 0 1-12 0Z" fill="${R}"/><path d="M21 10h16" stroke="${W}" stroke-width="2.5" stroke-linecap="round"/></svg>`,
+  troponin_repeat: `<svg viewBox="0 0 58 58" aria-hidden="true"><rect width="58" height="58" rx="16" fill="${P}"/><rect x="12" y="14" width="10" height="30" rx="5" fill="#fff" stroke="${W}" stroke-width="2"/><path d="M12 31h10v8a5 5 0 0 1-10 0Z" fill="${R}"/><circle cx="38" cy="30" r="11" fill="#fff" stroke="${W}" stroke-width="2"/><path d="M38 24v6l4 3" fill="none" stroke="${W}" stroke-width="2" stroke-linecap="round"/></svg>`,
+  ecg: `<svg viewBox="0 0 58 58" aria-hidden="true"><rect width="58" height="58" rx="16" fill="${S}"/><rect x="9" y="16" width="40" height="26" rx="4" fill="#fff" stroke="${G}" stroke-width="2"/><path d="M12 31h8l3-7 4 13 4-10 2 4h13" fill="none" stroke="${W}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  other: `<svg viewBox="0 0 58 58" aria-hidden="true"><rect width="58" height="58" rx="16" fill="${P}"/><circle cx="29" cy="29" r="12" fill="#fff" stroke="${W}" stroke-width="2"/><path d="M29 23v7M29 34v.5" stroke="${W}" stroke-width="2.4" stroke-linecap="round"/></svg>`,
+  person: `<svg viewBox="0 0 110 150" aria-hidden="true"><circle cx="55" cy="26" r="17" fill="${P}" stroke="${W}" stroke-width="2"/><path d="M22 140V82c0-15 14-27 33-27s33 12 33 27v58" fill="${P}" stroke="${W}" stroke-width="2"/><circle cx="48" cy="84" r="7" fill="${R}"/><circle cx="70" cy="68" r="4.5" fill="${R}" opacity=".85"/><circle cx="42" cy="40" r="4" fill="${R}" opacity=".85"/><circle cx="28" cy="98" r="4" fill="${R}" opacity=".85"/></svg>`,
+};
+const RISK_ICON = {
+  age: '<path d="M14 9h12M14 31h12M15 9c0 6 10 7 10 11s-10 5-10 11M25 9c0 6-10 7-10 11s10 5 10 11"/>',
+  family: '<circle cx="14" cy="14" r="4"/><circle cx="27" cy="16" r="3.4"/><path d="M7 31c0-5 3-9 7-9s7 4 7 9M21 31c0-4 2.6-7 6-7s6 3 6 7"/>',
+  sex: '<circle cx="16" cy="17" r="6"/><path d="M16 23v8M12 28h8M25 9h6v6M31 9l-6 6"/>',
+  bp: '<path d="M8 25a12 12 0 0 1 24 0"/><path d="M20 25l6-7"/><circle cx="20" cy="25" r="1.6"/>',
+  diabetes: '<path d="M20 8c5 7 9 11 9 16a9 9 0 0 1-18 0c0-5 4-9 9-16Z"/><path d="M16 25h8"/>',
+  cholesterol: '<path d="M6 14h28M6 26h28"/><path d="M14 14c2 4 7 5 10 3"/><circle cx="27" cy="22" r="2.5"/>',
+  kidney: '<path d="M24 9c6 0 9 5 9 11s-3 11-9 11c-4 0-6-3-5-6 1-3 3-4 3-5s-2-2-3-5c-1-3 1-6 5-6Z"/><path d="M11 13c-3 3-3 11 0 14"/>',
+  smoking: '<rect x="7" y="22" width="24" height="5" rx="1"/><path d="M27 22v5M31 17c0-3 2-3 2-6M27 17c0-3 2-3 2-6"/>',
+  activity: '<path d="M9 27c4 0 7-1 9-4l3-6 3 3c2 2 5 3 8 3v4H9Z"/><path d="M21 17l-3-5"/>',
+};
+const riskIcon = k => `<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="${P}"/><g fill="none" stroke="${W}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${RISK_ICON[k]}</g></svg>`;
+
+/* ---------- words (translated automatically for other languages) ---------- */
+const S_ = {
+  checkTitle: 'Your pain check-ins', checkLead: 'What you’ve sent your care team by text. Only you and your care team see this.',
+  checkNone: 'No check-ins yet. If your nurse turns on text check-ins, you’ll get a text asking about your chest pain.',
+  checkNext: 'Next check-in text around', checkNotes: 'Your notes', checkChart: 'Your chest pain, 1 to 5',
+  more: 'More', phoneTitle: 'Open on your phone', phoneSub: 'Scan this with your phone camera to see this page on your own phone.',
+  showQs: 'Show my questions', hi: 'Hello', youreIn: 'You are in', arrived: 'You arrived', ago: 'ago', justNow: 'just now',
+  bellTitle: 'Feeling worse? Don’t wait for this page.', bell: 'Press your call bell or tell a nurse right away if your chest pain gets worse, or you feel faint or very short of breath.',
+  translated: 'Translated automatically. Ask your nurse if anything is unclear.',
+  surveyTitle: 'How are you feeling?', surveySub: 'Five quick questions. Your answers go straight to your nurse and doctor.',
+  q1: 'Compared with when you arrived, how do you feel now?', better: 'Better', same: 'Same', worse: 'Worse',
+  q2: 'Do you have any of these right now?', q2sub: 'Choose all that apply.',
+  chest_pain: 'Chest pain, pressure or tightness', spreading_pain: 'Pain spreading to your arm, jaw, neck, back or shoulder',
+  breathless: 'Trouble breathing', sweating: 'Sweating', nausea: 'Feeling sick to your stomach', dizzy: 'Feeling dizzy or faint',
+  cough_or_fever: 'Cough or fever', tired: 'Unusually tired', none: 'None of these',
+  q3: 'How bad is the pain right now?', noPain: 'No pain', worst: 'Worst pain',
+  q4: 'Overall, how would you rate your health today?', q4sub: '0 is the worst you can imagine, 100 the best.',
+  q5: 'Anything else you want your care team to know?', q5sub: 'Optional.', notePh: 'For example: a question, a worry, or a medicine you take.',
+  back: 'Back', next: 'Next', skip: 'Skip', send: 'Send to my care team', sending: 'Sending…',
+  ownWords: 'Or tell us in your own words', tapInstead: 'Answer the questions instead',
+  talkSub: 'Say or type how you feel. We will turn it into answers you can check before sending.',
+  talkPh: 'For example: My chest still feels tight, about a 6 out of 10, and I feel sweaty. Breathing is OK.',
+  speak: 'Tap to speak', listening: 'Listening… tap to stop', working: 'Writing down what you said…', noVoice: 'Speaking works in English, French and Spanish. Please type instead.',
+  readIt: 'Turn this into answers', reading: 'Reading…', understood: 'Here is what we understood. Please check each answer, then send.',
+  doneTitle: 'Thank you. Your care team has your answers.', doneAt: 'Sent at', update: 'Update',
+  failed: 'Something went wrong. Please tell your nurse, or try again.', expired: 'This link has expired. Ask your nurse for a new QR code.',
+  testsTitle: 'Your tests', testsLead: 'What is being checked today, and why.', what: 'What is this test?', learnMore: 'Read more',
+  done: 'Done', pending: 'Waiting for the result', due: 'Coming up', not_ordered: 'Not needed yet',
+  resNone: 'Your results are not ready to share yet.', resNoneSub: 'Your care team will go through them with you. You can read about each test below.',
+  resOne: 'Your first heart blood test is back.', resOneSub: 'One result on its own doesn’t tell the whole story. A second test a few hours later shows whether the level is changing.',
+  resHigher: 'Your latest troponin level was higher than your first.', resLower: 'Your latest troponin level was lower than your first.', resSame: 'Your first and latest troponin levels were the same.',
+  resTwoSub: 'Your care team looks at this together with how you feel and your heart tracing. They will explain what it means for you.',
+  kidney: 'Your chart mentions kidney disease. Kidney disease can raise troponin levels on its own, so your team takes it into account.',
+  seeNumbers: 'See my blood test numbers', atArrival: 'On arrival', hoursAfter: 'hours after arrival', hourAfter: 'hour after arrival',
+  exTroponin: 'A blood test for troponin, a protein that heart muscle releases when it is under strain. A small amount is normal. Your care team looks at the level and at whether it changes between two tests a few hours apart.',
+  exRepeat: 'The same blood test, done again a few hours later. A change between the two tells your care team more than one result alone. This is the usual next step for everyone with chest symptoms. It is not a sign that something is wrong.',
+  exEcg: 'Small stickers on your chest record your heart’s electrical signals for about 10 seconds. It doesn’t hurt. It shows how your heart is beating and whether part of it may be short of blood.',
+  exOther: 'Your care team can tell you more about this test.',
+  nextTitle: 'What happens next',
+  heartTitle: 'Understanding heart health', heartLead: 'A risk factor is something that makes heart problems more likely over time. Having one doesn’t mean you had a heart attack, and it isn’t anyone’s fault.',
+  cantChange: 'Things you can’t change', canTreat: 'Things that can be treated or changed',
+  inChart: 'In your chart',
+  f_age: 'Age', f_age_t: 'The chance of heart disease goes up as we get older.',
+  f_family: 'Family history', f_family_t: 'A parent, brother or sister who had heart disease at a young age.',
+  f_sex: 'Being a man or a woman', f_sex_t: 'Some risk factors affect women and men differently. Diabetes, for example, raises risk more in women.',
+  f_bp: 'High blood pressure', f_bp_t: 'Makes the heart and blood vessels work harder.',
+  f_diabetes: 'Diabetes', f_diabetes_t: 'High blood sugar over time can damage blood vessels, including the heart’s.',
+  f_cholesterol: 'High cholesterol', f_cholesterol_t: 'Fatty build-up can narrow the vessels that feed the heart.',
+  f_kidney: 'Kidney disease', f_kidney_t: 'Linked to heart disease, and can also change how blood test results look.',
+  f_smoking: 'Smoking', f_smoking_t: 'Damages blood vessels. Stopping lowers risk at any age.',
+  f_activity: 'Being less active', f_activity_t: 'Regular movement helps blood pressure, sugar and cholesterol.',
+  gentle: 'Nothing to do about these today. When you’re ready, your care team can talk with you about what would help.',
+  signsTitle: 'Heart attack signs aren’t always chest pain', signsLead: 'Women, older adults and people with diabetes are more likely to have signs like these without strong chest pain.',
+  s1: 'Chest pressure, squeezing or heaviness', s2: 'Discomfort in the arm, jaw, neck, back or shoulder', s3: 'Shortness of breath', s4: 'Sweating',
+  s5: 'Nausea', s6: 'Light-headedness', signsAct: 'If you notice any of these while you are here, tell your nurse now.',
+  qTitle: 'Questions for your care team', qLead: 'Choose what you want to ask, and show the list when they come by.',
+  qa: 'What do my test results mean when you look at them together?', qb: 'What changes should I tell you about right away?', qc: 'What is the next step, and when will we talk again?',
+  ownQ: 'My own question', ownQPh: 'What else would you like to ask?', qSheet: 'My questions', qClose: 'Back to my visit',
+  sources: 'Information from MedlinePlus and Heart & Stroke.', privacy: 'Your answers go only to your care team at this hospital.',
+};
+const SYMS = ['chest_pain', 'spreading_pain', 'breathless', 'sweating', 'nausea', 'dizzy', 'cough_or_fever', 'tired', 'none'];
+const FACES = {better: '🙂', same: '😐', worse: '🙁'};
+const COND = [[/diabet/i, 'diabetes'], [/kidney|ckd|renal/i, 'kidney'], [/hypertens|blood pressure/i, 'bp'], [/dyslipid|cholesterol|lipid/i, 'cholesterol'], [/smok/i, 'smoking']];
+
+let lang = localStorage.getItem('dil-patient-lang') || 'en';
+let brief = null, tr = {}, step = 0, answers = blank(), mode = 'tap', sentAt = null, interpretNote = false, lastDir = 1;
+const picked = new Set(); let ownQ = '';
+function blank() { return {feeling: null, symptoms: [], pain_score: null, health_today: null, note: '', said: ''}; }
+const t = k => tr[S_[k]] ?? S_[k];
+const tx = s => tr[s] ?? s;
+const sameDay = ms => ms && new Date(ms).toDateString() === new Date().toDateString();
+
+async function api(path, body) {
+  const r = await fetch(`/patient-view/${encodeURIComponent(token)}${path}`, body ? {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)} : {});
+  if (!r.ok) { const e = new Error((await r.json().catch(() => ({}))).detail || 'Request failed'); e.status = r.status; throw e; }
+  return r.json();
+}
+let checks = null;
+async function loadChecks() {
+  try { const r = await fetch(`/pain-checks/patient/${encodeURIComponent(token)}`); checks = r.ok ? await r.json() : null; } catch { checks = null; }
+}
+function checksBlock() {
+  if (!checks || typeof painPoints !== 'function') return '';
+  const h = checks.history || [], pts = painPoints(h);
+  const next = checks.active && checks.next_at ? `<p class="lead" style="margin-top:6px">${esc(t('checkNext'))} ${esc(new Date(checks.next_at).toLocaleTimeString([], {hour: 'numeric', minute: '2-digit'}))}</p>` : '';
+  if (!h.length && !checks.active) return '';
+  return `<section class="block" aria-labelledby="checkH"><h2 id="checkH">${esc(t('checkTitle'))}</h2><p class="lead">${esc(t('checkLead'))}</p>${next}
+    <div class="card" style="padding:14px 16px">${pts.length ? painChartMarkup(pts, {title: t('checkChart'), width: 380}) : ''}${painNotesMarkup(h, {title: t('checkNotes'), limit: 6, empty: pts.length ? '' : t('checkNone')})}</div></section>`;
+}
+async function loadBrief() {
+  try { brief = await api(''); if (!sentAt && sameDay(brief.last_submission_at)) sentAt = brief.last_submission_at; return true; }
+  catch (e) { $('#app').innerHTML = `<p class="loading">${esc(e.status === 404 ? S_.expired : S_.failed)}</p>`; return false; }
+}
+async function translateAll() {
+  tr = {};
+  if (lang === 'en' || !brief) return;
+  const texts = [...new Set([...Object.values(S_), ...brief.tests.flatMap(x => [x.name, x.when]), ...brief.next_steps, brief.care_team_note].filter(Boolean))];
+  try {
+    const parts = [];
+    for (let i = 0; i < texts.length; i += 45) parts.push(texts.slice(i, i + 45));
+    const done = await Promise.all(parts.map(part => api('/translate', {lang, texts: part})));   // in parallel: first switch is quicker
+    done.forEach((r, n) => r.texts.forEach((v, j) => { tr[parts[n][j]] = v; }));
+  } catch { tr = {}; }
+}
+function ago(ms) {
+  const m = Math.max(0, Math.round((Date.now() - ms) / 60000));
+  if (m < 2) return t('justNow');
+  const h = Math.floor(m / 60), mm = m % 60;
+  return `${h ? h + ' h ' : ''}${mm ? mm + ' min' : ''} ${t('ago')}`.trim();
+}
+
+/* ---------- sections ---------- */
+function resultBlock() {
+  const rows = brief.results_confirmed ? brief.troponins.slice().sort((a, b) => a.hours - b.hours) : [];
+  let head, sub;
+  if (!rows.length) { head = t('resNone'); sub = t('resNoneSub'); }
+  else if (rows.length === 1) { head = t('resOne'); sub = t('resOneSub'); }
+  else { const d = rows.at(-1).value - rows[0].value; head = t(d > 0 ? 'resHigher' : d < 0 ? 'resLower' : 'resSame'); sub = t('resTwoSub'); }
+  const kidney = rows.length && brief.conditions.some(c => /kidney|ckd|renal/i.test(c));
+  const when = h => h === 0 ? t('atArrival') : `${+h.toFixed(1)} ${t(h === 1 ? 'hourAfter' : 'hoursAfter')}`;
+  return `<div class="result"><h3>${esc(head)}</h3><p>${esc(sub)}</p>${kidney ? `<p style="margin-top:8px">${esc(t('kidney'))}</p>` : ''}
+    ${rows.length ? `<details class="more numbers"><summary>${esc(t('seeNumbers'))}</summary><ol>${rows.map(r => `<li><span>${esc(when(r.hours))}</span><strong>${r.value} ng/L</strong></li>`).join('')}</ol></details>` : ''}</div>`;
+}
+function testsBlock() {
+  const ex = {troponin: 'exTroponin', troponin_repeat: 'exRepeat', ecg: 'exEcg', other: 'exOther'};
+  const src = {troponin: SOURCES.troponin, troponin_repeat: SOURCES.troponin, ecg: SOURCES.ecg};
+  return `<section class="block" aria-labelledby="testsH"><h2 id="testsH">${esc(t('testsTitle'))}</h2><p class="lead">${esc(t('testsLead'))}</p>${resultBlock()}
+    <div class="tests">${brief.tests.map(x => `<div class="test">${ILL[x.key] || ILL.other}<div><div class="test-top"><div><strong>${esc(tx(x.name))}</strong>${x.when ? `<span class="when">${esc(tx(x.when))}</span>` : ''}</div><span class="pill ${x.status}">${esc(t(x.status))}</span></div>
+      <details class="more"><summary>${esc(t('what'))}</summary><p>${esc(t(ex[x.key] || 'exOther'))}${src[x.key] ? ` <a href="${src[x.key]}" target="_blank" rel="noopener">${esc(t('learnMore'))}</a>` : ''}</p></details></div></div>`).join('')}</div></section>`;
+}
+function nextBlock() {
+  if (!brief.next_steps.length) return '';
+  return `<section class="block" aria-labelledby="nextH"><h2 id="nextH">${esc(t('nextTitle'))}</h2><ol class="steps" style="margin-top:12px">${brief.next_steps.map(s => `<li>${esc(tx(s))}</li>`).join('')}</ol></section>`;
+}
+function heartBlock() {
+  const mine = new Set(brief.results_confirmed ? brief.conditions.flatMap(c => COND.filter(([re]) => re.test(c)).map(([, k]) => k)) : []);
+  const card = k => `<div class="factor ${mine.has(k) ? 'mine' : ''}">${riskIcon(k)}<div><strong>${esc(t('f_' + k))}</strong><span>${esc(t('f_' + k + '_t'))}</span>${mine.has(k) ? `<br><span class="tag">${esc(t('inChart'))}</span>` : ''}</div></div>`;
+  return `<section class="block" aria-labelledby="heartH"><h2 id="heartH">${esc(t('heartTitle'))}</h2><p class="lead">${esc(t('heartLead'))}</p>
+    <p class="group-label">${esc(t('canTreat'))}</p><div class="factors">${['bp', 'diabetes', 'cholesterol', 'kidney', 'smoking', 'activity'].sort((a, b) => mine.has(b) - mine.has(a)).map(card).join('')}</div>
+    <p class="group-label">${esc(t('cantChange'))}</p><div class="factors">${['age', 'family', 'sex'].map(card).join('')}</div>
+    <p class="gentle">${esc(t('gentle'))} <a href="${SOURCES.risk}" target="_blank" rel="noopener">${esc(t('learnMore'))}</a></p></section>
+  <section class="block card" aria-labelledby="signsH"><div class="signs"><div><h2 id="signsH" style="font-size:24px">${esc(t('signsTitle'))}</h2><p class="lead" style="margin:6px 0 0">${esc(t('signsLead'))}</p>
+    <ul>${['s1', 's2', 's3', 's4', 's5', 's6'].map(k => `<li>${esc(t(k))}</li>`).join('')}</ul>
+    <p style="margin-top:12px;font-weight:600">${esc(t('signsAct'))} <a href="${SOURCES.signs}" target="_blank" rel="noopener" style="font-weight:400">${esc(t('learnMore'))}</a></p></div>${ILL.person}</div></section>`;
+}
+function questionsBlock() {
+  return `<section class="block" aria-labelledby="qH"><h2 id="qH">${esc(t('qTitle'))}</h2><p class="lead">${esc(t('qLead'))}</p><div class="card qlist">
+    ${['qa', 'qb', 'qc'].map(k => `<label><input type="checkbox" data-q="${k}" ${picked.has(k) ? 'checked' : ''}><span>${esc(t(k))}</span></label>`).join('')}
+    <p style="font-weight:600;margin-top:12px">${esc(t('ownQ'))}</p><textarea id="ownQ" maxlength="300" placeholder="${esc(t('ownQPh'))}" style="min-height:70px;margin-top:6px">${esc(ownQ)}</textarea>
+    <button class="btn primary" id="showQs" style="margin-top:12px" ${picked.size || ownQ.trim() ? '' : 'disabled'}>${esc(t('showQs'))}</button></div></section>`;
+}
+function menuPanel() {
+  let qr = '';
+  if (typeof qrcode === 'function') { const q = qrcode(0, 'M'); q.addData(location.href); q.make(); qr = q.createSvgTag({cellSize: 4, margin: 2, scalable: true, alt: 'QR code for this page'}); }
+  return `<h3>${esc(t('phoneTitle'))}</h3><div class="qr">${qr}</div><p>${esc(t('phoneSub'))}</p>`;
+}
+
+/* ---------- survey: open on landing until answered today ---------- */
+function surveyBlock() {
+  if (sentAt && mode !== 'edit-tap' && mode !== 'edit-talk')
+    return `<div class="done" role="status"><span class="tick" aria-hidden="true">✓</span><p>${esc(t('doneTitle'))}<small>${esc(t('doneAt'))} ${new Date(sentAt).toLocaleTimeString([], {hour: 'numeric', minute: '2-digit'})}</small></p><button class="btn" data-mode="edit-tap">${esc(t('update'))}</button></div>`;
+  const talking = mode === 'talk' || mode === 'edit-talk';
+  return `<section class="survey" id="survey" aria-labelledby="surveyH"><div class="survey-head">${ILL.chat}<div><h2 id="surveyH">${esc(t('surveyTitle'))}</h2><p>${esc(t('surveySub'))}</p></div></div>
+    <div id="surveyBody">${talking ? talkMarkup() : stepMarkup()}</div></section>`;
+}
+function talkMarkup() {
+  const voice = VOICE_LANGS.has(lang);
+  return `<p class="sub" style="margin:0 0 10px">${esc(t('talkSub'))}</p>
+    ${voice ? `<button class="mic" id="mic" data-state="idle" aria-label="${esc(t('speak'))}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button><p class="mic-label" id="micLabel">${esc(t('speak'))}</p>` : `<p class="mic-label">${esc(t('noVoice'))}</p>`}
+    <textarea id="said" placeholder="${esc(t('talkPh'))}" aria-label="${esc(t('surveyTitle'))}">${esc(answers.said)}</textarea><p class="err" id="talkErr" role="alert"></p>
+    <div class="nav"><button class="btn primary" id="readIt">${esc(t('readIt'))}</button></div>
+    <p style="text-align:center;margin-top:8px"><button class="linkish" data-mode="${sentAt ? 'edit-tap' : 'tap'}">${esc(t('tapInstead'))}</button></p>`;
+}
+function stepMarkup() {
+  const bar = `<div class="progress" aria-hidden="true">${Array.from({length: 5}, (_, i) => `<i class="${i <= step ? 'on' : ''}"></i>`).join('')}</div>`;
+  const note = interpretNote && step < 2 ? `<div class="understood">${esc(t('understood'))}</div>` : '';
+  const nav = (ok, last = false) => `<div class="nav">${step ? `<button class="btn" id="prev">${esc(t('back'))}</button>` : ''}${last ? `<button class="btn primary" id="send">${esc(t('send'))}</button>` : `<button class="btn ${ok ? 'primary' : ''}" id="nextQ">${esc(ok ? t('next') : t('skip'))}</button>`}</div>`;
+  const own = step === 0 ? `<p style="text-align:center;margin-top:8px"><button class="linkish" data-mode="${sentAt ? 'edit-talk' : 'talk'}">${esc(t('ownWords'))}</button></p>` : '';
+  if (step === 0) return `${bar}${note}<p class="q" id="qh">${esc(t('q1'))}</p><div class="feel3" role="radiogroup" aria-labelledby="qh">
+      ${['better', 'same', 'worse'].map(v => `<label class="opt"><input type="radio" name="feeling" value="${v}" ${answers.feeling === v ? 'checked' : ''}><span class="face" aria-hidden="true">${FACES[v]}</span>${esc(t(v))}</label>`).join('')}</div>${nav(!!answers.feeling)}${own}`;
+  if (step === 1) return `${bar}${note}<p class="q" id="qh">${esc(t('q2'))}</p><p class="sub">${esc(t('q2sub'))}</p><div class="stack" role="group" aria-labelledby="qh">
+      ${SYMS.map(s => `<label class="opt"><input type="checkbox" name="sym" value="${s}" ${answers.symptoms.includes(s) ? 'checked' : ''}><span>${esc(t(s))}</span></label>`).join('')}</div>${nav(answers.symptoms.length > 0)}`;
+  if (step === 2) return `${bar}<p class="q" id="qh">${esc(t('q3'))}</p><div class="scale" role="radiogroup" aria-labelledby="qh">
+      ${Array.from({length: 11}, (_, n) => `<label><input type="radio" name="pain" value="${n}" ${answers.pain_score === n ? 'checked' : ''} aria-label="${n}">${n}</label>`).join('')}</div>
+      <div class="ends"><span>0 · ${esc(t('noPain'))}</span><span>10 · ${esc(t('worst'))}</span></div>${nav(answers.pain_score != null)}`;
+  if (step === 3) return `${bar}<p class="q" id="qh">${esc(t('q4'))}</p><p class="sub">${esc(t('q4sub'))}</p>
+      <div class="health"><input type="range" min="0" max="100" step="5" id="health" value="${answers.health_today ?? 50}" aria-labelledby="qh"><output id="healthOut">${answers.health_today ?? '–'}</output></div>${nav(answers.health_today != null)}`;
+  return `${bar}<p class="q" id="qh">${esc(t('q5'))}</p><p class="sub">${esc(t('q5sub'))}</p>
+    <textarea id="note" placeholder="${esc(t('notePh'))}" aria-labelledby="qh">${esc(answers.note)}</textarea><p class="err" id="sendErr" role="alert"></p>${nav(true, true)}`;
+}
+function go(n) {
+  if (n === 2 && !answers.symptoms.includes('chest_pain')) { answers.pain_score = null; n = lastDir > 0 ? 3 : 1; }
+  step = Math.max(0, Math.min(4, n));
+  paintSurvey(true);
+}
+function paintSurvey(scroll = false) {
+  const host = $('#surveyHost'); if (!host) return;
+  host.innerHTML = surveyBlock(); bind();
+  if (scroll) host.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'});
+}
+
+/* ---------- page ---------- */
+function render() {
+  document.documentElement.lang = lang;
+  $('#menuPanel').innerHTML = menuPanel();
+  $('#menu').querySelector('summary').setAttribute('aria-label', t('more'));
+  $('#foot').innerHTML = `${esc(t('privacy'))} ${esc(t('sources'))} <a href="${SOURCES.troponin}" target="_blank" rel="noopener">MedlinePlus</a> · <a href="${SOURCES.signs}" target="_blank" rel="noopener">Heart &amp; Stroke</a>`;
+  if (!brief) return;
+  $('#app').innerHTML = `
+    <div class="hero"><div><h1>${esc(t('hi'))}, ${esc(brief.first_name)}</h1><p>${esc(t('youreIn'))} ${esc(brief.bed.replace(/^ED · /, ''))} · ${esc(t('arrived'))} ${esc(ago(brief.arrived_at))}</p>
+      ${lang !== 'en' && Object.keys(tr).length ? `<p class="translated">${esc(t('translated'))}</p>` : ''}</div>${ILL.hero}</div>
+    <div class="bell" role="note">${ILL.bell}<div><b>${esc(t('bellTitle'))}</b>${esc(t('bell'))}</div></div>
+    <div id="surveyHost"></div>
+    <div id="checksHost">${checksBlock()}</div>
+    ${testsBlock()}${nextBlock()}${heartBlock()}${questionsBlock()}`;
+  paintSurvey();
+}
+function bind() {
+  document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => { mode = b.dataset.mode; interpretNote = false; step = 0; paintSurvey(true); });
+  document.querySelectorAll('input[name=feeling]').forEach(i => i.onchange = () => { answers.feeling = i.value; paintSurvey(); });
+  document.querySelectorAll('input[name=sym]').forEach(i => i.onchange = () => {
+    const chosen = [...document.querySelectorAll('input[name=sym]:checked')].map(x => x.value);
+    answers.symptoms = i.value === 'none' && i.checked ? ['none'] : chosen.filter(v => v !== 'none');
+    paintSurvey();
+  });
+  document.querySelectorAll('input[name=pain]').forEach(i => i.onchange = () => { answers.pain_score = Number(i.value); paintSurvey(); });
+  const h = $('#health'); if (h) h.oninput = () => { answers.health_today = Number(h.value); $('#healthOut').textContent = h.value; };
+  const note = $('#note'); if (note) note.oninput = () => { answers.note = note.value; };
+  const prev = $('#prev'); if (prev) prev.onclick = () => { lastDir = -1; go(step - 1); };
+  const nextQ = $('#nextQ'); if (nextQ) nextQ.onclick = () => { lastDir = 1; go(step + 1); };
+  const send = $('#send'); if (send) send.onclick = submit;
+  const said = $('#said'); if (said) said.oninput = () => { answers.said = said.value; };
+  const readIt = $('#readIt'); if (readIt) readIt.onclick = readSaid;
+  const mic = $('#mic'); if (mic) mic.onclick = toggleMic;
+}
+async function submit() {
+  const b = $('#send'); b.disabled = true; b.textContent = t('sending');
+  try { const r = await api('/survey', {...answers, language: lang}); sentAt = r.at; mode = 'tap'; interpretNote = false; step = 0; paintSurvey(true); }
+  catch { $('#sendErr').textContent = t('failed'); b.disabled = false; b.textContent = t('send'); }
+}
+async function readSaid() {
+  const text = ($('#said').value || '').trim(), err = $('#talkErr'), b = $('#readIt');
+  if (!text) { $('#said').focus(); return; }
+  b.disabled = true; b.textContent = t('reading'); err.textContent = '';
+  try {
+    const r = await api('/interpret', {text, language: lang});
+    answers = {...blank(), ...r.answers, said: text, note: r.answers.note || ''};
+    interpretNote = true; mode = sentAt ? 'edit-tap' : 'tap'; step = 0; paintSurvey(true);
+  } catch (e) { err.textContent = e.message || t('failed'); b.disabled = false; b.textContent = t('readIt'); }
+}
+
+/* Voice: Cohere Transcribe through the app's /voice/transcribe (English, French, Spanish). */
+let mic = null;
+async function toggleMic() {
+  const btn = $('#mic'), label = $('#micLabel');
+  if (mic === 'working') return;
+  const [{VoiceRecorder, convertToWav}, {voiceClient}] = await Promise.all([import('./voice-recorder.mjs'), import('./voice-client.mjs')]);
+  if (!mic) {
+    const recorder = new VoiceRecorder({maxSeconds: 45});
+    mic = {recorder}; btn.dataset.state = 'listening'; label.textContent = t('listening');
+    try { await recorder.start({onLevel: ({level}) => btn.style.setProperty('--lvl', Math.min(1, level * 6)), onLimit: () => toggleMic(), onFailure: e => { mic = null; btn.dataset.state = 'idle'; label.textContent = e.message; }}); }
+    catch (e) { mic = null; btn.dataset.state = 'idle'; label.textContent = e.message || t('noVoice'); }
+    return;
+  }
+  const {recorder} = mic; mic = 'working'; btn.dataset.state = 'working'; label.textContent = t('working');
+  try {
+    const wav = await convertToWav(await recorder.stop(), 45), id = crypto.randomUUID();
+    const r = await voiceClient.transcribe(wav, {turn_id: id, request_id: id, language: lang});
+    const box = $('#said'); box.value = (box.value ? box.value + ' ' : '') + r.text; answers.said = box.value; label.textContent = t('speak');
+  } catch (e) { label.textContent = e.message || t('failed'); }
+  finally { mic = null; btn.dataset.state = 'idle'; }
+}
+
+/* Questions for the care team (kept on this screen only). */
+document.addEventListener('change', e => { const k = e.target.dataset?.q; if (k) { e.target.checked ? picked.add(k) : picked.delete(k); $('#showQs').disabled = !(picked.size || ownQ.trim()); } });
+document.addEventListener('input', e => { if (e.target.id === 'ownQ') { ownQ = e.target.value; $('#showQs').disabled = !(picked.size || ownQ.trim()); } });
+document.addEventListener('click', e => {
+  if (e.target.id !== 'showQs') return;
+  const d = $('#qSheet'), list = ['qa', 'qb', 'qc'].filter(k => picked.has(k)).map(t);
+  if (ownQ.trim()) list.push(ownQ.trim());
+  $('#qSheetTitle').textContent = t('qSheet'); $('#qSheetClose').textContent = t('qClose');
+  d.querySelector('ol').innerHTML = list.map(q => `<li>${esc(q)}</li>`).join('');
+  d.showModal();
+});
+
+/* ---------- start ---------- */
+$('#lang').value = lang;
+$('#lang').onchange = async e => {
+  lang = e.target.value; localStorage.setItem('dil-patient-lang', lang);
+  $('#app').insertAdjacentHTML('afterbegin', '<p class="loading" style="padding:14px 0"><span class="spinner"></span></p>');
+  await translateAll(); render();
+};
+if (!token) $('#app').innerHTML = `<p class="loading">${esc(S_.expired)}</p>`;
+else if (await loadBrief()) {
+  await Promise.all([translateAll(), loadChecks()]); render();
+  setInterval(async () => {          // check-ins arrive by text; redraw just that section
+    if (document.hidden) return;
+    const before = JSON.stringify(checks);
+    await loadChecks();
+    if (JSON.stringify(checks) !== before && $('#checksHost')) $('#checksHost').innerHTML = checksBlock();
+  }, 15000);
+  // Results and timings change during the visit; pick up what the care team shares, without interrupting the survey.
+  setInterval(async () => {
+    if (document.hidden || document.activeElement?.matches?.('textarea,input') || (!sentAt && (step > 0 || answers.feeling))) return;
+    const before = JSON.stringify(brief);
+    if (await loadBrief() && JSON.stringify(brief) !== before) { await translateAll(); render(); }
+  }, 30000);
+}
+</script>
+</body>
+</html>

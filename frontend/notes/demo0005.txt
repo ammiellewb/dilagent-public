@@ -1,0 +1,29 @@
+# FICTIONAL DEMO NOTE (DEMO0005) - invented for the hackathon demo; not a real patient.
+Hospital Admission Note
+Patient: Ms. Brennan
+Age: 81 years
+Sex: female
+Reason for admission: Cough and feeling feverish
+Symptoms recorded at admission: cough, feeling feverish, chills, shortness of breath.
+History of Presenting Illness
+81-year-old woman brought from home with three days of productive cough, fever and chills, now more breathless and confused than usual. Her daughter reports no complaint of chest pain. History of COPD on inhalers and mild dementia. No known coronary disease.
+Past Medical History (coded problem list)
+Chronic pulmonary disease, including COPD
+Dementia
+Initial Vital Signs
+Blood pressure: 104/58 mmHg
+Heart rate: 112 bpm
+Respiratory rate: 26 breaths/min
+Temperature: 38.6 °C
+Initial Laboratory Results
+Hemoglobin: 109 g/L
+White blood cell count: 16.4 10^9/L
+Sodium: 131 mmol/L
+Potassium: 3.9 mmol/L
+Creatinine: 96 µmol/L
+Glucose: 7.4 mmol/L
+Urea: 11.2 mmol/L
+Initial high-sensitivity troponin I: 22 ng/L.
+Other Investigations
+ECG: Sinus tachycardia. No ST-segment elevation or depression. Nonspecific T-wave abnormality, no T-wave inversion. No pathological Q waves.
+Imaging ordered (results not yet available): X-ray.

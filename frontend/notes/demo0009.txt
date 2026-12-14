@@ -1,0 +1,8 @@
+# FICTIONAL demo note assembled from demo_data/ for DEMO0009 by make_roster_notes.py; not a real patient.
+66-year-old woman who had about two hours of chest heaviness with sweating yesterday evening and did not seek care. The heaviness has gone, but today she is short of breath walking across the room and very tired. No fever or cough. History of type 2 diabetes and stage 3 chronic kidney disease. No previous heart attack.
+Recorded conditions: Diabetes, Chronic kidney disease.
+Vitals at 12 min after arrival: systolic BP 108 mmHg, diastolic BP 66 mmHg, heart rate 96 bpm, respiratory rate 22 breaths/min, temperature 36.9 °C.
+ECG at 18 min after arrival: rhythm normal sinus, ST segment normal, T waves inverted, Q waves pathological, inferior leads.
+Initial high-sensitivity troponin I drawn at 0.5 h after arrival: 1850 ng/L.
+Repeat high-sensitivity troponin I drawn at 3.6 h after arrival: 1320 ng/L.
+Initial labs: haemoglobin 115 g/L, wbc 11.3 10^9/L, sodium 136 mmol/L, potassium 4.6 mmol/L, creatinine 142 umol/L, glucose 11.0 mmol/L, urea 10.4 mmol/L.

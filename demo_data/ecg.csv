@@ -1,0 +1,12 @@
+encounter_num,performed_date_time,rhythm,st_segment,t_wave,q_wave,affected_region,conduction_abnormality
+DEMO0001,2026-12-01T14:28:00Z,Normal sinus,Normal,Inverted,Pathological,,
+DEMO0002,2026-12-01T06:54:00Z,Sinus tachycardia,Elevation,Normal,Normal,Anterior,
+DEMO0003,2026-12-02T20:02:00Z,Normal sinus,Depression,Inverted,Normal,Lateral,
+DEMO0004,2026-12-02T11:29:00Z,Normal sinus,Normal,Normal,Normal,,
+DEMO0005,2026-12-03T03:30:00Z,Sinus tachycardia,Normal,Nonspecific abnormality,Normal,,
+DEMO0006,2026-12-03T10:09:00Z,Normal sinus,Normal,Nonspecific abnormality,Normal,,LBBB
+DEMO0007,2026-12-03T18:04:00Z,Atrial fibrillation,Normal,Normal,Normal,,
+DEMO0008,2026-12-04T08:18:00Z,Sinus bradycardia,Normal,Normal,Pathological,Inferior,
+DEMO0009,2026-12-04T13:43:00Z,Normal sinus,Normal,Inverted,Pathological,Inferior,
+DEMO0010,2026-12-05T21:28:00Z,Sinus tachycardia,Normal,Normal,Normal,,
+DEMO0012,2026-12-06T23:59:00Z,Atrial fibrillation,Normal,Nonspecific abnormality,Normal,,
